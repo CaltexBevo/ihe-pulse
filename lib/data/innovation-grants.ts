@@ -4165,7 +4165,7 @@ innovationGrants.push(
   "scopeDisposition": "included",
   "applicationAccess": "Email proposal narrative (maximum five pages), itemized budget/justification and chair/dean support letter to debra.bourdeau@mst.edu. Public full instructions read; no login required.",
   "eligibilityBadge": "Missouri S&T faculty and departments",
-  "sourceNotes": "Current complete official Spring 2027 call and November 5 announcement independently inspected November 30. Both publish the $150,000 combined pool and December 10 final deadline; the complete call specifies 11:59 p.m. CT. The raw HTML retains a September 1 priority/rolling paragraph inside the CSS-hidden submissiondeadline accordion (display:none, zero client rects). The displayed current Spring 2027 call and November 5 announcement both give December 10; no September priority is assigned to this new cycle. Public email submission instructions require a maximum five-page narrative, budget and justification, and chair/dean support letter. Projects begin Spring 2027 and finish by December 31, 2027; faculty compensation includes benefits and applicable institutional limits.",
+  "sourceNotes": "Current complete official Spring 2027 call and November 5 announcement independently inspected November 30. Both publish the $150,000 combined pool and December 10 final deadline; the complete call specifies 11:59 p.m. CT. Public email submission instructions require a maximum five-page narrative, budget and justification, and chair/dean support letter. Projects begin Spring 2027 and finish by December 31, 2027; faculty compensation includes benefits and applicable institutional limits.",
   "qualifiers": [],
   "lastVerified": "Nov 30, 2026",
   "id": 161,
