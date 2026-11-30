@@ -36,8 +36,8 @@ function grant(input: GrantInput): InnovationGrantOpportunity {
       : inventoryOrigin === "bootstrap-search"
         ? ["2026-08-30"]
         : inventoryOrigin === "recurring-watchlist"
-          ? ["2026-08-30", "2026-08-31", "2026-09-22", "2026-11-27"]
-          : ["2026-08-31", "2026-09-07", "2026-09-14", "2026-09-15", "2026-09-22", "2026-09-28", "2026-10-03", "2026-10-06", "2026-10-09", "2026-10-12", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-21", "2026-10-23", "2026-10-26", "2026-10-28", "2026-10-30", "2026-11-02", "2026-11-06", "2026-11-09", "2026-11-11", "2026-11-13", "2026-11-17", "2026-11-20", "2026-11-23", "2026-11-25", "2026-11-27"];
+          ? ["2026-08-30", "2026-08-31", "2026-09-22", "2026-11-27", "2026-11-30"]
+          : ["2026-08-31", "2026-09-07", "2026-09-14", "2026-09-15", "2026-09-22", "2026-09-28", "2026-10-03", "2026-10-06", "2026-10-09", "2026-10-12", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-21", "2026-10-23", "2026-10-26", "2026-10-28", "2026-10-30", "2026-11-02", "2026-11-06", "2026-11-09", "2026-11-11", "2026-11-13", "2026-11-17", "2026-11-20", "2026-11-23", "2026-11-25", "2026-11-27", "2026-11-30"];
 
   if (!expectedPortalAddedDates.includes(input.portalAddedDate)) {
     throw new Error(
@@ -1815,7 +1815,7 @@ grant({
   }),
   grant({
       "portalAddedDate": "2026-09-15",
-      "lastVerified": "Nov 29, 2026",
+      "lastVerified": "Nov 30, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Focused corporate sweep, verified Sep. 15",
       "scopeDisposition": "included",
@@ -1931,7 +1931,7 @@ grant({
   }),
 grant({
       "portalAddedDate": "2026-09-15",
-      "lastVerified": "Nov 29, 2026",
+      "lastVerified": "Nov 30, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Focused corporate sweep, verified Sep. 15",
       "scopeDisposition": "included",
@@ -3249,7 +3249,7 @@ grant({
     "applicationStatus": "open-now",
     "announcementWindow": "Broad discovery, Nov. 13, 2026",
     "portalAddedDate": "2026-11-13",
-    "lastVerified": "Nov 29, 2026",
+    "lastVerified": "Nov 30, 2026",
     "inventoryOrigin": "weekly-new",
     "scopeDisposition": "included",
     "announcedDate": "Current 2026–27 call; exact announcement date not stated",
@@ -3292,7 +3292,7 @@ grant({
     "applicationStatus": "open-now",
     "announcementWindow": "Broad discovery, Nov. 13, 2026",
     "portalAddedDate": "2026-11-13",
-    "lastVerified": "Nov 29, 2026",
+    "lastVerified": "Nov 30, 2026",
     "inventoryOrigin": "weekly-new",
     "scopeDisposition": "included",
     "announcedDate": "Current 2026–27 call; exact announcement date not stated",
@@ -3334,7 +3334,7 @@ grant({
   grant({
       "id": 153,
       "portalAddedDate": "2026-11-17",
-      "lastVerified": "Nov 29, 2026",
+      "lastVerified": "Nov 30, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Broad discovery, Nov. 17, 2026",
       "scopeDisposition": "included",
@@ -3377,7 +3377,7 @@ grant({
   grant({
     "id": 154,
     "portalAddedDate": "2026-11-20",
-    "lastVerified": "Nov 29, 2026",
+    "lastVerified": "Nov 30, 2026",
     "inventoryOrigin": "weekly-new",
     "announcementWindow": "Broad discovery, Nov. 20, 2026",
     "scopeDisposition": "included",
@@ -3550,7 +3550,7 @@ innovationGrants.push(
   }),
   grant({
     "portalAddedDate": "2026-11-09",
-    "lastVerified": "Nov 29, 2026",
+    "lastVerified": "Nov 30, 2026",
     "source": "Western Michigan University Office of Faculty Development",
     "officialUrl": "https://wmich.edu/x/teaching-learning/faculty-development/grants",
     "announcedDate": "2026–27 cycle; announcement date not stated",
@@ -3589,7 +3589,7 @@ innovationGrants.push(
   }),
   grant({
     "portalAddedDate": "2026-11-09",
-    "lastVerified": "Nov 29, 2026",
+    "lastVerified": "Nov 30, 2026",
     "source": "Western Michigan University Office of Faculty Development",
     "officialUrl": "https://wmich.edu/x/teaching-learning/faculty-development/grants",
     "announcedDate": "2026–27 cycle; announcement date not stated",
@@ -3628,7 +3628,7 @@ innovationGrants.push(
   }),
   grant({
     "portalAddedDate": "2026-11-09",
-    "lastVerified": "Nov 29, 2026",
+    "lastVerified": "Nov 30, 2026",
     "source": "Western Michigan University Office of Faculty Development",
     "officialUrl": "https://wmich.edu/x/teaching-learning/faculty-development/grants",
     "announcedDate": "2026–27 cycle; announcement date not stated",
@@ -3844,14 +3844,14 @@ innovationGrants.push(
   "bestFit": "Texas State instructors integrating AnatomyXR or their substantially complete XR experience into a course.",
   "eligibilityBadge": "Full-time Texas State faculty teaching the implementation course",
   "portalAddedDate": "2026-11-23",
-  "lastVerified": "Nov 29, 2026",
+  "lastVerified": "Nov 30, 2026",
   "inventoryOrigin": "weekly-new",
   "announcementWindow": "Broad discovery, Nov. 23, 2026",
   "scopeDisposition": "included",
-  "applicationStatus": "opening-soon",
+  "applicationStatus": "open-now",
   "openDate": "2026-11-30",
   "finalDeadlineDate": "2027-03-05",
-  "applicationAccess": "Opens Nov. 30, 2026. Complete email/PDF application instructions are public: arrange a required 30-minute consultation with Dr. Khoi Nguyen, then email a two-page proposal and department-chair course-assignment note to khn15@txstate.edu. No separate application form.",
+  "applicationAccess": "Opened Nov. 30, 2026. Complete email/PDF application instructions are public: arrange a required 30-minute consultation with Dr. Khoi Nguyen, then email a two-page proposal and department-chair course-assignment note to khn15@txstate.edu. No separate application form.",
   "qualifiers": [
     "The stipend is paid through payroll only after classroom implementation and acceptance of the final report; it is not upfront funding.",
     "Track 1 supports AnatomyXR in anatomy courses. Track 2 requires an already built, substantially complete XR experience; early-stage software development is ineligible.",
@@ -3889,7 +3889,7 @@ innovationGrants.push(
   "bestFit": "UCSB instructors developing course materials or piloting instructional technology with an evaluation plan.",
   "eligibilityBadge": "UCSB instructors and instructor/graduate-student teams",
   "portalAddedDate": "2026-11-23",
-  "lastVerified": "Nov 29, 2026",
+  "lastVerified": "Nov 30, 2026",
   "inventoryOrigin": "weekly-new",
   "announcementWindow": "Broad discovery, Nov. 23, 2026",
   "scopeDisposition": "included",
@@ -3932,7 +3932,7 @@ innovationGrants.push(
   ],
   "bestFit": "SHSU instructor teams testing and evaluating a teaching change in a course or series of courses.",
   "portalAddedDate": "2026-11-25",
-  "lastVerified": "Nov 29, 2026",
+  "lastVerified": "Nov 30, 2026",
   "inventoryOrigin": "weekly-new",
   "announcementWindow": "Broad discovery, Nov. 25, 2026",
   "scopeDisposition": "included",
@@ -3977,7 +3977,7 @@ innovationGrants.push(
   ],
   "bestFit": "Dartmouth instructors attending pedagogy workshops, seminars or conferences to improve teaching, course design or understanding of learning.",
   "portalAddedDate": "2026-11-25",
-  "lastVerified": "Nov 29, 2026",
+  "lastVerified": "Nov 30, 2026",
   "inventoryOrigin": "weekly-new",
   "announcementWindow": "Broad discovery, Nov. 25, 2026",
   "scopeDisposition": "included",
@@ -4032,7 +4032,7 @@ innovationGrants.push(
   "id": 159,
   "recommendationRank": 52,
   "portalAddedDate": "2026-11-27",
-  "lastVerified": "Nov 29, 2026"
+  "lastVerified": "Nov 30, 2026"
 }),
   grant({
   "title": "Stanford AI in Teaching and Learning Seed Grants: 2027\u201328 watchlist",
@@ -4074,7 +4074,7 @@ innovationGrants.push(
   "id": 160,
   "recommendationRank": 53,
   "portalAddedDate": "2026-11-27",
-  "lastVerified": "Nov 29, 2026"
+  "lastVerified": "Nov 30, 2026"
 }),
 );
 
@@ -4130,3 +4130,92 @@ export function groupInnovationGrants(asOf: Date = new Date()): InnovationGrantG
   groups.closed.sort((left, right) => byDeadline(right, left));
   return groups;
 }
+
+innovationGrants.push(
+  grant({
+  "title": "Missouri S&T Ignition Grants for Sustainable Educational Transformation: Spring 2027",
+  "source": "Missouri University of Science and Technology / Kummer Institute",
+  "officialUrl": "https://tlc.mst.edu/teaching/igset/",
+  "applicationUrl": "https://tlc.mst.edu/teaching/igset/",
+  "applicationStatus": "open-now",
+  "announcedDate": "Nov 5, 2026",
+  "announcementWindow": "Spring 2027 solicitation announced November 5, 2026",
+  "awardAmount": "Up to $25,000 per proposal; $150,000 combined pool",
+  "publishedProgramPoolUsd": 150000,
+  "eligibility": "Missouri S&T full-time faculty, faculty teams, academic departments and interdisciplinary faculty groups.",
+  "whatItFunds": "AI-enhanced teaching, learning and authentic assessment across modalities, or communicating science and technology; design, implementation and evaluation of instructional innovations.",
+  "geography": "Missouri University of Science and Technology, Rolla, Missouri, United States",
+  "locationEligibility": {
+    "scope": "institution-only"
+  },
+  "costShareRequirement": "Not stated; chair/dean support letter identifies any departmental commitments, if applicable.",
+  "deadline": "December 10, 2026, 11:59 p.m. CT",
+  "deadlineTimeZone": "Central Time",
+  "audiences": [
+    "four-year-colleges-universities",
+    "faculty-teaching-centers"
+  ],
+  "innovationAreas": [
+    "ai-emerging-technology",
+    "teaching-learning",
+    "research-evidence-building",
+    "faculty-development"
+  ],
+  "inventoryOrigin": "weekly-new",
+  "scopeDisposition": "included",
+  "applicationAccess": "Email proposal narrative (maximum five pages), itemized budget/justification and chair/dean support letter to debra.bourdeau@mst.edu. Public full instructions read; no login required.",
+  "eligibilityBadge": "Missouri S&T faculty and departments",
+  "sourceNotes": "Current complete official Spring 2027 call and November 5 announcement independently inspected November 30. Both publish the $150,000 combined pool and December 10 final deadline; the complete call specifies 11:59 p.m. CT. Public email submission instructions require a maximum five-page narrative, budget and justification, and chair/dean support letter. Projects begin Spring 2027 and finish by December 31, 2027; faculty compensation includes benefits and applicable institutional limits.",
+  "qualifiers": [],
+  "lastVerified": "Nov 30, 2026",
+  "id": 161,
+  "recommendationRank": 54,
+  "portalAddedDate": "2026-11-30",
+  "announcedDateIso": "2026-11-05",
+  "finalDeadlineDate": "2026-12-10",
+  "finalDeadlineAt": "2026-12-11T05:59:00Z",
+  "bestFit": "Missouri S&T faculty seeking support to redesign assessment, instruction or science communication with an evaluation plan."
+}),
+  grant({
+  "title": "Clark College Student Success and Innovation Funds: Annual Watchlist",
+  "source": "Clark College Foundation",
+  "officialUrl": "https://clarkcollegefoundation.org/program-funding/",
+  "applicationUrl": "https://app.smarterselect.com/programs/108306-Clark-College",
+  "applicationStatus": "recurring-watchlist",
+  "announcedDate": "Not stated",
+  "announcementWindow": "Annual recurrence explicitly confirmed November 30, 2026",
+  "awardAmount": "Next-cycle amounts not announced",
+  "eligibility": "Clark College faculty and staff. Next-cycle eligibility details have not been announced.",
+  "whatItFunds": "Student-success projects and new teaching, curriculum or student-experience initiatives at Clark College.",
+  "geography": "Clark College, Vancouver, Washington, United States",
+  "locationEligibility": {
+    "scope": "institution-only"
+  },
+  "costShareRequirement": "Next-cycle terms not announced",
+  "deadline": "Next cycle and deadline not announced",
+  "deadlineTimeZone": "Not stated",
+  "audiences": [
+    "community-colleges",
+    "faculty-teaching-centers"
+  ],
+  "innovationAreas": [
+    "teaching-learning",
+    "student-success",
+    "community-college-innovation"
+  ],
+  "inventoryOrigin": "recurring-watchlist",
+  "scopeDisposition": "included",
+  "applicationAccess": "The 2026–27 application explicitly closed April 10, 2026. The foundation confirms an annual faculty/staff application process; no next-cycle application is claimed open.",
+  "recurringLabel": "Official annual cadence",
+  "recurrenceEvidence": "The foundation states that the application process is open annually to faculty and staff for spending over the following fiscal year.",
+  "qualifiers": [
+    "Watchlist only. Future cycle dates, amounts and eligibility are not yet confirmed."
+  ],
+  "sourceNotes": "Complete public foundation page and closed 2026–27 application independently inspected November 30. Prior-cycle Student Success and Implement caps were $50,000; Explore awards were $500–$2,500. These are historical context, not promised future awards or current funding. Next-cycle dates, eligibility, award amounts and terms remain unannounced.",
+  "id": 162,
+  "recommendationRank": 55,
+  "portalAddedDate": "2026-11-30",
+  "lastVerified": "Nov 30, 2026",
+  "bestFit": "Clark College faculty and staff tracking future support for student-success projects and teaching innovation."
+})
+);
