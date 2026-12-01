@@ -1178,7 +1178,7 @@ export const innovationGrants: InnovationGrantOpportunity[] = [
     whatItFunds: "Collaborative character-education and community innovation projects that build capacity across faculty, staff, and students.",
     geography: "United States",
     costShareRequirement: "No general cost share stated; general overhead, fringe on stipends, and indirect costs are not allowed",
-    applicationAccess: "Submit through the official Communities of Impact application. All leaders and members must register in the ECI community. The RFP does not allow generative or assistive AI to compose grant proposals.",
+    applicationAccess: "Prepare all responses and proposal materials before entering the official Communities of Impact application or selecting Go to uploads; the form cannot save a draft. All leaders and members must register in the ECI community. The RFP does not allow generative or assistive AI to compose grant proposals.",
     deadline: "Rolling; quarterly decisions run from September 2026 through June 2028",
     deadlineTimeZone: "Not applicable to the rolling call",
     audiences: ["community-colleges", "four-year-colleges-universities", "faculty-teaching-centers", "students-graduate-researchers"],
@@ -1815,7 +1815,7 @@ grant({
   }),
   grant({
       "portalAddedDate": "2026-09-15",
-      "lastVerified": "Nov 30, 2026",
+      "lastVerified": "Dec 1, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Focused corporate sweep, verified Sep. 15",
       "scopeDisposition": "included",
@@ -1931,7 +1931,7 @@ grant({
   }),
 grant({
       "portalAddedDate": "2026-09-15",
-      "lastVerified": "Nov 30, 2026",
+      "lastVerified": "Dec 1, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Focused corporate sweep, verified Sep. 15",
       "scopeDisposition": "included",
@@ -3249,7 +3249,7 @@ grant({
     "applicationStatus": "open-now",
     "announcementWindow": "Broad discovery, Nov. 13, 2026",
     "portalAddedDate": "2026-11-13",
-    "lastVerified": "Nov 30, 2026",
+    "lastVerified": "Dec 1, 2026",
     "inventoryOrigin": "weekly-new",
     "scopeDisposition": "included",
     "announcedDate": "Current 2026–27 call; exact announcement date not stated",
@@ -3292,7 +3292,7 @@ grant({
     "applicationStatus": "open-now",
     "announcementWindow": "Broad discovery, Nov. 13, 2026",
     "portalAddedDate": "2026-11-13",
-    "lastVerified": "Nov 30, 2026",
+    "lastVerified": "Dec 1, 2026",
     "inventoryOrigin": "weekly-new",
     "scopeDisposition": "included",
     "announcedDate": "Current 2026–27 call; exact announcement date not stated",
@@ -3334,7 +3334,7 @@ grant({
   grant({
       "id": 153,
       "portalAddedDate": "2026-11-17",
-      "lastVerified": "Nov 30, 2026",
+      "lastVerified": "Dec 1, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Broad discovery, Nov. 17, 2026",
       "scopeDisposition": "included",
@@ -3377,7 +3377,7 @@ grant({
   grant({
     "id": 154,
     "portalAddedDate": "2026-11-20",
-    "lastVerified": "Nov 30, 2026",
+    "lastVerified": "Dec 1, 2026",
     "inventoryOrigin": "weekly-new",
     "announcementWindow": "Broad discovery, Nov. 20, 2026",
     "scopeDisposition": "included",
@@ -3550,7 +3550,7 @@ innovationGrants.push(
   }),
   grant({
     "portalAddedDate": "2026-11-09",
-    "lastVerified": "Nov 30, 2026",
+    "lastVerified": "Dec 1, 2026",
     "source": "Western Michigan University Office of Faculty Development",
     "officialUrl": "https://wmich.edu/x/teaching-learning/faculty-development/grants",
     "announcedDate": "2026–27 cycle; announcement date not stated",
@@ -3589,7 +3589,7 @@ innovationGrants.push(
   }),
   grant({
     "portalAddedDate": "2026-11-09",
-    "lastVerified": "Nov 30, 2026",
+    "lastVerified": "Dec 1, 2026",
     "source": "Western Michigan University Office of Faculty Development",
     "officialUrl": "https://wmich.edu/x/teaching-learning/faculty-development/grants",
     "announcedDate": "2026–27 cycle; announcement date not stated",
@@ -3628,7 +3628,7 @@ innovationGrants.push(
   }),
   grant({
     "portalAddedDate": "2026-11-09",
-    "lastVerified": "Nov 30, 2026",
+    "lastVerified": "Dec 1, 2026",
     "source": "Western Michigan University Office of Faculty Development",
     "officialUrl": "https://wmich.edu/x/teaching-learning/faculty-development/grants",
     "announcedDate": "2026–27 cycle; announcement date not stated",
@@ -3844,7 +3844,7 @@ innovationGrants.push(
   "bestFit": "Texas State instructors integrating AnatomyXR or their substantially complete XR experience into a course.",
   "eligibilityBadge": "Full-time Texas State faculty teaching the implementation course",
   "portalAddedDate": "2026-11-23",
-  "lastVerified": "Nov 30, 2026",
+  "lastVerified": "Dec 1, 2026",
   "inventoryOrigin": "weekly-new",
   "announcementWindow": "Broad discovery, Nov. 23, 2026",
   "scopeDisposition": "included",
@@ -3889,7 +3889,7 @@ innovationGrants.push(
   "bestFit": "UCSB instructors developing course materials or piloting instructional technology with an evaluation plan.",
   "eligibilityBadge": "UCSB instructors and instructor/graduate-student teams",
   "portalAddedDate": "2026-11-23",
-  "lastVerified": "Nov 30, 2026",
+  "lastVerified": "Dec 1, 2026",
   "inventoryOrigin": "weekly-new",
   "announcementWindow": "Broad discovery, Nov. 23, 2026",
   "scopeDisposition": "included",
@@ -3932,7 +3932,7 @@ innovationGrants.push(
   ],
   "bestFit": "SHSU instructor teams testing and evaluating a teaching change in a course or series of courses.",
   "portalAddedDate": "2026-11-25",
-  "lastVerified": "Nov 30, 2026",
+  "lastVerified": "Dec 1, 2026",
   "inventoryOrigin": "weekly-new",
   "announcementWindow": "Broad discovery, Nov. 25, 2026",
   "scopeDisposition": "included",
@@ -3977,7 +3977,7 @@ innovationGrants.push(
   ],
   "bestFit": "Dartmouth instructors attending pedagogy workshops, seminars or conferences to improve teaching, course design or understanding of learning.",
   "portalAddedDate": "2026-11-25",
-  "lastVerified": "Nov 30, 2026",
+  "lastVerified": "Dec 1, 2026",
   "inventoryOrigin": "weekly-new",
   "announcementWindow": "Broad discovery, Nov. 25, 2026",
   "scopeDisposition": "included",
@@ -4032,7 +4032,7 @@ innovationGrants.push(
   "id": 159,
   "recommendationRank": 52,
   "portalAddedDate": "2026-11-27",
-  "lastVerified": "Nov 30, 2026"
+  "lastVerified": "Dec 1, 2026"
 }),
   grant({
   "title": "Stanford AI in Teaching and Learning Seed Grants: 2027\u201328 watchlist",
@@ -4074,7 +4074,7 @@ innovationGrants.push(
   "id": 160,
   "recommendationRank": 53,
   "portalAddedDate": "2026-11-27",
-  "lastVerified": "Nov 30, 2026"
+  "lastVerified": "Dec 1, 2026"
 }),
 );
 
@@ -4167,7 +4167,7 @@ innovationGrants.push(
   "eligibilityBadge": "Missouri S&T faculty and departments",
   "sourceNotes": "Current complete official Spring 2027 call and November 5 announcement independently inspected November 30. Both publish the $150,000 combined pool and December 10 final deadline; the complete call specifies 11:59 p.m. CT. Public email submission instructions require a maximum five-page narrative, budget and justification, and chair/dean support letter. Projects begin Spring 2027 and finish by December 31, 2027; faculty compensation includes benefits and applicable institutional limits.",
   "qualifiers": [],
-  "lastVerified": "Nov 30, 2026",
+  "lastVerified": "Dec 1, 2026",
   "id": 161,
   "recommendationRank": 54,
   "portalAddedDate": "2026-11-30",
@@ -4215,7 +4215,7 @@ innovationGrants.push(
   "id": 162,
   "recommendationRank": 55,
   "portalAddedDate": "2026-11-30",
-  "lastVerified": "Nov 30, 2026",
+  "lastVerified": "Dec 1, 2026",
   "bestFit": "Clark College faculty and staff tracking future support for student-success projects and teaching innovation."
 })
 );
