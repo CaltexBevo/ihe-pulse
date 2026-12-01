@@ -137,7 +137,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
       <nav className={styles.storyNavigation} aria-label="More Innovation Pulse coverage">
         <Link href="/innovation-pulse"><span>Back to</span><span>Innovation Pulse</span></Link>
         {story.episodeDate && <Link href={`/innovation-pulse/${story.episodeDate}`}>
-          <span>Full edition</span><span>{story.editionNumber ? `Weekly Edition ${story.editionNumber}` : formatShortDate(story.episodeDate)}</span>
+          <span>Full edition</span><span>{story.editionNumber ? `Weekly Edition ${story.editionNumber}` : 'Innovation Pulse'}</span>
         </Link>}
       </nav>
     </article>

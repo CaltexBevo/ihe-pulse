@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './HomepagePulse.module.css';
@@ -21,6 +21,7 @@ export default function HomepageEditionPreview({ stories }: { stories: EditionPr
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(true);
+  const previewHeading = useRef<HTMLHeadingElement>(null);
   const count = stories.length;
   const story = stories[index] ?? stories[0];
 
@@ -52,6 +53,19 @@ export default function HomepageEditionPreview({ stories }: { stories: EditionPr
     setRotate(false);
     setIndex((next + count) % count);
   };
+  const selectFromIndex = (next: number) => {
+    select(next);
+    requestAnimationFrame(() => {
+      const heading = previewHeading.current;
+      if (!heading) return;
+
+      const { top, bottom } = heading.getBoundingClientRect();
+      if (top < 0 || bottom > window.innerHeight) {
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'instant' : 'auto' });
+      }
+    });
+  };
 
   return (
     <div className={styles.editionGrid}>
@@ -60,7 +74,7 @@ export default function HomepageEditionPreview({ stories }: { stories: EditionPr
           {story.image && <Image src={story.image} alt={story.imageAlt || ""} width={1000} height={666} sizes="(max-width: 680px) 96vw, (max-width: 1600px) 49vw, 725px" />}
           <div className={styles.previewCopy}>
             <p className={styles.previewMeta}><b>{story.category}</b><span>{index + 1} / {count}</span></p>
-            <h3><Link href={story.href}>{story.title}</Link></h3>
+            <h3 ref={previewHeading} tabIndex={-1}><Link href={story.href}>{story.title}</Link></h3>
             <p>{story.summary}</p>
             <div className={styles.previewLinks}>
               <Link href={story.href}>Read story</Link>
@@ -80,7 +94,7 @@ export default function HomepageEditionPreview({ stories }: { stories: EditionPr
           {stories.map((item, i) => <li key={item.href} className={i === index ? styles.selected : undefined}>
             <span className={styles.indexNumber} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <Link href={item.href}><span>{item.category}</span>{item.title}</Link>
-            <button type="button" onClick={() => select(i)} aria-controls="homepage-edition-preview" aria-pressed={i === index} aria-label={`Preview ${item.title}`}>Preview</button>
+            <button type="button" onClick={() => selectFromIndex(i)} aria-controls="homepage-edition-preview" aria-pressed={i === index} aria-label={`Preview ${item.title}`}>Preview</button>
           </li>)}
         </ol>
       </div>

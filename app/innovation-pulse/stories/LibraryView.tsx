@@ -18,6 +18,6 @@ export default function LibraryView({ stories, editions, tab }: { stories: Libra
     </nav>
     {active === "editions"
       ? <ArchiveListClient episodes={editions} />
-      : <AllStoriesClient key={active} stories={active === "features" ? stories.filter(story => story.href.startsWith("/feature-coverage/")) : stories} embedded />}
+      : <AllStoriesClient key={active} collection={active} stories={active === "features" ? stories.filter(story => story.href.startsWith("/feature-coverage/")) : stories} embedded />}
   </div>;
 }

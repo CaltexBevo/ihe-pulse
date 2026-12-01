@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import styles from './HomepageShell.module.css';
 
 export default function HomepageWelcome() {
@@ -7,7 +6,7 @@ export default function HomepageWelcome() {
       <h1 id="homepage-title">Explore New Ideas. <em>Shape Higher Ed Together.</em></h1>
       <div className={styles.welcomeCopy}>
         <p>Learn from research and one another, and put practical ideas to work in our teaching and on our campuses.</p>
-        <Link href="#resources">Tools and resources</Link>
+        <a href="#resources">Tools and resources</a>
       </div>
     </section>
   );

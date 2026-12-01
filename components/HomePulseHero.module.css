@@ -831,7 +831,7 @@
 
 @media (max-width: 680px) {
   .cornellCover { min-height: clamp(310px, 80vw, 389px); display: flex; align-items: flex-end; }
-  .cornellCover img { object-position: 70% 48%; }
+  .cornellCover img { object-position: 99% 50%; }
   .cornellCover::after { background: linear-gradient(0deg, #f3e9d1 0%, #f3e9d1fc 23%, #f3e9d1d6 38%, #f3e9d11f 60%, transparent 73%); }
   .cornellTitle { max-width: 100%; padding: 14px 17px 16px; }
   .cornellTitle h1, .cornellTitle h2 { font-size: clamp(34px, 8.5vw, 46px); margin: 8px 0 6px; }

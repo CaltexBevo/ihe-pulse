@@ -6,7 +6,6 @@ import HomepageEditionPreview from './HomepageEditionPreview';
 import HomepageResources from './HomepageResources';
 import { FEATURED_COVERAGE, featureCardSource } from '@/lib/data/featured-coverage';
 import {
-  formatPulseDate,
   getStoriesByV4Category,
   generateSlug,
   V4_CATEGORY_SLUGS,
@@ -50,22 +49,6 @@ const edition22Art: Record<string, { file: string; alt: string }> = {
     file: 'charter', alt: 'Understand what workers need from AI. Inside Charter’s survey of AI users.',
   },
 };
-
-function formatCoverageRange(episode: InnovationPulseEpisode): string {
-  if (!episode.weekCovered) return formatPulseDate(episode.date);
-
-  const [startDate, endDate] = episode.weekCovered.split('/');
-  const start = new Date(`${startDate}T12:00:00`);
-  const end = new Date(`${endDate}T12:00:00`);
-  const startMonth = start.toLocaleDateString('en-US', { month: 'long' });
-  const endMonth = end.toLocaleDateString('en-US', { month: 'long' });
-  const startDay = start.getDate();
-  const endDay = end.getDate();
-
-  return startMonth === endMonth
-    ? `${startMonth} ${startDay}–${endDay}`
-    : `${startMonth} ${startDay} – ${endMonth} ${endDay}`;
-}
 
 export default function HomepagePulse({ episode, funding }: HomepagePulseProps) {
   const episodeStories = episode ? getHomepageEpisodeStories(episode).map((story) => {
@@ -111,7 +94,7 @@ export default function HomepagePulse({ episode, funding }: HomepagePulseProps) 
         <header className={styles.sectionHeader}>
           <div>
             <h2 id="quick-hits-heading">Inside <em>{episode.editionNumber ? `Edition ${episode.editionNumber}` : 'this week’s edition'}</em></h2>
-            <p>{previews.length} {previews.length === 1 ? 'story' : 'stories'} · {formatCoverageRange(episode)}</p>
+            <p>{previews.length} {previews.length === 1 ? 'story' : 'stories'}</p>
           </div>
           <div className={styles.sectionLinks}>
             <Link href={`/innovation-pulse/${episode.date}`}>Read the full edition</Link>

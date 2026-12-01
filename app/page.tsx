@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { Suspense } from 'react';
 import HomeEpisodePlayer from '@/components/HomeEpisodePlayer';
 import HomeGrantSpotlight, { HomeGrantTeaser } from '@/components/HomeGrantSpotlight';
@@ -6,7 +5,7 @@ import HomepagePulse from './homepage/HomepagePulse';
 import HomepageWelcome from './homepage/HomepageWelcome';
 import HomepageFeature from './homepage/HomepageFeature';
 import MoreStoriesToExplore, { ArchiveStoriesSidebar } from './homepage/MoreStoriesToExplore';
-import { formatWeekCovered, getLatestEpisode } from '@/lib/data/innovation-pulse';
+import { getLatestEpisode } from '@/lib/data/innovation-pulse';
 import { getHomepageQuickHits } from '@/lib/homepagePulse';
 import styles from './homepage/HomepageShell.module.css';
 
@@ -23,25 +22,25 @@ export default function Home() {
     headline: episode.deepDive.title,
     fallbackArtwork: episode.deepDive.heroImage || episode.deepDive.image || '',
     storyCount: 1 + getHomepageQuickHits(episode).length,
-    weekLabel: formatWeekCovered(episode),
+    editionNumber: episode.editionNumber,
   };
 
   return (
     <div className={styles.homepage} data-homepage>
       <HomepageWelcome />
       <nav className={styles.sectionLinks} aria-label="On this page">
-        <Link href="#latest">Latest stories</Link>
-        <Link href="#feature">Original Feature</Link>
-        <Link href="#funding">Find grants</Link>
-        <Link href="#resources">Tools</Link>
+        <a href="#latest">Latest stories</a>
+        <a href="#feature">Original Feature</a>
+        <a href="#funding">Find grants</a>
+        <a href="#resources">Tools</a>
       </nav>
       <div className={styles.leadRow}>
-        {hero && <HomeEpisodePlayer latestEpisode={hero} compact />}
+        {hero && <div className={styles.leadPlayer}><HomeEpisodePlayer latestEpisode={hero} compact /></div>}
+        <HomepageFeature />
         <Suspense fallback={<ArchiveStoriesSidebar funding={<HomeGrantTeaser />} />}>
           <MoreStoriesToExplore funding={<HomeGrantTeaser />} />
         </Suspense>
       </div>
-      <HomepageFeature />
       <HomepagePulse episode={episode} funding={<HomeGrantSpotlight />} />
     </div>
   );

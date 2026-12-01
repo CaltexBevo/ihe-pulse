@@ -18,7 +18,6 @@ import {
   type KeyboardEvent,
 } from 'react';
 import type { InnovationPulseEpisode } from '@/lib/data/innovation-pulse-types';
-import { formatWeekCovered } from '@/lib/data/innovation-pulse-types';
 import {
   getHomePulseArtwork,
   getPulseEpisodeThumbnail,
@@ -40,7 +39,7 @@ export interface HomePulseHeroViewModel {
   fallbackArtwork: string;
   weeklyHeroImageUrl?: string;
   storyCount: number;
-  weekLabel: string;
+  editionNumber?: number;
 }
 
 export type HomePulseHeroEpisode =
@@ -86,7 +85,7 @@ export default function HomePulseHero({
   const [audioError, setAudioError] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const usesPreparedViewModel = 'weekLabel' in episode;
+  const usesPreparedViewModel = 'headline' in episode;
   const headline = usesPreparedViewModel
     ? episode.headline
     : episode.deepDive?.title || 'The Innovation Pulse';
@@ -103,9 +102,7 @@ export default function HomePulseHero({
   const storyCount = usesPreparedViewModel
     ? episode.storyCount
     : 1 + getHomepageQuickHits(episode).length;
-  const weekLabel = usesPreparedViewModel
-    ? episode.weekLabel
-    : formatWeekCovered(episode);
+  const editionLabel = episode.editionNumber ? `Edition ${episode.editionNumber}` : '';
   const roundedMinutes = Math.max(1, Math.round(fallbackDuration / 60));
   const supportCopy = getHomePulseSupportCopy(episode.date);
   const usesApprovedCollage = episode.date === '2026-08-28';
@@ -280,7 +277,7 @@ export default function HomePulseHero({
           <Link href="/innovation-pulse/story/cornell-puts-students-in-charge-of-questioning-classroom-ai" className={styles.cornellCover}>
             <Image src="/images/wavelength/home/cornell-hero.webp" alt="" fill sizes="(max-width: 680px) 96vw, 66vw" priority />
             <div className={styles.cornellTitle}>
-              <p className={styles.cornellMeta}>Innovation Pulse <span>Edition 22 · Oct 23</span></p>
+              <p className={styles.cornellMeta}>Innovation Pulse <span>Edition 22</span></p>
               <Heading id="home-pulse-title">Inside Cornell’s <em>AI Parliament.</em></Heading>
               <p>Architecture students debate a simulated Parliament over London’s smoky air in 1661.</p>
             </div>
@@ -475,10 +472,12 @@ export default function HomePulseHero({
           aria-label="Innovation Pulse listening options"
         >
           <div className={styles.actionHeading}>
-            <p className={styles.showName}>Innovation Pulse{compact ? ` · ${weekLabel}` : ""}</p>
+            <p className={styles.showName}>Innovation Pulse{compact && editionLabel && ` · ${editionLabel}`}</p>
             <p className={styles.episodeMeta}>
-              <span>{compact ? "With Dr. Norma Jones" : weekLabel}</span>
-              <span className={styles.metaDivider} aria-hidden="true" />
+              {(compact || editionLabel) && <>
+                <span>{compact ? "With Dr. Norma Jones" : editionLabel}</span>
+                {episode.audioDuration && <span className={styles.metaDivider} aria-hidden="true" />}
+              </>}
               <span>{episode.audioDuration}</span>
             </p>
           </div>

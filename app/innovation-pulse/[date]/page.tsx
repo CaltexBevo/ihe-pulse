@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import WeeklyEditionView from "@/components/WeeklyEditionView";
-import { getAllEpisodes, getEpisodeByDate, getEpisodeDates, formatPulseDate } from "@/lib/data/innovation-pulse";
+import { getAllEpisodes, getEpisodeByDate, getEpisodeDates } from "@/lib/data/innovation-pulse";
 import { pageMetadata } from "@/lib/og";
 
 // ISR: Revalidate every 60 seconds so new episodes appear quickly
@@ -27,7 +27,7 @@ export async function generateMetadata({
     return { title: "Edition Not Found | Innovation Pulse" };
   }
   return pageMetadata({
-    title: `${episode.editionNumber ? `Weekly Edition ${episode.editionNumber}` : formatPulseDate(date)} | Innovation Pulse`,
+    title: `${episode.editionNumber ? `Weekly Edition ${episode.editionNumber}` : episode.deepDive.title} | Innovation Pulse`,
     description: episode.editorialHook,
     path: `/innovation-pulse/${date}`,
     type: "article",

@@ -4,6 +4,8 @@ import StoryPreviewCard, { GRID_IMAGE_SIZES } from '@/components/StoryPreviewCar
 import EditionLink from '@/components/EditionLink';
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useLibraryBrowsing } from '../stories/useLibraryBrowsing';
+import libraryStyles from '../stories/AllStories.module.css';
 import styles from './archive.module.css';
 import { APPROVED_SEPTEMBER_11_HERO } from '@/components/ApprovedSeptember11HeroArtwork';
 import approvedArtworkStyles from '@/components/ApprovedSeptember11HeroArtwork.module.css';
@@ -74,9 +76,10 @@ function Artwork({ episode, priority = false }: { episode: ArchiveEpisodeData; p
 }
 
 export default function ArchiveListClient({ episodes }: ArchiveListClientProps) {
+  const searchInput = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const activeEpisodeRef = useRef<ArchiveEpisodeData | null>(null);
-  const [query, setQuery] = useState('');
+  const [{ query }, setBrowsing] = useLibraryBrowsing({ query: '' }, 'editions');
   const [activeDate, setActiveDate] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -149,7 +152,7 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
         stopActiveAudio();
       }
     }
-    setQuery(nextQuery);
+    setBrowsing({ query: nextQuery });
   };
 
   const toggleEpisode = (episode: ArchiveEpisodeData) => {
@@ -224,6 +227,7 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
               <path d="m16.5 16.5 4 4" />
             </svg>
             <input
+              ref={searchInput}
               type="search"
               value={query}
               onChange={(event) => handleSearchChange(event.currentTarget.value)}
@@ -232,16 +236,23 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
           </label>
         </div>
 
-        {query.trim() && (
-          <p className={styles.matchCount} aria-live="polite">
-            {matchCount} {matchCount === 1 ? 'edition matches' : 'editions match'} “{query.trim()}”
+        <div className={libraryStyles.resultTools}>
+          <p className={libraryStyles.count} role="status">
+            {matchCount} {matchCount === 1 ? 'edition' : 'editions'}
+            {query.trim() && ` ${matchCount === 1 ? 'matches' : 'match'} “${query.trim()}”`}
           </p>
-        )}
+          {query && (
+            <button type="button" className={libraryStyles.reset} onClick={() => {
+              handleSearchChange('');
+              searchInput.current?.focus();
+            }}>Clear search</button>
+          )}
+        </div>
 
         <div className={styles.cardGrid}>
           {filteredEpisodes.map((episode) => (
             <StoryPreviewCard key={episode.date} title={episode.headline} intro={episode.summary}
-              category={'Weekly edition · '+episode.storyCount+' stories'} dateLabel={episode.weekLabel}
+              category={'Weekly edition · '+episode.storyCount+' stories'}
               href={'/innovation-pulse/'+episode.date} artwork={<Artwork episode={episode} />}>
                 <div className={styles.cardActions}>
                   <button

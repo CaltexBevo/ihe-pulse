@@ -350,19 +350,11 @@
 
 .search input::placeholder { color: var(--text-muted); }
 
-.matchCount {
-  margin-top: 16px;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-}
-
 .cardGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: 24px;
-  margin-top: 18px;
 }
 
 .card {
