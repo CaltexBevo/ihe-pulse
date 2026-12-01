@@ -21,7 +21,7 @@ const sections = [
 export default function PrivacyPolicyPage() {
   return (
     <WavelengthUtilityDocument category="Legal" title="Privacy Policy" deck="Last updated: February 27, 2026" sections={sections}>
-      <section id="information-we-collect">
+      <section id="information-we-collect" tabIndex={-1}>
         <h2>
           Information We Collect
         </h2>
@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
         </ul>
       </section>
 
-      <section id="how-we-use-your-information">
+      <section id="how-we-use-your-information" tabIndex={-1}>
         <h2>
           How We Use Your Information
         </h2>
@@ -64,14 +64,14 @@ export default function PrivacyPolicyPage() {
         </ul>
       </section>
 
-      <section id="email-choices-and-grant-alerts">
+      <section id="email-choices-and-grant-alerts" tabIndex={-1}>
         <h2>Email choices and grant alerts</h2>
         <p>
           When you subscribe, we store your first and last name, email address, email choices, and any grant criteria you provide with Mailchimp. We use your selected institution types, locations, focus areas, and minimum award amount to match newly listed grants for weekly alerts. Use the secure update-preferences link in an email from us to change your choices, or the unsubscribe link to stop emails.
         </p>
       </section>
 
-      <section id="third-party-services">
+      <section id="third-party-services" tabIndex={-1}>
         <h2>
           Third-Party Services
         </h2>
@@ -91,7 +91,7 @@ export default function PrivacyPolicyPage() {
         </ul>
       </section>
 
-      <section id="your-rights">
+      <section id="your-rights" tabIndex={-1}>
         <h2>
           Your Rights
         </h2>
@@ -103,7 +103,7 @@ export default function PrivacyPolicyPage() {
         </p>
       </section>
 
-      <section id="data-security">
+      <section id="data-security" tabIndex={-1}>
         <h2>
           Data Security
         </h2>
@@ -112,7 +112,7 @@ export default function PrivacyPolicyPage() {
         </p>
       </section>
 
-      <section id="contact-us">
+      <section id="contact-us" tabIndex={-1}>
         <h2>
           Contact Us
         </h2>

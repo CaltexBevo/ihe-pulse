@@ -5,6 +5,7 @@ import { episodes } from "@/lib/data/episodes";
 import { pageMetadata } from "@/lib/og";
 import PodcastArchive from "./PodcastArchive";
 import { podcastPlatforms } from "./platforms";
+import podcastStyles from "./podcast.module.css";
 
 export const metadata = pageMetadata({
   title: "Podcast | Innovating Higher Ed",
@@ -25,6 +26,9 @@ export default function PodcastPage() {
           Real talk with the educators, administrators, and builders who are figuring out how AI
           actually works in higher education — not how it&apos;s supposed to.
         </p>
+        <div className={podcastStyles.pageLinks}>
+          <a href="#podcast-archive-heading" className={styles.platformLink}>Browse Interviews</a>
+        </div>
       </header>
 
       {featuredEpisode && (

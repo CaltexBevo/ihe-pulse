@@ -36,6 +36,7 @@ export interface HomePulseHeroViewModel {
   audioUrl: string;
   audioDuration: string;
   headline: string;
+  preview?: string;
   fallbackArtwork: string;
   weeklyHeroImageUrl?: string;
   storyCount: number;
@@ -89,6 +90,7 @@ export default function HomePulseHero({
   const headline = usesPreparedViewModel
     ? episode.headline
     : episode.deepDive?.title || 'The Innovation Pulse';
+  const preview = usesPreparedViewModel ? episode.preview : episode.deepDive?.preview;
   const styledArtwork = getHomePulseArtwork(episode.date);
   const fallbackArtwork = usesPreparedViewModel
     ? episode.fallbackArtwork
@@ -274,12 +276,14 @@ export default function HomePulseHero({
 
       {studioCover ? (
         <div className={styles.cornellFrame}>
-          <Link href="/innovation-pulse/story/cornell-puts-students-in-charge-of-questioning-classroom-ai" className={styles.cornellCover}>
-            <Image src="/images/wavelength/home/cornell-hero.webp" alt="" fill sizes="(max-width: 680px) 96vw, 66vw" priority />
+          <Link href="/innovation-pulse/story/cornell-puts-students-in-charge-of-questioning-classroom-ai" className={styles.cornellCover} aria-labelledby="home-pulse-title">
+            <div className={styles.cornellArtwork}>
+              <Image src="/images/wavelength/home/cornell-hero.webp" alt="" fill sizes="(max-width: 680px) 96vw, 66vw" priority />
+            </div>
             <div className={styles.cornellTitle}>
               <p className={styles.cornellMeta}>Innovation Pulse <span>Edition 22</span></p>
-              <Heading id="home-pulse-title">Inside Cornell’s <em>AI Parliament.</em></Heading>
-              <p>Architecture students debate a simulated Parliament over London’s smoky air in 1661.</p>
+              <Heading id="home-pulse-title">{headline}</Heading>
+              {preview && <p>{preview}</p>}
             </div>
           </Link>
           <a className={styles.cornellSource} href="https://news.cornell.edu/stories/2026/10/cute-robots-historical-chatbots-ai-classroom-grows-more-sophisticated" target="_blank" rel="noopener noreferrer">Source · Cornell Chronicle</a>

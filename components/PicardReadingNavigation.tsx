@@ -14,16 +14,25 @@ const entries = [
 export default function PicardReadingProgress() {
   const bar = useRef<HTMLSpanElement>(null);
   useEffect(() => {
+    const article = document.getElementById('picard-feature-text');
+    if (!article) return;
+
     const update = () => {
-      const root = document.documentElement;
-      const available = root.scrollHeight - root.clientHeight;
-      const progress = available > 0 ? Math.min(100, Math.max(0, 100 * root.scrollTop / available)) : 0;
+      const { height, top } = article.getBoundingClientRect();
+      const distance = Math.max(1, height - window.innerHeight);
+      const progress = Math.min(100, Math.max(0, -100 * top / distance));
       if (bar.current) bar.current.style.width = `${progress}%`;
     };
+    const resize = new ResizeObserver(update);
+    resize.observe(article);
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
-    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+    return () => {
+      resize.disconnect();
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
   return <div className={styles.readingProgress} aria-hidden="true"><span ref={bar} /></div>;
 }

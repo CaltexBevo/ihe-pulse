@@ -20,6 +20,7 @@ export default function Home() {
     audioUrl: episode.audioUrl,
     audioDuration: episode.audioDuration,
     headline: episode.deepDive.title,
+    preview: episode.deepDive.preview,
     fallbackArtwork: episode.deepDive.heroImage || episode.deepDive.image || '',
     storyCount: 1 + getHomepageQuickHits(episode).length,
     editionNumber: episode.editionNumber,

@@ -188,10 +188,10 @@ export default function InnovationGrantsPage() {
               priority
             />
             <h2 id="portal-statement">Your innovation. <em>Our grant portal.</em></h2>
-            <p>Start with the filters below to explore higher-education grant opportunities by who can apply, what they fund, and when they close. Each listing points you to the official funder for details.</p>
+            <p>Start with the <a href="#portal-finder">filters below</a> to explore higher-education grant opportunities by who can apply, what they fund, and when they close. Each listing points you to the official funder for details.</p>
           </section>
 
-          <section className="finder" aria-labelledby="finder-heading">
+          <section className="finder" id="portal-finder" tabIndex={-1} aria-labelledby="finder-heading">
             <h2 id="finder-heading">Tell us what you&apos;re <em>working on</em></h2>
             <p className="sub">Choose the broadest fit that feels right. You can refine every field in the full directory.</p>
             <GrantFinder />

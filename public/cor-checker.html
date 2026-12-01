@@ -155,18 +155,18 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 
   <!-- Stage: Upload -->
   <div id="stageUpload" class="stage active">
-    <div class="dropzone" id="dropzone">
-      <div class="dropzone-icon">📄</div>
-      <h3>Drop your COR PDF here</h3>
-      <p>or click to browse — PDF format only</p>
-    </div>
+    <button type="button" class="dropzone" id="dropzone">
+      <span class="dropzone-icon" aria-hidden="true">📄</span>
+      <strong>Drop your COR PDF here</strong>
+      <span>or click to browse — PDF format only</span>
+    </button>
     <div class="file-info" id="fileInfo">
       <span class="icon">📎</span>
       <div class="meta">
         <div class="name" id="fileName"></div>
         <div class="size" id="fileSize"></div>
       </div>
-      <button class="remove" id="removeFile">✕</button>
+      <button class="remove" id="removeFile" aria-label="Remove selected PDF">✕</button>
     </div>
     <button class="analyze-btn" id="analyzeBtn">Analyze Compliance</button>
   </div>
@@ -619,6 +619,7 @@ function renderResults(findings){
     </div>
   `;
 
+  let findingIndex = 0;
   for(const sec of sectionOrder){
     const items=grouped[sec];
     if(!items)continue;
@@ -628,16 +629,17 @@ function renderResults(findings){
     
     html+=`<div class="section-group"><div class="section-group-title">${sec}</div>`;
     for(const f of items){
+      const panelId = "finding-panel-" + (++findingIndex);
       const prongTags=f.prongs.map(p=>`<span style="display:inline-block;font-size:.65rem;background:var(--accent-bg);color:var(--accent);padding:.1rem .4rem;border-radius:3px;margin-right:.25rem">${p}</span>`).join('');
       html+=`
-        <div class="finding" onclick="this.classList.toggle('open')">
-          <div class="finding-header">
-            <div class="finding-severity ${f.severity}"></div>
-            <div class="finding-title">${f.title} ${prongTags}</div>
+        <div class="finding">
+          <button type="button" class="finding-header" aria-expanded="false" aria-controls="${panelId}">
+            <span class="finding-severity ${f.severity}" aria-hidden="true"></span>
+            <span class="finding-title">${f.title} ${prongTags}</span>
             <span class="finding-badge ${f.severity}">${f.severity}</span>
-            <span class="finding-chevron">▸</span>
-          </div>
-          <div class="finding-body">
+            <span class="finding-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="finding-body" id="${panelId}">
             <div class="label">Current Language / Finding</div>
             <div class="current-lang">${escHtml(f.current)}</div>
             <div class="label">Suggested Language</div>
@@ -664,6 +666,11 @@ function renderResults(findings){
     </div>`;
 
   el.innerHTML=html;
+  el.querySelectorAll('.finding-header').forEach(button => {
+    button.addEventListener('click', () => {
+      setFindingOpen(button, button.getAttribute('aria-expanded') !== 'true');
+    });
+  });
 }
 
 function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')}
@@ -677,8 +684,12 @@ function copyText(btn,t){
     btn.textContent='Copy failed — select and copy manually';setTimeout(()=>{btn.textContent='📋 Copy suggestion'},2500);
   });
 }
-function expandAll(){document.querySelectorAll('.finding').forEach(f=>f.classList.add('open'))}
-function collapseAll(){document.querySelectorAll('.finding').forEach(f=>f.classList.remove('open'))}
+function setFindingOpen(button, open) {
+  button.setAttribute('aria-expanded', String(open));
+  button.closest('.finding').classList.toggle('open', open);
+}
+function expandAll(){document.querySelectorAll('.finding-header').forEach(button=>setFindingOpen(button,true))}
+function collapseAll(){document.querySelectorAll('.finding-header').forEach(button=>setFindingOpen(button,false))}
 </script>
 </body>
 </html>

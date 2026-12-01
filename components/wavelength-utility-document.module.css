@@ -152,3 +152,9 @@
     gap: 9px 15px;
   }
 }
+
+.contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+}

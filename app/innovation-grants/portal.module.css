@@ -142,6 +142,7 @@
 
 .home :global(.finder) {
   padding: clamp(19px, 2.6vw, 35px);
+  scroll-margin-top: 84px;
   border-radius: 12px;
   border: 1px solid var(--grant-control-line);
   background: var(--grant-control);
@@ -829,4 +830,47 @@
 
 @media (forced-colors: active) {
   .home :global(.funding b) { color: CanvasText; }
+}
+
+.results :global(#resultsHeading) {
+  scroll-margin-top: 84px;
+}
+
+.results :global(.jump-results) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  margin-bottom: 10px;
+  font-size: .84rem;
+  font-weight: 650;
+}
+
+.results :global(.browse-directory) {
+  min-height: 42px;
+  margin-bottom: 10px;
+  color: var(--grant-blue);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.results :global(.filter-counter) {
+  min-width: 21px;
+  padding: 2px 5px;
+  border-radius: 99px;
+  background: var(--grant-blue);
+  color: var(--grant-paper);
+  text-align: center;
+  font-size: .73rem;
+}
+
+@media (max-width: 720px) {
+  .results :global(.mobile-filters) {
+    gap: 7px;
+  }
+
+  .results :global(.jump-results) {
+    min-height: 30px;
+  }
 }

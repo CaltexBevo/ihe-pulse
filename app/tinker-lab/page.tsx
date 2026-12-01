@@ -54,7 +54,10 @@ export default function TinkerLabPage() {
           </div>
         </Link>
       ) : (
-        <p className={styles.empty}>No experiments are currently published.</p>
+        <div className={styles.empty}>
+          <p>No experiments are currently published.</p>
+          <Link href="/innovation-pulse/stories?tab=features" className={styles.back}>Browse Original Features</Link>
+        </div>
       )}
 
       {otherPosts.length > 0 && (

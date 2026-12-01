@@ -20,7 +20,7 @@ const sections = [
 export default function AIDisclosurePage() {
   return (
     <WavelengthUtilityDocument category="Transparency" title="AI Disclosure" deck="Human writing and editorial judgment, supported by AI" sections={sections}>
-      <section id="our-philosophy" className={styles.philosophy}>
+      <section id="our-philosophy" tabIndex={-1} className={styles.philosophy}>
         <h2>
           Our Philosophy
         </h2>
@@ -29,7 +29,7 @@ export default function AIDisclosurePage() {
         </p>
       </section>
 
-      <section id="how-people-and-ai-work-together">
+      <section id="how-people-and-ai-work-together" tabIndex={-1}>
         <h2>
           How People and AI Work Together
         </h2>
@@ -82,7 +82,7 @@ export default function AIDisclosurePage() {
         </div>
       </section>
 
-      <section id="what-we-dont-do">
+      <section id="what-we-dont-do" tabIndex={-1}>
         <h2>
           What We Don&apos;t Do
         </h2>
@@ -99,7 +99,7 @@ export default function AIDisclosurePage() {
         </ul>
       </section>
 
-      <section id="ai-tools-we-use">
+      <section id="ai-tools-we-use" tabIndex={-1}>
         <h2>
           AI Tools We Use
         </h2>
@@ -120,7 +120,7 @@ export default function AIDisclosurePage() {
         </ul>
       </section>
 
-      <section id="questions">
+      <section id="questions" tabIndex={-1}>
         <h2>
           Questions?
         </h2>

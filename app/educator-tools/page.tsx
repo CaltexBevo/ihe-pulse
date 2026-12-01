@@ -20,6 +20,7 @@ import {
    ============================================ */
 
 interface EducatorTool {
+  id: string;
   title: string;
   description: string;
   features: string[];
@@ -33,6 +34,7 @@ interface EducatorTool {
 const educatorTools: EducatorTool[] = [
   // Innovating Higher Ed / Cyber Doctor tools first
   {
+    id: 'canvas-quiz-builder',
     title: 'Canvas Quiz Builder (QTI Export)',
     description:
       'Build quiz question packages that import directly into Canvas New Quizzes. Paste your questions, choose from five question types — Multiple Choice, True/False, Multiple Answer, Fill in the Blank, and Essay — then export a single QTI 2.1 ZIP file ready for Canvas import. No software to install, no account needed. Everything runs in your browser.',
@@ -49,6 +51,7 @@ const educatorTools: EducatorTool[] = [
     attribution: 'A Cyber Doctor · Norma Jones Build',
   },
   {
+    id: 'cor-checker',
     title: 'COR Checker',
     description:
       'Analyze your Course Outline of Record against California Title 5 §55001.5(b) IDEAA compliance requirements. Upload your COR as a PDF and get an instant analysis of 8 sections with keyword detection and discipline-specific suggestions.',
@@ -65,6 +68,7 @@ const educatorTools: EducatorTool[] = [
   },
   // PlayLab tools
   {
+    id: 'syllabot',
     title: 'Syllabot',
     description:
       'Writing a clear and fair AI policy for your syllabus can be stressful. Syllabot is a guided tool that helps you generate course-ready language in minutes. By answering a short set of questions, you can create a practical, student-friendly policy tailored to your specific course and teaching style.',
@@ -80,6 +84,7 @@ const educatorTools: EducatorTool[] = [
     icon: Shield,
   },
   {
+    id: 'ai-redesign',
     title: 'AI Redesign',
     description:
       'Struggling to create meaningful, AI-resistant assignments? Assessment Design Assistant is a guided tool that helps transform your existing assessments into authentic learning experiences. The tool guides you through a collaborative redesign process, offering research-backed suggestions tailored to your course and learning objectives.',
@@ -95,6 +100,7 @@ const educatorTools: EducatorTool[] = [
     icon: ClipboardCheck,
   },
   {
+    id: 'equigrade-mentor',
     title: 'EquiGrade Mentor',
     description:
       'Grading first-generation students fairly can feel overwhelming. EquiGrade Mentor is your personalized guide to equitable grading. It helps you transform grading practices to empower diverse learners.',
@@ -118,9 +124,10 @@ function ToolCard({ tool, accent }: { tool: EducatorTool; accent: string }) {
   const Icon = tool.icon;
 
   return (
-    <div
+    <article
       className={styles.tool}
       style={{ '--tool-accent': accent } as React.CSSProperties}
+      aria-labelledby={tool.id}
     >
       {/* Accent strip at top */}
       <div className="h-[3px]" style={{ background: accent }} />
@@ -135,9 +142,9 @@ function ToolCard({ tool, accent }: { tool: EducatorTool; accent: string }) {
             <Icon size={24} style={{ color: accent }} />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className={styles.toolTitle}>
+            <h2 id={tool.id} className={styles.toolTitle} tabIndex={-1}>
               {tool.title}
-            </h3>
+            </h2>
             {tool.platform && (
               <span className="text-[0.72rem] font-mono text-[var(--text-muted)] uppercase tracking-wider">
                 Built on {tool.platform}
@@ -185,7 +192,7 @@ function ToolCard({ tool, accent }: { tool: EducatorTool; accent: string }) {
           {tool.cta}
         </a>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -220,13 +227,21 @@ export default function EducatorToolsPage() {
             </p>
           </div>
 
+          <nav className={styles.toolLinks} aria-label="Jump to an educator tool">
+            <ul>
+              {educatorTools.map(tool => (
+                <li key={tool.id}><a href={`#${tool.id}`}>{tool.title}</a></li>
+              ))}
+            </ul>
+          </nav>
+
           {/* ==========================================
               Tool Cards Grid (2x2)
               ========================================== */}
           <section className={styles.toolsSection}>
             <div className={styles.tools}>
               {educatorTools.map((tool, i) => (
-                <ToolCard key={i} tool={tool} accent={paletteFor(i)} />
+                <ToolCard key={tool.id} tool={tool} accent={paletteFor(i)} />
               ))}
             </div>
           </section>

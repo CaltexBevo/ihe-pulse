@@ -33,6 +33,7 @@
 .guide {
   max-width: 760px;
   margin-top: 26px;
+  scroll-margin-top: 88px;
   padding-inline: clamp(13px, 4vw, 25px);
   border-top: 2px solid var(--cyan);
   background: var(--wavelength-band, var(--surface));
@@ -55,13 +56,13 @@
 }
 
 .guide summary::after {
-  content: "Show";
+  content: "Show" / "";
   color: var(--cyan);
   font-size: .8em;
 }
 
 .guide[open] summary::after {
-  content: "Hide";
+  content: "Hide" / "";
 }
 
 .guide > div {

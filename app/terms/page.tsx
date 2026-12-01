@@ -23,7 +23,7 @@ const sections = [
 export default function TermsOfUsePage() {
   return (
     <WavelengthUtilityDocument category="Legal" title="Terms of Use" deck="Last updated: February 27, 2026" sections={sections}>
-      <section id="acceptance-of-terms">
+      <section id="acceptance-of-terms" tabIndex={-1}>
         <h2>
           Acceptance of Terms
         </h2>
@@ -32,7 +32,7 @@ export default function TermsOfUsePage() {
         </p>
       </section>
 
-      <section id="use-of-content">
+      <section id="use-of-content" tabIndex={-1}>
         <h2>
           Use of Content
         </h2>
@@ -52,7 +52,7 @@ export default function TermsOfUsePage() {
         </ul>
       </section>
 
-      <section id="ai-tools-recommendations">
+      <section id="ai-tools-recommendations" tabIndex={-1}>
         <h2>
           AI Tools & Recommendations
         </h2>
@@ -61,7 +61,7 @@ export default function TermsOfUsePage() {
         </p>
       </section>
 
-      <section id="user-submissions">
+      <section id="user-submissions" tabIndex={-1}>
         <h2>
           User Submissions
         </h2>
@@ -70,7 +70,7 @@ export default function TermsOfUsePage() {
         </p>
       </section>
 
-      <section id="intellectual-property">
+      <section id="intellectual-property" tabIndex={-1}>
         <h2>
           Intellectual Property
         </h2>
@@ -79,7 +79,7 @@ export default function TermsOfUsePage() {
         </p>
       </section>
 
-      <section id="disclaimer-of-warranties">
+      <section id="disclaimer-of-warranties" tabIndex={-1}>
         <h2>
           Disclaimer of Warranties
         </h2>
@@ -88,7 +88,7 @@ export default function TermsOfUsePage() {
         </p>
       </section>
 
-      <section id="limitation-of-liability">
+      <section id="limitation-of-liability" tabIndex={-1}>
         <h2>
           Limitation of Liability
         </h2>
@@ -97,7 +97,7 @@ export default function TermsOfUsePage() {
         </p>
       </section>
 
-      <section id="changes-to-terms">
+      <section id="changes-to-terms" tabIndex={-1}>
         <h2>
           Changes to Terms
         </h2>
@@ -106,7 +106,7 @@ export default function TermsOfUsePage() {
         </p>
       </section>
 
-      <section id="contact">
+      <section id="contact" tabIndex={-1}>
         <h2>
           Contact
         </h2>

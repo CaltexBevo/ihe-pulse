@@ -119,6 +119,30 @@
   color: var(--text-muted);
 }
 
+.officialReadingLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.125rem;
+  margin-top: 0.9rem;
+}
+
+.officialReadingLinks a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  color: var(--cyan);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.officialArticle,
+.officialSources h2,
+.teachingVideo {
+  scroll-margin-block-start: 2rem;
+}
+
 .officialFeatureArt {
   min-width: 0;
   overflow: hidden;

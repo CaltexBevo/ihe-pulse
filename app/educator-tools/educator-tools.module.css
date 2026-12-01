@@ -7,7 +7,7 @@
   margin-inline: auto;
 }
 
-.intro { margin-bottom: clamp(32px, 4.4vw, 60px); }
+.intro { margin-bottom: clamp(16px, 2vw, 28px); }
 
 .kicker {
   display: inline-flex;
@@ -32,6 +32,28 @@
   font-size: clamp(1rem, 1.6vw, 1.16rem);
   line-height: 1.65;
 }
+
+.toolLinks { margin-bottom: clamp(16px, 2vw, 28px); }
+
+.toolLinks ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.toolLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--cyan);
+  font-size: .85rem;
+  text-underline-offset: .2em;
+}
+
+.toolLinks a:hover { border-color: var(--cyan); text-decoration: underline; }
 
 .toolsSection { margin-bottom: 38px; }
 .tools { display: grid; }
@@ -72,7 +94,8 @@
   text-wrap: pretty;
 }
 
-.toolTitle { margin: 0 0 5px; }
+.toolTitle { margin: 0 0 5px; scroll-margin-top: 6rem; }
+.toolTitle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 
 .description {
   grid-area: description;

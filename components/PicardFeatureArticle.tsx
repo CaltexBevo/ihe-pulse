@@ -12,7 +12,7 @@ export default function PicardFeatureArticle() {
     <PicardReadingProgress />
     <div className={styles.reading} id="read">
       <PicardContents />
-      <article className={styles.article}>
+      <article className={styles.article} id="picard-feature-text">
         {feature.sections.map((section,index) => <section data-picard-section className={styles.articleSection} id={PICARD_SECTIONS[index].id} key={PICARD_SECTIONS[index].id} aria-labelledby={`heading-${PICARD_SECTIONS[index].id}`}>
           <div className={styles.kicker}>{PICARD_SECTIONS[index].kicker}</div>
           <h2 id={`heading-${PICARD_SECTIONS[index].id}`}>{section.heading}</h2>

@@ -37,6 +37,12 @@ export default function WeeklyEditionView({ episode, current = false, previousDa
       <Link href="/innovation-pulse/stories">Explore the Library</Link>
       <Link href="/innovation-pulse/stories?tab=editions">Weekly Editions</Link>
     </nav>);
+  const contents = (gridStories.length > 0 || episode.broadcastScript) && (
+    <nav className={styles.contents} aria-label="In this edition">
+      {gridStories.length > 0 && <a href="#edition-stories">Stories in this edition</a>}
+      {episode.broadcastScript && <a href="#edition-transcript">Broadcast transcript</a>}
+    </nav>
+  );
   return <div className={`${pageStyles.page} ${styles.editionPage} ${listeningHub ? hubStyles.conceptPage : ""}`}>
     {!current && <nav className={pageStyles.breadcrumb} aria-label="Breadcrumb"><Link href="/innovation-pulse">Innovation Pulse</Link><span aria-hidden="true">/</span><span aria-current="page">{editionLabel}</span></nav>}
     {currentStudio && <header className={styles.currentIntro}>
@@ -59,10 +65,11 @@ export default function WeeklyEditionView({ episode, current = false, previousDa
       ]}/>
     </div> : <HomeEpisodePlayer latestEpisode={{
       date: episode.date, audioUrl: episode.audioUrl, audioDuration: episode.audioDuration,
-      headline: lead.title, fallbackArtwork: lead.heroImage || lead.image || '',
+      headline: lead.title, preview: lead.preview, fallbackArtwork: lead.heroImage || lead.image || '',
       weeklyHeroImageUrl: episode.weeklyHeroImageUrl, storyCount, editionNumber: episode.editionNumber,
     }} editionLayout={!currentStudio} compact={currentStudio} />}
     {!listeningHub && promotedFeature === 'the-measure-of-a-man' && <PicardFeatureHero home />}
+    {contents}
     {!listeningHub && navigation}
     {!promotedFeature && <article className={styles.article} aria-labelledby="edition-lead-title">
       <p className={styles.label}>{feature ? feature.eyebrow : 'Lead Story'}</p>
@@ -91,13 +98,13 @@ export default function WeeklyEditionView({ episode, current = false, previousDa
         </div>
       </details>
     </article>}
-    {gridStories.length > 0 && <section className={`${pageStyles.currentStories} ${styles.stories}`} aria-labelledby="edition-stories-title">
+    {gridStories.length > 0 && <section id="edition-stories" className={`${pageStyles.currentStories} ${styles.stories}`} aria-labelledby="edition-stories-title">
       <h2 id="edition-stories-title">Stories in this edition</h2>
       <p className={styles.meta}>{listeningHub ? `${storyCount} edition stories + 1 Special Feature` : <>{storyCount} stories in this edition{!promotedFeature && `, including the ${feature ? 'Feature' : 'lead story'} above`}.</>}</p>
       <AllStoriesClient headingLevel={3} stories={gridStories} embedded editionOrder={listeningHub} />
     </section>}
     {listeningHub && navigation}
-    {episode.broadcastScript && <section className={styles.transcript} aria-label="Edition transcript"><details className={styles.disclosure}>
+    {episode.broadcastScript && <section id="edition-transcript" className={styles.transcript} aria-label="Edition transcript"><details className={styles.disclosure}>
       <summary>Read the full broadcast transcript</summary>
       <div className={styles.body}>{cleanBroadcastScript(episode.broadcastScript).map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div>
     </details></section>}

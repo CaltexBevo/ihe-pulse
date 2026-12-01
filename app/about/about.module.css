@@ -201,3 +201,10 @@
     max-width: 14ch;
   }
 }
+
+.hero a,
+.sectionHeader nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+}

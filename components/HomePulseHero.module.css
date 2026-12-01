@@ -718,36 +718,31 @@
 }
 .cornellCover:hover { color: #282421; }
 .cornellCover:hover h2, .cornellCover:hover h1 { text-decoration: underline; text-underline-offset: .12em; }
-.cornellCover img { object-fit: cover; object-position: 61% 46%; }
-.cornellCover::after {
+.cornellArtwork { position: absolute; inset: 0; }
+.cornellArtwork img { object-fit: cover; object-position: 61% 46%; }
+.cornellArtwork::after {
   position: absolute;
   z-index: 0;
   inset: 0;
   pointer-events: none;
   content: "";
-  background: linear-gradient(90deg, #f5ecd7f0 0%, #f5ecd7d1 25%, #f5ecd724 54%, transparent 69%);
+  background: linear-gradient(90deg, #f5ecd7f7 0%, #f5ecd7f0 35%, #f5ecd7e3 49%, #f5ecd7b8 57%, #f5ecd724 67%, transparent 74%);
 }
 .cornellTitle {
   position: relative;
   z-index: 1;
   padding: clamp(22px, 2.35vw, 40px);
-  max-width: 57%;
+  max-width: 58%;
 }
 .cornellTitle h1, .cornellTitle h2 {
-  margin: clamp(16px, 1.8vw, 30px) 0 12px;
+  margin: clamp(12px, 1.5vw, 24px) 0 12px;
   color: #282421;
-  font-size: clamp(40px, 4.2vw, 76px);
+  font-size: clamp(30px, 4.7cqw, 68px);
   font-weight: 720;
-  letter-spacing: -.055em;
-  line-height: .97;
+  letter-spacing: -.045em;
+  line-height: 1.02;
 }
-.cornellTitle em {
-  display: block;
-  font-family: var(--font-editorial, Georgia, serif);
-  font-weight: 400;
-  letter-spacing: -.035em;
-}
-.cornellTitle p { color: #37322e; font-size: clamp(.8125rem, 1.04vw, 1.0625rem); line-height: 1.35; }
+.cornellTitle p { color: #37322e; font-size: clamp(.875rem, 1.5cqw, 1.0625rem); line-height: 1.4; }
 .cornellTitle .cornellMeta {
   display: flex;
   flex-wrap: wrap;
@@ -830,13 +825,6 @@
 .skipControls button:disabled { opacity: .58; }
 
 @media (max-width: 680px) {
-  .cornellCover { min-height: clamp(310px, 80vw, 389px); display: flex; align-items: flex-end; }
-  .cornellCover img { object-position: 99% 50%; }
-  .cornellCover::after { background: linear-gradient(0deg, #f3e9d1 0%, #f3e9d1fc 23%, #f3e9d1d6 38%, #f3e9d11f 60%, transparent 73%); }
-  .cornellTitle { max-width: 100%; padding: 14px 17px 16px; }
-  .cornellTitle h1, .cornellTitle h2 { font-size: clamp(34px, 8.5vw, 46px); margin: 8px 0 6px; }
-  .cornellTitle em { display: inline; }
-  .cornellSource { top: 8px; right: 8px; bottom: auto; }
   .studioCover .readEdition { width: auto; }
   .studioCover .actionPanel { flex-basis: 100%; justify-content: start; border-top: 1px solid var(--studio-audio-border); }
   .studioCover .platformGrid { justify-content: start; }
@@ -878,6 +866,13 @@
   .cornellCover { aspect-ratio: auto; min-height: clamp(310px, 32vw, 500px); }
 }
 @container (max-width: 570px) {
+  .cornellCover { min-height: 0; padding-top: clamp(120px, 37cqw, 205px); }
+  .cornellArtwork { inset: 0 0 auto; height: clamp(168px, 49cqw, 265px); }
+  .cornellArtwork img { object-position: 99% 50%; }
+  .cornellArtwork::after { background: linear-gradient(to bottom, transparent 48%, #f1e7d4 100%); }
+  .cornellSource { top: 8px; right: auto; bottom: auto; left: 8px; }
+  .cornellTitle { max-width: 100%; padding: 14px 17px 19px; }
+  .cornellTitle h1, .cornellTitle h2 { font-size: clamp(26px, 7.65cqw, 39px); margin: 8px 0; }
   .studioCover .playerSection { grid-template-columns: 44px minmax(0, 1fr); }
   .studioCover .playerContent { grid-template-columns: minmax(0, 1fr) auto; }
   .studioCover .playerLabel { grid-column: 1 / -1; }

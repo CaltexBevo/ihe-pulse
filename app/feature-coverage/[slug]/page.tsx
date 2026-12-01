@@ -293,6 +293,11 @@ function OfficialFeatureArticle({ feature }: { feature: FeaturedCoverage }) {
           {feature.audioUrl && (
             <FeatureAudioPlayer audioUrl={feature.audioUrl} audioTitle="the Feature" sourceNote={feature.audioSourceNote} measuredDuration={feature.showPreview ? feature.audioDuration : undefined} />
           )}
+          <nav className={styles.officialReadingLinks} aria-label="In this feature">
+            <a href="#feature-reading">Read the Feature</a>
+            {feature.videoLink && <a href="#watch-video">Teaching video</a>}
+            <a href="#official-feature-sources">Sources</a>
+          </nav>
         </div>
         {feature.imagePath && (
           <figure className={`${styles.officialFeatureArt} ${feature.intactHomepageImage ? styles.naturalFeatureArt : ''}`}>
@@ -310,7 +315,7 @@ function OfficialFeatureArticle({ feature }: { feature: FeaturedCoverage }) {
         )}
       </header>
 
-      <div className={styles.officialArticle}>
+      <div className={styles.officialArticle} id="feature-reading">
         {feature.sections.map((section, sectionIndex) => (
           <ArticleSection
             key={section.heading ?? `intro-${sectionIndex}`}

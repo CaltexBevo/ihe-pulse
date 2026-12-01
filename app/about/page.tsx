@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import styles from "./about.module.css";
 
 export default function AboutPage() {
   const [copyStatus, setCopyStatus] = useState("");
   const [copyPending, setCopyPending] = useState(false);
+  const address = useRef<HTMLParagraphElement>(null);
 
   const copyEmail = async () => {
     setCopyPending(true);
@@ -16,6 +17,14 @@ export default function AboutPage() {
       await navigator.clipboard.writeText("info@innovatinghighered.com");
       setCopyStatus("Email address copied.");
     } catch {
+      if (address.current) {
+        address.current.focus();
+        const range = document.createRange();
+        range.selectNodeContents(address.current);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+      }
       setCopyStatus("Copy unavailable. Select and copy the email address above.");
     } finally {
       setCopyPending(false);
@@ -39,7 +48,7 @@ export default function AboutPage() {
           priority
         />
       </header>
-      <section id="founders" className={styles.founders} aria-labelledby="founders-heading">
+      <section id="founders" tabIndex={-1} className={styles.founders} aria-labelledby="founders-heading">
         <header className={styles.sectionHeader}>
           <h2 id="founders-heading">Meet the <em>Founders</em></h2>
           <nav aria-label="Founder profiles">
@@ -47,7 +56,7 @@ export default function AboutPage() {
             <a href="#brent">Brent Jones</a>
           </nav>
         </header>
-        <article className={styles.profile} id="norma" aria-labelledby="norma-name">
+        <article className={styles.profile} id="norma" tabIndex={-1} aria-labelledby="norma-name">
           <div className={styles.identity}>
             <span aria-hidden="true" className={styles.monogram}>NJ</span>
             <h3 id="norma-name">Dr. Norma Jones, Ph.D.</h3>
@@ -74,7 +83,7 @@ export default function AboutPage() {
             </p>
           </div>
         </article>
-        <article className={styles.profile} id="brent" aria-labelledby="brent-name">
+        <article className={styles.profile} id="brent" tabIndex={-1} aria-labelledby="brent-name">
           <div className={styles.identity}>
             <span aria-hidden="true" className={styles.monogram}>BJ</span>
             <h3 id="brent-name">Brent Jones</h3>
@@ -116,7 +125,7 @@ export default function AboutPage() {
             <Link href="/advertise">Media &amp; Advertising</Link>
           </div>
           <div className={styles.email}>
-            <p className="select-all">info@innovatinghighered.com</p>
+            <p className="select-all" ref={address} tabIndex={-1}>info@innovatinghighered.com</p>
             <button type="button" onClick={copyEmail} disabled={copyPending} aria-label="Copy email address">
               {copyPending ? "Copying…" : "Copy email address"}
             </button>

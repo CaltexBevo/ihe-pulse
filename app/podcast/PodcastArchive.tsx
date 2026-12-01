@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { Search } from "lucide-react";
-import { useState } from "react";
+import { useRef } from "react";
 import { EditorialArtwork } from "@/components/EditorialAudio";
 import type { Episode } from "@/lib/data/episodes";
 import editorial from "@/components/editorial-audio.module.css";
+import { useLibraryBrowsing } from "../innovation-pulse/stories/useLibraryBrowsing";
 import styles from "./podcast.module.css";
 
 const filters = [
@@ -33,15 +34,21 @@ const episodeTopics: Record<string, Filter[]> = {
 };
 
 const PAGE_SIZE = 3;
+const defaults: { selectedFilter: Filter; query: string; visibleCount: number } = {
+  selectedFilter: "All Editions",
+  query: "",
+  visibleCount: PAGE_SIZE,
+};
 
 function searchWords(value: string) {
   return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
 export default function PodcastArchive({ episodes }: { episodes: ArchiveEpisode[] }) {
-  const [selectedFilter, setSelectedFilter] = useState<Filter>("All Editions");
-  const [query, setQuery] = useState("");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const [state, setState] = useLibraryBrowsing(defaults, "podcast");
+  const { query, visibleCount } = state;
+  const selectedFilter = filters.includes(state.selectedFilter) ? state.selectedFilter : defaults.selectedFilter;
 
   const terms = searchWords(query);
   const matches = episodes.filter((episode) => {
@@ -59,18 +66,18 @@ export default function PodcastArchive({ episodes }: { episodes: ArchiveEpisode[
   return (
     <section className={styles.archive} aria-labelledby="podcast-archive-heading">
       <div className={styles.archiveHeading}>
-        <h2 className={editorial.sectionHeading} id="podcast-archive-heading">Interviews</h2>
+        <h2 className={editorial.sectionHeading} id="podcast-archive-heading" tabIndex={-1}>Interviews</h2>
         <label className={styles.search}>
           Search editions
           <span className={styles.searchField}>
             <Search size={17} aria-hidden="true" />
             <input
+              ref={searchInput}
               type="search"
               placeholder="Search editions..."
               value={query}
               onChange={(event) => {
-                setQuery(event.currentTarget.value);
-                setVisibleCount(PAGE_SIZE);
+                setState({ ...state, query: event.currentTarget.value, visibleCount: PAGE_SIZE });
               }}
             />
           </span>
@@ -85,19 +92,26 @@ export default function PodcastArchive({ episodes }: { episodes: ArchiveEpisode[
             aria-label={filter}
             aria-pressed={filter === selectedFilter}
             onClick={() => {
-              setSelectedFilter(filter);
-              setVisibleCount(PAGE_SIZE);
+              setState({ ...state, selectedFilter: filter, visibleCount: PAGE_SIZE });
             }}
           >
             {filter}
           </button>
         ))}
       </div>
-      <p className={styles.count} role="status">
-        {matches.length === 0
-          ? query.trim() ? `No editions match “${query.trim()}”.` : `No editions in ${selectedFilter}.`
-          : `Showing ${visibleEpisodes.length} of ${matches.length} ${matches.length === 1 ? "edition" : "editions"}`}
-      </p>
+      <div className={styles.resultsBar}>
+        <p className={styles.count} role="status">
+          {matches.length === 0
+            ? query.trim() ? `No editions match “${query.trim()}”.` : `No editions in ${selectedFilter}.`
+            : `Showing ${visibleEpisodes.length} of ${matches.length} ${matches.length === 1 ? "edition" : "editions"}`}
+        </p>
+        {(query || selectedFilter !== defaults.selectedFilter) && (
+          <button type="button" className={styles.clear} onClick={() => {
+            setState(defaults);
+            searchInput.current?.focus();
+          }}>Clear filters</button>
+        )}
+      </div>
       {visibleEpisodes.length > 0 && (
         <div className={editorial.grid} id="podcast-results">
           {visibleEpisodes.map((episode) => (
@@ -133,7 +147,7 @@ export default function PodcastArchive({ episodes }: { episodes: ArchiveEpisode[
             aria-controls="podcast-results"
             aria-disabled={finished}
             onClick={() => {
-              if (!finished) setVisibleCount((count) => Math.min(count + PAGE_SIZE, matches.length));
+              if (!finished) setState({ ...state, visibleCount: Math.min(visibleCount + PAGE_SIZE, matches.length) });
             }}
           >
             {loadMoreLabel}

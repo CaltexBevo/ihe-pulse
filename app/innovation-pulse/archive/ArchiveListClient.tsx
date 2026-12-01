@@ -5,6 +5,7 @@ import EditionLink from '@/components/EditionLink';
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useLibraryBrowsing } from '../stories/useLibraryBrowsing';
+import { librarySearchTerms, matchesLibrarySearch } from '../stories/librarySearch';
 import libraryStyles from '../stories/AllStories.module.css';
 import styles from './archive.module.css';
 import { APPROVED_SEPTEMBER_11_HERO } from '@/components/ApprovedSeptember11HeroArtwork';
@@ -87,9 +88,8 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
   const [audioErrorDate, setAudioErrorDate] = useState<string | null>(null);
 
   const filteredEpisodes = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    if (!normalizedQuery) return episodes;
-    return episodes.filter((episode) => episode.searchText.includes(normalizedQuery));
+    const terms = librarySearchTerms(query);
+    return episodes.filter((episode) => matchesLibrarySearch(terms, episode.searchText));
   }, [episodes, query]);
 
   useEffect(() => {
@@ -145,10 +145,10 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
   };
 
   const handleSearchChange = (nextQuery: string) => {
-    const normalizedQuery = nextQuery.trim().toLowerCase();
-    if (normalizedQuery && activeDate) {
+    const terms = librarySearchTerms(nextQuery);
+    if (terms.length && activeDate) {
       const activeEpisode = episodes.find((episode) => episode.date === activeDate);
-      if (activeEpisode && !activeEpisode.searchText.includes(normalizedQuery)) {
+      if (activeEpisode && !matchesLibrarySearch(terms, activeEpisode.searchText)) {
         stopActiveAudio();
       }
     }

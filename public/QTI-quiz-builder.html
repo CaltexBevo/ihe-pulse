@@ -292,17 +292,17 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);l
   </div>
 
   <!-- Tabs -->
-  <div class="tabs" id="mainTabs">
-    <button class="tab active" data-tab="mc" onclick="switchTab('mc')">Multiple Choice <span class="badge" id="badge-mc">0</span></button>
-    <button class="tab" data-tab="tf" onclick="switchTab('tf')">True / False <span class="badge" id="badge-tf">0</span></button>
-    <button class="tab" data-tab="ma" onclick="switchTab('ma')">Multiple Answer <span class="badge" id="badge-ma">0</span></button>
-    <button class="tab" data-tab="fib" onclick="switchTab('fib')">Fill in Blank <span class="badge" id="badge-fib">0</span></button>
-    <button class="tab" data-tab="essay" onclick="switchTab('essay')">Essay <span class="badge" id="badge-essay">0</span></button>
-    <button class="tab" data-tab="review" onclick="switchTab('review')">Review All <span class="badge" id="badge-review">0</span></button>
+  <div class="tabs" id="mainTabs" role="tablist" aria-label="Quiz question types and review">
+    <button class="tab active" data-tab="mc" role="tab" id="type-mc" aria-controls="tab-mc" aria-selected="true" tabindex="0" onclick="switchTab('mc')">Multiple Choice <span class="badge" id="badge-mc">0</span></button>
+    <button class="tab" data-tab="tf" role="tab" id="type-tf" aria-controls="tab-tf" aria-selected="false" tabindex="-1" onclick="switchTab('tf')">True / False <span class="badge" id="badge-tf">0</span></button>
+    <button class="tab" data-tab="ma" role="tab" id="type-ma" aria-controls="tab-ma" aria-selected="false" tabindex="-1" onclick="switchTab('ma')">Multiple Answer <span class="badge" id="badge-ma">0</span></button>
+    <button class="tab" data-tab="fib" role="tab" id="type-fib" aria-controls="tab-fib" aria-selected="false" tabindex="-1" onclick="switchTab('fib')">Fill in Blank <span class="badge" id="badge-fib">0</span></button>
+    <button class="tab" data-tab="essay" role="tab" id="type-essay" aria-controls="tab-essay" aria-selected="false" tabindex="-1" onclick="switchTab('essay')">Essay <span class="badge" id="badge-essay">0</span></button>
+    <button class="tab" data-tab="review" role="tab" id="type-review" aria-controls="tab-review" aria-selected="false" tabindex="-1" onclick="switchTab('review')">Review All <span class="badge" id="badge-review">0</span></button>
   </div>
 
   <!-- MC -->
-  <div class="tab-panel active" id="tab-mc"><div class="card"><div class="card-body">
+  <div class="tab-panel active" id="tab-mc" role="tabpanel" aria-labelledby="type-mc"><div class="card"><div class="card-body">
     <textarea class="paste-area" id="paste-mc" placeholder="1. What is the capital of France?
 a) London
 b) Berlin
@@ -330,7 +330,7 @@ d) Mars"></textarea>
   </div></div></div>
 
   <!-- TF -->
-  <div class="tab-panel" id="tab-tf"><div class="card"><div class="card-body">
+  <div class="tab-panel" id="tab-tf" role="tabpanel" aria-labelledby="type-tf"><div class="card"><div class="card-body">
     <textarea class="paste-area" id="paste-tf" placeholder="1. The Earth revolves around the Sun.
 True
 
@@ -354,7 +354,7 @@ True"></textarea>
   </div></div></div>
 
   <!-- MA -->
-  <div class="tab-panel" id="tab-ma"><div class="card"><div class="card-body">
+  <div class="tab-panel" id="tab-ma" role="tabpanel" aria-labelledby="type-ma"><div class="card"><div class="card-body">
     <textarea class="paste-area" id="paste-ma" placeholder="1. Which of the following are prime numbers?
 a) 2 (correct)
 b) 4
@@ -381,7 +381,7 @@ d) Yellow (correct)"></textarea>
   </div></div></div>
 
   <!-- FIB -->
-  <div class="tab-panel" id="tab-fib"><div class="card"><div class="card-body">
+  <div class="tab-panel" id="tab-fib" role="tabpanel" aria-labelledby="type-fib"><div class="card"><div class="card-body">
     <textarea class="paste-area" id="paste-fib" placeholder="1. The inventor of the lightbulb was _____.
 * Thomas Edison
 * Edison
@@ -406,7 +406,7 @@ d) Yellow (correct)"></textarea>
   </div></div></div>
 
   <!-- Essay -->
-  <div class="tab-panel" id="tab-essay"><div class="card"><div class="card-body">
+  <div class="tab-panel" id="tab-essay" role="tabpanel" aria-labelledby="type-essay"><div class="card"><div class="card-body">
     <textarea class="paste-area" id="paste-essay" placeholder="1. Explain the significance of the First Amendment.
 
 2. Describe the causes and effects of climate change.
@@ -427,7 +427,7 @@ d) Yellow (correct)"></textarea>
   </div></div></div>
 
   <!-- Review -->
-  <div class="tab-panel" id="tab-review">
+  <div class="tab-panel" id="tab-review" role="tabpanel" aria-labelledby="type-review">
     <div class="review-header">
       <h2>All Questions</h2>
       <button class="clear-all-btn" onclick="clearAll()">Clear All</button>
@@ -463,10 +463,31 @@ const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const TL = {mc:'Multiple Choice',tf:'True / False',ma:'Multiple Answer',fib:'Fill in Blank',essay:'Essay'};
 
 function switchTab(n){
-  document.querySelectorAll('#mainTabs .tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===n));
+  document.querySelectorAll('#mainTabs .tab').forEach(tab => {
+    const selected = tab.dataset.tab === n;
+    tab.classList.toggle('active', selected);
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+  });
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+n));
   if(n==='review') renderReview();
 }
+document.getElementById('mainTabs').addEventListener('keydown', event => {
+  const tabs = [...event.currentTarget.querySelectorAll('[role="tab"]')];
+  const current = tabs.indexOf(event.target);
+  if (current < 0) return;
+  let next;
+  switch (event.key) {
+    case 'Home': next = 0; break;
+    case 'End': next = tabs.length - 1; break;
+    case 'ArrowLeft': next = (current + tabs.length - 1) % tabs.length; break;
+    case 'ArrowRight': next = (current + 1) % tabs.length; break;
+    default: return;
+  }
+  event.preventDefault();
+  switchTab(tabs[next].dataset.tab);
+  tabs[next].focus();
+});
 function typePts(type){const el=document.getElementById('pts-'+type);return el?parseFloat(el.value)||0:1}
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML.replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function toast(m,t){const e=document.getElementById('toast');e.textContent=m;e.className='toast '+t;setTimeout(()=>e.classList.add('show'),10);setTimeout(()=>e.classList.remove('show'),3000)}

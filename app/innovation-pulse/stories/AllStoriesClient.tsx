@@ -3,6 +3,7 @@
 import { useMemo, useRef } from "react";
 import Link from "next/link";
 import StoryPreviewCard from "@/components/StoryPreviewCard";
+import { librarySearchTerms, matchesLibrarySearch } from "./librarySearch";
 import { useLibraryBrowsing, type LibraryCollection } from "./useLibraryBrowsing";
 import styles from "./AllStories.module.css";
 
@@ -48,12 +49,9 @@ export default function AllStoriesClient({
   }, [stories]);
   const category = categories.includes(state.category) ? state.category : "";
   const results = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
-    const filtered = stories.filter(story => {
-      const fields = [story.title, story.preview, story.summary, story.source, story.byline, story.category];
-      return (!category || story.category === category) &&
-        (!normalizedQuery || fields.some(value => value?.toLocaleLowerCase().includes(normalizedQuery)));
-    });
+    const terms = librarySearchTerms(query);
+    const filtered = stories.filter(story => (!category || story.category === category) &&
+      matchesLibrarySearch(terms, story.title, story.preview, story.summary, story.source, story.byline, story.category));
     if (sort === "edition") return filtered;
     if (sort === "title") return filtered.sort((a, b) => a.title.localeCompare(b.title));
     if (sort === "oldest") return filtered.sort((a, b) => a.date.localeCompare(b.date));

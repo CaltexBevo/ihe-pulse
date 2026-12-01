@@ -3,6 +3,7 @@
 import { useCallback, useState, useSyncExternalStore } from 'react';
 
 export type LibraryCollection = 'stories' | 'features' | 'editions';
+type BrowsingCollection = LibraryCollection | 'podcast';
 
 // Read the tab's saved state after hydration. Each mounted collection owns its edits.
 const subscribe = () => () => {};
@@ -24,7 +25,7 @@ function restoreSavedState<State extends object>(savedState: string | null, defa
   }
 }
 
-export function useLibraryBrowsing<State extends object>(initialState: State, collection?: LibraryCollection) {
+export function useLibraryBrowsing<State extends object>(initialState: State, collection?: BrowsingCollection) {
   const [localState, setLocalState] = useState<State>();
   const storageKey = collection ? `ihe-library-browsing:${collection}` : undefined;
   const getSnapshot = useCallback(() => {

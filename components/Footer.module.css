@@ -181,3 +181,28 @@
 .homeLegal a:hover,.homeContact:hover { color:var(--cyan); text-decoration:underline; }
 @media(max-width:1100px) { .homeRow { flex-wrap:wrap; gap:8px 16px; } .homeCopyright { max-width:none; } }
 @media(max-width:600px) { .homeRow { justify-content:center; } .homeSocial { gap:4px; } .homeSocial .socialLink { width:30px; } .homeLegal { justify-content:center; flex-wrap:wrap; gap:4px 14px; } .homeCopyright { width:100%; text-align:center; margin:0; } }
+
+.publicationLinks {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding: 8px var(--px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+  border-bottom: 1px solid var(--border);
+}
+.publicationLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-secondary);
+  font-size: .88rem;
+  text-underline-offset: .22em;
+}
+.publicationLinks a:last-child { margin-left: auto; text-decoration: underline; }
+.publicationLinks a:hover, .publicationLinks a:focus-visible { color: var(--cyan); text-decoration: underline; }
+@media (max-width: 600px) {
+  .publicationLinks { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 12px; }
+  .publicationLinks a:last-child { margin-left: 0; }
+}

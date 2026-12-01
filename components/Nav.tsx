@@ -56,6 +56,7 @@ export default function Nav() {
         {/* Brand Logo with hover glow */}
         <Link
           href="/"
+          id="site-home-link"
           aria-label="Innovating Higher Ed home"
           className={`${styles.logoLink} flex items-center shrink-0 transition-transform duration-200 hover:scale-[1.02]`}
         >

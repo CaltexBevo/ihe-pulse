@@ -2,7 +2,7 @@
 
 import type { InnovationGrantAsOf } from "@/lib/innovation-grants-shared";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import GrantUpdatedDate from "@/components/GrantUpdatedDate";
 import { useSearchParams } from "next/navigation";
@@ -26,6 +26,8 @@ import {
 } from "@/lib/innovation-grants-shared";
 import {
   classifyInnovationGrantCostShare,
+  countInnovationGrantActiveFilters,
+  DEFAULT_INNOVATION_GRANT_DIRECTORY_FILTERS,
   filterInnovationGrantOpportunities,
   getInnovationGrantJurisdictionLabel,
   getInnovationGrantLocationBadge,
@@ -244,11 +246,13 @@ function OpportunityCard({
   asOf,
   openById,
   selectedLocation,
+  onBrowseDirectory,
 }: {
   opportunity: InnovationGrantOpportunity;
   asOf: InnovationGrantAsOf;
   openById: boolean;
   selectedLocation: "all" | InnovationGrantJurisdictionCode;
+  onBrowseDirectory?: () => void;
 }) {
   const lifecycle = getInnovationGrantLifecycle(opportunity, asOf);
   const badge = lifecycle === "closing-soon" ? "due" : lifecycle === "open-now" ? "open" : lifecycle === "closed" ? "closed" : "watch";
@@ -258,6 +262,9 @@ function OpportunityCard({
 
   return (
     <article className="gcard" id={`grant-${opportunity.id}`} tabIndex={-1}>
+      {onBrowseDirectory && (
+        <button className="browse-directory" type="button" onClick={onBrowseDirectory}>Browse everything instead</button>
+      )}
       <div className="gright">
         <span className={`chip ${badge}`}>{({ "open-now": "Open Now", "closing-soon": "Closing Soon", "opening-soon": "Opening Soon", "recurring-watchlist": "Planning Watchlist", closed: "Closed / Past" } as Record<InnovationGrantLifecycle, string>)[lifecycle]}</span>
         {isInnovationGrantNewThisWeek(opportunity, asOf) && <span className="chip new">New this week</span>}
@@ -307,12 +314,17 @@ function OpportunityCard({
 export default function InnovationGrantsDirectory({ opportunities, asOfDate, asOfInstant }: { opportunities: InnovationGrantOpportunity[]; asOfDate: string; asOfInstant: string }) {
   const searchParams = useSearchParams();
   const [state, setState] = useState<DirectoryState>(() => parseQuery(searchParams));
+  const [shareStatus, setShareStatus] = useState("");
+  const [manualShareUrl, setManualShareUrl] = useState("");
+  const [mobileFiltersExpanded, setMobileFiltersExpanded] = useState(false);
+  const manualShareInput = useRef<HTMLInputElement>(null);
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
   const asOf = useMemo(() => getInnovationGrantPacificAsOfDate(new Date(asOfInstant)), [asOfInstant]);
   const selectedLocationLabel = state.location === "all"
     ? null
     : getInnovationGrantJurisdictionLabel(state.location);
 
-  const found = useMemo(() => {
+  const { found, activeFilterCount } = useMemo(() => {
     const filters = {
       keyword: state.q,
       audience: state.audience,
@@ -323,7 +335,7 @@ export default function InnovationGrantsDirectory({ opportunities, asOfDate, asO
       costShare: state.costShare,
       freshness: state.freshness,
     };
-    return sortInnovationGrantOpportunities(
+    const found = sortInnovationGrantOpportunities(
       filterInnovationGrantOpportunities(opportunities, filters, asOf)
         .filter((opportunity) => lifecycleMatches(opportunity, state.states, asOf))
         .filter((opportunity) => state.funder === "all" || funderType(opportunity.id) === state.funder)
@@ -332,6 +344,16 @@ export default function InnovationGrantsDirectory({ opportunities, asOfDate, asO
       state.sort,
       asOf,
     );
+    const hasCustomLifecycle = state.id === null && (
+      state.states.length !== DEFAULT_STATE.states.length
+      || DEFAULT_STATE.states.some((status) => !state.states.includes(status))
+    );
+    const disclosureFilterCount = countInnovationGrantActiveFilters({
+      ...filters,
+      keyword: "",
+      status: DEFAULT_INNOVATION_GRANT_DIRECTORY_FILTERS.status,
+    }) + [state.funder !== DEFAULT_STATE.funder, state.noMatch, hasCustomLifecycle].filter(Boolean).length;
+    return { found, activeFilterCount: disclosureFilterCount };
   }, [asOf, opportunities, state]);
 
   const pageCount = Math.max(1, Math.ceil(found.length / state.perPage));
@@ -360,41 +382,61 @@ export default function InnovationGrantsDirectory({ opportunities, asOfDate, asO
 
   useEffect(() => {
     if (!state.id) return;
-    requestAnimationFrame(() => {
+    const frame = requestAnimationFrame(() => {
       const card = document.getElementById(`grant-${state.id}`);
       if (!card) return;
-      card.scrollIntoView({ block: "start" });
+      card.scrollIntoView({ block: "start", behavior: "instant" });
       card.focus({ preventScroll: true });
     });
+    return () => cancelAnimationFrame(frame);
   }, [state.id]);
+
+  useEffect(() => {
+    if (!manualShareUrl) return;
+    manualShareInput.current?.focus();
+    manualShareInput.current?.select();
+  }, [manualShareUrl]);
+
+  const focusResults = () => {
+    requestAnimationFrame(() => {
+      resultsHeading.current?.focus({ preventScroll: true });
+      resultsHeading.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  };
 
   const reset = () => setState({ ...DEFAULT_STATE, states: [...DEFAULT_STATE.states] });
   const toggleState = (value: DirectoryLifecycleFilter) => setState((current) => ({ ...current, states: current.states.includes(value) ? current.states.filter((candidate) => candidate !== value) : [...current.states, value], page: 1 }));
   const applyFilters = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setState((current) => ({ ...current, page: 1, id: null }));
+    setMobileFiltersExpanded(false);
+    focusResults();
+  };
+  const changePage = (nextPage: number) => {
+    setState((current) => ({ ...current, page: nextPage }));
+    focusResults();
+  };
+  const browseDirectory = () => {
+    reset();
+    focusResults();
   };
 
   const copySearch = async () => {
     const url = new URL(window.location.href);
+    if (url.hash === "#resultsHeading") url.hash = "";
     try {
       await navigator.clipboard.writeText(url.href);
+      setManualShareUrl("");
       setShareStatus("Copied search link.");
-      const fallback = document.getElementById("shareFallback") as HTMLInputElement | null;
-      if (fallback) fallback.hidden = true;
     } catch {
-      const fallback = document.getElementById("shareFallback") as HTMLInputElement | null;
-      if (!fallback) return;
-      fallback.hidden = false;
-      fallback.value = url.href;
-      fallback.select();
+      if (manualShareUrl === url.href) {
+        manualShareInput.current?.focus();
+        manualShareInput.current?.select();
+      }
+      setManualShareUrl(url.href);
       setShareStatus("Copy the selected search link.");
     }
   };
-
-  // Kept local so the status announcement does not add another global analytics path.
-  const [shareStatus, setShareStatus] = useState("");
-  const [mobileFiltersExpanded, setMobileFiltersExpanded] = useState(false);
 
   return (
     <div className="wrap">
@@ -404,21 +446,26 @@ export default function InnovationGrantsDirectory({ opportunities, asOfDate, asO
         <button className="share-search" type="button" id="copySearch" data-analytics-action="copy_search_link" onClick={copySearch}>Copy search link</button>
       </div>
       <div className="status-line" id="copyStatus" role="status">{shareStatus}</div>
-      <input className="share-fallback" id="shareFallback" aria-label="Search link to copy" readOnly hidden />
+      {manualShareUrl && (
+        <input ref={manualShareInput} className="share-fallback" id="shareFallback" aria-label="Search link to copy" value={manualShareUrl} readOnly />
+      )}
       <p className="page-intro">Compare likely fit, deadlines, amounts, and official sources. Use the filters to build a practical shortlist, then confirm eligibility with the funder.</p>
       <p className="checkpoint" id="checkpoint"><GrantUpdatedDate /> · Latest inventory check {INNOVATION_GRANTS_VERIFIED_ON} · Full discovery search {INNOVATION_GRANTS_FULL_SEARCH_DATE}. Status calculated for {asOfLabel} (Pacific). Individual records retain their own dates.</p>
 
       <div className="workspace">
         <form className="refine" id="refineForm" onSubmit={applyFilters}>
           <h2 className="legend">Refine results</h2>
+          <a className="jump-results" href="#resultsHeading">Skip to results</a>
           <div className="keyword-controls">
             <label className="flabel" htmlFor="q">Keyword search</label>
             <p className="fhint">What are you looking for?</p>
             <input className="kw" id="q" name="q" type="search" placeholder="Search titles, funders, and descriptions" value={state.q} onChange={(event) => setState((current) => ({ ...current, q: event.target.value, page: 1 }))} />
           </div>
-          <button className="mobile-filters" type="button" aria-expanded={mobileFiltersExpanded} aria-controls="refine-options" onClick={() => setMobileFiltersExpanded((expanded) => !expanded)}>
+          <button className="mobile-filters" type="button" aria-expanded={mobileFiltersExpanded} aria-controls="refine-options" aria-describedby={activeFilterCount > 0 ? "active-grant-filters" : undefined} onClick={() => setMobileFiltersExpanded((expanded) => !expanded)}>
             {mobileFiltersExpanded ? "Hide filters" : "Show filters"}
+            {activeFilterCount > 0 && <span className="filter-counter" aria-hidden="true">{activeFilterCount}</span>}
           </button>
+          {activeFilterCount > 0 && <span className="sr-only" id="active-grant-filters">{activeFilterCount} active {activeFilterCount === 1 ? "filter" : "filters"}</span>}
           <div className="refine-grid" id="refine-options" data-expanded={mobileFiltersExpanded}>
             <div>
               <div className="showrow"><h3>Show:</h3><div className="checks">
@@ -450,9 +497,9 @@ export default function InnovationGrantsDirectory({ opportunities, asOfDate, asO
             </p>
           )}
 
-          <section aria-labelledby="resultsHeading"><div className="rhead"><h2 id="resultsHeading"><b role="status" aria-live="polite">{found.length} {found.length === 1 ? "opportunity" : "opportunities"} match{found.length === 1 ? "es" : ""} your search</b></h2><p id="querySummary" className="query-summary">{[state.audience !== "all" ? INNOVATION_GRANTS_AUDIENCE_FILTERS.find(({ id }) => id === state.audience)?.label : null, state.area !== "all" ? areaLabel(state.area) : null, state.deadline !== "any" ? optionLabel(DEADLINES, state.deadline) : null, state.id !== null ? "One linked opportunity" : null].filter(Boolean).join(" · ")}{selectedLocationLabel && <span className="eligibility-chip">{selectedLocationLabel} eligible</span>}</p><label className="sort" htmlFor="sort">Sort by <select className="sortsel" id="sort" data-analytics-action="grant_sort_change" value={state.sort} onChange={(event) => setState((current) => ({ ...current, sort: event.target.value as InnovationGrantSort, page: 1 }))}>{SORTS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label></div>
-            <div id="grantResults">{found.length > 0 ? pageItems.map((opportunity) => <OpportunityCard key={opportunity.id} opportunity={opportunity} asOf={asOf} openById={state.id === opportunity.id} selectedLocation={state.location} />) : <div className="empty"><h3>No grant opportunities match every filter.</h3><p>Try a broader audience, another category, location, or more time before the deadline. Unknown eligibility still needs an official-source check.</p><button type="button" id="widenDeadline" data-analytics-action="grant_widen_deadline" onClick={() => setState((current) => ({ ...current, deadline: "any", page: 1 }))}>Widen to any deadline</button><button type="button" id="resetEmpty" data-analytics-action="grant_clear_filters" onClick={reset}>Clear all filters</button></div>}</div>
-            <div className="pager" aria-label="Result pages"><span className="range" id="resultRange">{found.length > 0 ? `Displaying ${(page - 1) * state.perPage + 1}–${Math.min(page * state.perPage, found.length)} of ${found.length}` : "No matching opportunities"}</span><label htmlFor="perPage">Per page</label><select className="persel" id="perPage" data-analytics-action="grant_page_size_change" value={state.perPage} onChange={(event) => setState((current) => ({ ...current, perPage: Number(event.target.value) as DirectoryState["perPage"], page: 1 }))}><option value="10">10</option><option value="20">20</option><option value="50">50</option></select><button className="pgbtn" id="prevPage" data-analytics-action="grant_page_previous" type="button" aria-label="Previous page" disabled={page <= 1} onClick={() => setState((current) => ({ ...current, page: page - 1 }))}>Previous</button><span id="pageStatus">Page {page} of {pageCount}</span><button className="pgbtn primary" id="nextPage" data-analytics-action="grant_page_next" type="button" aria-label="Next page" disabled={page >= pageCount} onClick={() => setState((current) => ({ ...current, page: page + 1 }))}>Next</button></div>
+          <section aria-labelledby="resultsHeading"><div className="rhead"><h2 id="resultsHeading" ref={resultsHeading} tabIndex={-1}><b role="status" aria-live="polite">{found.length} {found.length === 1 ? "opportunity" : "opportunities"} match{found.length === 1 ? "es" : ""} your search</b></h2><p id="querySummary" className="query-summary">{[state.audience !== "all" ? INNOVATION_GRANTS_AUDIENCE_FILTERS.find(({ id }) => id === state.audience)?.label : null, state.area !== "all" ? areaLabel(state.area) : null, state.deadline !== "any" ? optionLabel(DEADLINES, state.deadline) : null, state.id !== null ? "One linked opportunity" : null].filter(Boolean).join(" · ")}{selectedLocationLabel && <span className="eligibility-chip">{selectedLocationLabel} eligible</span>}</p><label className="sort" htmlFor="sort">Sort by <select className="sortsel" id="sort" data-analytics-action="grant_sort_change" value={state.sort} onChange={(event) => setState((current) => ({ ...current, sort: event.target.value as InnovationGrantSort, page: 1 }))}>{SORTS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label></div>
+            <div id="grantResults">{found.length > 0 ? pageItems.map((opportunity) => <OpportunityCard key={opportunity.id} opportunity={opportunity} asOf={asOf} openById={state.id === opportunity.id} selectedLocation={state.location} onBrowseDirectory={state.id === opportunity.id ? browseDirectory : undefined} />) : <div className="empty"><h3>No grant opportunities match every filter.</h3><p>Try a broader audience, another category, location, or more time before the deadline. Unknown eligibility still needs an official-source check.</p><button type="button" id="widenDeadline" data-analytics-action="grant_widen_deadline" onClick={() => setState((current) => ({ ...current, deadline: "any", page: 1 }))}>Widen to any deadline</button><button type="button" id="resetEmpty" data-analytics-action="grant_clear_filters" onClick={reset}>Clear all filters</button></div>}</div>
+            <div className="pager" aria-label="Result pages"><span className="range" id="resultRange">{found.length > 0 ? `Displaying ${(page - 1) * state.perPage + 1}–${Math.min(page * state.perPage, found.length)} of ${found.length}` : "No matching opportunities"}</span><label htmlFor="perPage">Per page</label><select className="persel" id="perPage" data-analytics-action="grant_page_size_change" value={state.perPage} onChange={(event) => setState((current) => ({ ...current, perPage: Number(event.target.value) as DirectoryState["perPage"], page: 1 }))}><option value="10">10</option><option value="20">20</option><option value="50">50</option></select><button className="pgbtn" id="prevPage" data-analytics-action="grant_page_previous" type="button" aria-label="Previous page" disabled={page <= 1} onClick={() => changePage(page - 1)}>Previous</button><span id="pageStatus">Page {page} of {pageCount}</span><button className="pgbtn primary" id="nextPage" data-analytics-action="grant_page_next" type="button" aria-label="Next page" disabled={page >= pageCount} onClick={() => changePage(page + 1)}>Next</button></div>
           </section>
         </div>
       </div>

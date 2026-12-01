@@ -2,6 +2,16 @@
   padding-top: clamp(22px, 3vw, 46px);
 }
 
+.archiveHeading h2 { scroll-margin-top: 6rem; }
+
+.pageLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 12px;
+}
+
 .archiveHeading,
 .paging {
   display: flex;
@@ -75,10 +85,29 @@
   border-color: transparent;
 }
 
+.resultsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+
 .count {
   color: var(--text-secondary);
   font-size: .83rem;
-  margin-bottom: 16px;
+}
+
+.clear {
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--cyan);
+  font-size: .84rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 .filter[aria-disabled="true"] {

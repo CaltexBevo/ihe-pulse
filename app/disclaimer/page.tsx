@@ -20,7 +20,7 @@ const sections = [
 export default function DisclaimerPage() {
   return (
     <WavelengthUtilityDocument category="Legal" title="Disclaimer" deck="Last updated: March 16, 2026" sections={sections}>
-      <section id="general-disclaimer">
+      <section id="general-disclaimer" tabIndex={-1}>
         <h2>
           General Disclaimer
         </h2>
@@ -29,7 +29,7 @@ export default function DisclaimerPage() {
         </p>
       </section>
 
-      <section id="ai-generated-content">
+      <section id="ai-generated-content" tabIndex={-1}>
         <h2>
           AI-Generated Content
         </h2>
@@ -38,7 +38,7 @@ export default function DisclaimerPage() {
         </p>
       </section>
 
-      <section id="third-party-tools-and-links">
+      <section id="third-party-tools-and-links" tabIndex={-1}>
         <h2>
           Third-Party Tools and Links
         </h2>
@@ -47,7 +47,7 @@ export default function DisclaimerPage() {
         </p>
       </section>
 
-      <section id="no-professional-relationship">
+      <section id="no-professional-relationship" tabIndex={-1}>
         <h2>
           No Professional Relationship
         </h2>
@@ -56,7 +56,7 @@ export default function DisclaimerPage() {
         </p>
       </section>
 
-      <section id="accuracy-and-currency">
+      <section id="accuracy-and-currency" tabIndex={-1}>
         <h2>
           Accuracy and Currency
         </h2>
@@ -65,7 +65,7 @@ export default function DisclaimerPage() {
         </p>
       </section>
 
-      <section id="contact">
+      <section id="contact" tabIndex={-1}>
         <h2>
           Contact
         </h2>

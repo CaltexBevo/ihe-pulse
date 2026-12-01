@@ -5,6 +5,7 @@ import styles from "@/components/editorial-audio.module.css";
 import { episodes } from "@/lib/data/episodes";
 import { pageMetadata } from "@/lib/og";
 import { podcastPlatforms } from "../platforms";
+import podcastStyles from "../podcast.module.css";
 
 export function generateStaticParams() {
   return episodes.map((episode) => ({ slug: episode.slug }));
@@ -34,7 +35,7 @@ export default async function EpisodeDetailPage({ params }: { params: Promise<{ 
 
   return (
     <article className={styles.page} data-wavelength data-site-light-background>
-      <Link href="/podcast" className={styles.back}>Back to all editions</Link>
+      <Link href="/podcast#podcast-archive-heading" className={styles.back}>Back to all editions</Link>
       <header className={styles.detailHeader}>
         <div className={styles.featureCopy}>
           <p className={styles.kicker}>Podcast</p>
@@ -43,6 +44,9 @@ export default async function EpisodeDetailPage({ params }: { params: Promise<{ 
             {episode.guest && <span>with {episode.guest}</span>}
             <span>{episode.duration}</span>
             <span>{episode.date}</span>
+          </div>
+          <div className={podcastStyles.pageLinks}>
+            <a href="#listen-now" className={styles.action}>Go to audio player</a>
           </div>
         </div>
         <EditorialArtwork
