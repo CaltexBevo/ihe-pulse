@@ -43,6 +43,18 @@ function containDialogFocus(event: KeyboardEvent<HTMLDialogElement>) {
   }
 }
 
+function openDialog(dialog: HTMLDialogElement | null, trigger: HTMLButtonElement) {
+  trigger.focus({ preventScroll: true });
+  dialog?.showModal();
+}
+
+function restoreDialogFocus(dialog: HTMLDialogElement, trigger: HTMLButtonElement | null, fallback: HTMLElement | null) {
+  const active = document.activeElement;
+  // The native close event can arrive after the user has already moved focus.
+  if (active && active !== document.body && !dialog.contains(active)) return;
+  (trigger?.getClientRects().length ? trigger : fallback)?.focus();
+}
+
 function ToolCard({ tool, query }: { tool: CatalogTool; query: string }) {
   const reviewDate = formatAiDirectoryDate(tool.review.reviewedAt);
   const id = `directory-result-${tool.slug}`;
@@ -216,7 +228,7 @@ export default function DirectoryCatalog({ data }: { data: CatalogData }) {
         <section id="directory-results" ref={results} className={styles.results} aria-label="AI tools" tabIndex={-1}>
           <div className={styles.toolbar}>
             <h2 className={styles.count} aria-live="polite">{filtered.length} tool{filtered.length === 1 ? '' : 's'}</h2>
-            <button type="button" data-analytics-action="directory_filter" ref={filterTrigger} className={`${styles.control} ${styles.mobileFilter}`} onClick={() => filterDialog.current?.showModal()}>
+            <button type="button" data-analytics-action="directory_filter" ref={filterTrigger} className={`${styles.control} ${styles.mobileFilter}`} onClick={event => openDialog(filterDialog.current, event.currentTarget)}>
               <SlidersHorizontal size={17} aria-hidden="true" /> Filters
               {activeFilters.some(filter => filter.key !== 'picks') && ` (${activeFilters.filter(filter => filter.key !== 'picks').length})`}
             </button>
@@ -226,7 +238,7 @@ export default function DirectoryCatalog({ data }: { data: CatalogData }) {
             </label>
             <div className={styles.reviewLine}>
               <p>{sourceStatus}</p>
-              <button type="button" data-analytics-action="directory_review" ref={reviewTrigger} onClick={() => reviewDialog.current?.showModal()}>How we review</button>
+              <button type="button" data-analytics-action="directory_review" ref={reviewTrigger} onClick={event => openDialog(reviewDialog.current, event.currentTarget)}>How we review</button>
             </div>
             <label className={styles.sort}>
               <span>Sort</span>
@@ -271,10 +283,7 @@ export default function DirectoryCatalog({ data }: { data: CatalogData }) {
         </section>
       </div>
 
-      <dialog onKeyDown={containDialogFocus} ref={filterDialog} className={`${styles.dialog} ${styles.sheet}`} aria-labelledby="filter-dialog-title" onClose={() => {
-        const trigger = filterTrigger.current;
-        (trigger?.getClientRects().length ? trigger : results.current)?.focus();
-      }}>
+      <dialog onKeyDown={containDialogFocus} ref={filterDialog} className={`${styles.dialog} ${styles.sheet}`} aria-labelledby="filter-dialog-title" onClose={event => restoreDialogFocus(event.currentTarget, filterTrigger.current, results.current)}>
         <div className={styles.dialogHeader}>
           <h2 id="filter-dialog-title">Filter tools</h2>
           <button type="button" data-analytics-action="directory_filters_close" aria-label="Close filters" onClick={() => filterDialog.current?.close()}><X size={22} aria-hidden="true" /></button>
@@ -285,7 +294,7 @@ export default function DirectoryCatalog({ data }: { data: CatalogData }) {
         </div>
       </dialog>
 
-      <dialog onKeyDown={containDialogFocus} ref={reviewDialog} className={styles.dialog} aria-labelledby="review-dialog-title" onClose={() => reviewTrigger.current?.focus()}>
+      <dialog onKeyDown={containDialogFocus} ref={reviewDialog} className={styles.dialog} aria-labelledby="review-dialog-title" onClose={event => restoreDialogFocus(event.currentTarget, reviewTrigger.current, results.current)}>
         <div className={styles.dialogHeader}>
           <h2 id="review-dialog-title">How we review</h2>
           <button type="button" data-analytics-action="directory_review_close" aria-label="Close review explanation" onClick={() => reviewDialog.current?.close()}><X size={22} aria-hidden="true" /></button>
