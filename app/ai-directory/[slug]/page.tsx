@@ -58,14 +58,14 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
 
   return (
     <div className={detail.page} id="tool-top" tabIndex={-1}>
-      <DirectoryReturn slug={slug} />
+      <DirectoryReturn slug={slug} focusOnArrival />
       <article>
         <header className={detail.header}>
           <div className={detail.titleRow}>
             <DirectoryLogo name={tool.name} src={getDirectoryLogoUrl(tool.slug)} />
             <div>
               <p className={styles.kicker}>{tool.category}</p>
-              <h1>{tool.name}</h1>
+              <h1 id="tool-title" tabIndex={-1}>{tool.name}</h1>
             </div>
           </div>
           <p className={detail.tagline}>{tool.tagline}</p>
@@ -122,8 +122,8 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
                 <DetailList title="Cons" items={tool.cons} />
               </>
             )}
-            <section className={detail.section} id="tool-pricing">
-              <h2>Pricing Breakdown</h2>
+            <section className={detail.section} id="tool-pricing" tabIndex={-1} aria-labelledby="tool-pricing-title">
+              <h2 id="tool-pricing-title">Pricing Breakdown</h2>
               <p>{tool.pricing.details}</p>
               <p className={detail.finePrint}>Access information checked {checkedPricing}. {retired ? 'Read the official notice for the service timeline.' : 'Confirm the current plan before subscribing.'}</p>
             </section>
@@ -134,8 +134,8 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
               </section>
             )}
             <DetailList title="Integrations" items={tool.integrations} />
-            <section className={detail.section} id="tool-sources">
-              <h2>Sources and review</h2>
+            <section className={detail.section} id="tool-sources" tabIndex={-1} aria-labelledby="tool-sources-title">
+              <h2 id="tool-sources-title">Sources and review</h2>
               <p>{reviewDate && <>Official information checked {reviewDate}. </>}Practical uses are editorial suggestions based on documented capabilities.</p>
               {uniqueSources.length > 0 && (
                 <ul>

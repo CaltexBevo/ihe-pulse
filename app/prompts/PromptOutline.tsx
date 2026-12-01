@@ -94,7 +94,21 @@ export default function PromptOutline({ sections }: { sections: OutlineSection[]
   return (
     <nav ref={outline} className={styles.outline} aria-label="On this page">
       <ul className={styles.desktopOutline}>{links}</ul>
-      <details ref={mobileOutline} className={styles.mobileOutline}>
+      <details
+        ref={mobileOutline}
+        className={styles.mobileOutline}
+        onBlur={(event) => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+            event.currentTarget.open = false;
+          }
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== "Escape" || !event.currentTarget.open) return;
+          event.preventDefault();
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector("summary")?.focus();
+        }}
+      >
         <summary>
           <span>On this page</span>
           <span className={styles.currentSection}>{sections.find(({ id }) => id === current)?.title}</span>

@@ -419,6 +419,19 @@
   margin-block: 16px;
 }
 
+.copyFallback {
+  display: grid;
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.copyFallback p {
+  color: var(--text-secondary);
+  font-size: .88rem;
+}
+
 .backToList {
   display: none;
 }
@@ -528,7 +541,8 @@
   font-weight: 680;
 }
 
-.editor textarea {
+.editor textarea,
+.copyFallback textarea {
   width: 100%;
   border: 1px solid var(--border-strong);
   border-radius: 6px;
@@ -538,6 +552,10 @@
   color: var(--text);
   font-size: 1rem;
   font-weight: 450;
+}
+
+.copyFallback textarea {
+  scroll-margin-top: var(--prompt-outline-offset);
 }
 
 .editor textarea::placeholder {
@@ -773,6 +791,12 @@
   color: var(--text);
 }
 
+.referenceGrid cite a {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
 .submit {
   display: flex;
   flex-wrap: wrap;
@@ -841,7 +865,7 @@
     font-size: clamp(22px, 6.4vw, 32px);
   }
 
-  .featured p:not(.eyebrow) {
+  .featured > p:not(.eyebrow) {
     display: none;
   }
 

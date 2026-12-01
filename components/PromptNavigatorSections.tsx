@@ -178,38 +178,59 @@ const tuningChecklist = [
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════
-// REFERENCES (19 SOURCES)
+// REFERENCES
 // ═══════════════════════════════════════════════════════════════════════════
 
-const references = [
+type Reference = {
+  author: string;
+  title: string;
+  year?: string;
+  note: string;
+  href?: string;
+};
+
+const promptEngineeringHelpArticle = "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api";
+
+const references: { category: string; items: Reference[] }[] = [
   { category: "Foundational Research", items: [
-    { author: "Brown et al.", title: "Language Models are Few-Shot Learners", year: "2020", note: "GPT-3 paper introducing few-shot prompting" },
-    { author: "Wei et al.", title: "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models", year: "2022", note: "Foundational CoT paper" },
-    { author: "Kojima et al.", title: "Large Language Models are Zero-Shot Reasoners", year: "2022", note: "'Let's think step by step' discovery" },
-    { author: "Yao et al.", title: "Tree of Thoughts: Deliberate Problem Solving with Large Language Models", year: "2023", note: "ToT framework" },
-    { author: "Yao et al.", title: "ReAct: Synergizing Reasoning and Acting in Language Models", year: "2022", note: "ReAct framework" },
+    { author: "Brown et al.", title: "Language Models are Few-Shot Learners", year: "2020", note: "GPT-3 paper introducing few-shot prompting", href: "https://arxiv.org/abs/2005.14165" },
+    { author: "Wei et al.", title: "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models", year: "2022", note: "Foundational CoT paper", href: "https://arxiv.org/abs/2201.11903" },
+    { author: "Kojima et al.", title: "Large Language Models are Zero-Shot Reasoners", year: "2022", note: "'Let's think step by step' discovery", href: "https://arxiv.org/abs/2205.11916" },
+    { author: "Yao et al.", title: "Tree of Thoughts: Deliberate Problem Solving with Large Language Models", year: "2023", note: "ToT framework", href: "https://arxiv.org/abs/2305.10601" },
+    { author: "Yao et al.", title: "ReAct: Synergizing Reasoning and Acting in Language Models", year: "2022", note: "ReAct framework", href: "https://arxiv.org/abs/2210.03629" },
   ]},
   { category: "Prompt Engineering Guides", items: [
-    { author: "OpenAI", title: "Best Practices for Prompt Engineering", year: "2023", note: "Official OpenAI guide" },
-    { author: "Anthropic", title: "Prompt Engineering Guide", year: "2024", note: "Claude-specific techniques" },
-    { author: "Google", title: "Introduction to Prompt Design", year: "2023", note: "Gemini/PaLM guidance" },
-    { author: "Giray, L.", title: "Prompt Engineering with ChatGPT: A Guide for Academic Writers", year: "2023", note: "Academic focus" },
+    { author: "OpenAI", title: "Best practices for prompt engineering with the OpenAI API", year: "2023", note: "OpenAI Help Center guide, maintained online", href: promptEngineeringHelpArticle },
+    {
+      author: "Anthropic",
+      title: "Prompt engineering overview",
+      note: "Claude-specific techniques",
+      href: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+    },
+    { author: "Google Cloud", title: "Introduction to prompting", note: "Official prompt design guide", href: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design" },
+    { author: "Giray, L.", title: "Prompt Engineering with ChatGPT: A Guide for Academic Writers", year: "2023", note: "Academic focus", href: "https://doi.org/10.1007/s10439-023-03272-4" },
   ]},
   { category: "Higher Education Applications", items: [
-    { author: "Mollick, E. & Mollick, L.", title: "Assigning AI: Seven Approaches for Students, with Prompts", year: "2023", note: "Wharton faculty guide" },
-    { author: "Bowen, J. & Watson, C.E.", title: "Teaching with AI: A Practical Guide", year: "2024", note: "Comprehensive teaching guide" },
+    { author: "Mollick, E. & Mollick, L.", title: "Assigning AI: Seven Approaches for Students, with Prompts", year: "2023", note: "Wharton faculty guide", href: "https://arxiv.org/abs/2306.10052" },
+    { author: "Bowen, J.A. & Watson, C.E.", title: "Teaching with AI: A Practical Guide to a New Era of Human Learning", year: "2024", note: "First edition", href: "https://muse.jhu.edu/book/123216" },
     { author: "Stanford HAI", title: "AI in Education: Promises and Implications", year: "2023", note: "Policy perspective" },
-    { author: "EDUCAUSE", title: "2024 Horizon Report: Teaching and Learning Edition", year: "2024", note: "Trends in ed-tech" },
+    { author: "EDUCAUSE", title: "2024 EDUCAUSE Horizon Report: Teaching and Learning Edition", year: "2024", note: "Trends in ed-tech (PDF)", href: "https://library.educause.edu/-/media/files/library/2024/5/2024hrteachinglearning.pdf" },
   ]},
   { category: "Ethics & Policy", items: [
-    { author: "UNESCO", title: "Guidance for Generative AI in Education and Research", year: "2023", note: "International framework" },
+    { author: "UNESCO", title: "Guidance for Generative AI in Education and Research", year: "2023", note: "International framework", href: "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" },
     { author: "Eaton, S.E.", title: "Academic Integrity and Artificial Intelligence", year: "2023", note: "Integrity considerations" },
-    { author: "MLA-CCCC", title: "Working Paper on AI Writing Tools", year: "2023", note: "Disciplinary guidance" },
+    {
+      author: "MLA-CCCC Joint Task Force on Writing and AI",
+      title: "Working Paper: Overview of the Issues, Statement of Principles, and Recommendations",
+      year: "2023",
+      note: "Disciplinary guidance (PDF)",
+      href: "https://hcommons.org/app/uploads/sites/1003160/2023/07/MLA-CCCC-Joint-Task-Force-on-Writing-and-AI-Working-Paper-1.pdf",
+    },
   ]},
   { category: "Practical Technique Guides", items: [
-    { author: "Saravia, E.", title: "Prompt Engineering Guide", year: "2024", note: "Comprehensive open-source resource" },
-    { author: "Shieh, J.", title: "Best Practices for Prompt Engineering", year: "2023", note: "Microsoft patterns" },
-    { author: "White et al.", title: "A Prompt Pattern Catalog", year: "2023", note: "Systematic pattern language" },
+    { author: "Saravia, E.", title: "Prompt Engineering Guide", year: "2022", note: "Comprehensive open-source resource", href: "https://www.promptingguide.ai/" },
+    { author: "Shieh, J.", title: "Best practices for prompt engineering with the OpenAI API", year: "2023", note: "Original byline for the OpenAI Help Center guide listed above", href: promptEngineeringHelpArticle },
+    { author: "White et al.", title: "A Prompt Pattern Catalog to Enhance Prompt Engineering with ChatGPT", year: "2023", note: "Systematic pattern language", href: "https://arxiv.org/abs/2302.11382" },
   ]}
 ];
 
@@ -231,21 +252,24 @@ function TechniqueCard({ technique }: { technique: (typeof coreTechniques)[numbe
           <div><dt>When &amp; Why</dt><dd>{technique.whenWhy}</dd></div>
         </dl>
         <h4>Example Prompts</h4>
-        {technique.prompts.map((prompt, index) => (
-          <div className={styles.techniqueExample} key={prompt}>
-            <p className={styles.promptText}>
-              {prompt.replaceAll(" → ", "; ").split(/(\[[^\]]+\])/).map((part, partIndex) => (
-                part.startsWith("[") && part.endsWith("]") ? <strong key={partIndex}>{part}</strong> : part
-              ))}
-            </p>
-            <CopyPromptButton
-              text={prompt}
-              label="Copy"
-              ariaLabel={`Copy ${technique.name} example ${index + 1}`}
-              className={styles.secondaryButton}
-            />
-          </div>
-        ))}
+        {technique.prompts.map((prompt, index) => {
+          const visiblePrompt = prompt.replaceAll(" → ", "; ");
+          return (
+            <div className={styles.techniqueExample} key={prompt}>
+              <p className={styles.promptText}>
+                {visiblePrompt.split(/(\[[^\]]+\])/).map((part, partIndex) => (
+                  part.startsWith("[") && part.endsWith("]") ? <strong key={partIndex}>{part}</strong> : part
+                ))}
+              </p>
+              <CopyPromptButton
+                text={visiblePrompt}
+                label="Copy"
+                ariaLabel={`Copy ${technique.name} example ${index + 1}`}
+                className={styles.secondaryButton}
+              />
+            </div>
+          );
+        })}
       </div>
     </details>
   );
@@ -322,7 +346,7 @@ export default function PromptNavigatorSections() {
       <section id="references" className={styles.section} aria-labelledby="prompt-references-title" tabIndex={-1}>
         <div className={styles.sectionHeading}>
           <h2 id="prompt-references-title">References &amp; Further Reading</h2>
-          <p>19 sources across foundational research, guides, and higher ed applications</p>
+          <p>19 references across foundational research, guides, and higher ed applications</p>
         </div>
         <details className={styles.references}>
           <summary>View sources</summary>
@@ -331,9 +355,11 @@ export default function PromptNavigatorSections() {
               <div key={category}>
                 <h3>{category}</h3>
                 <ul>
-                  {items.map(({ author, title, year, note }) => (
+                  {items.map(({ author, title, year, note, href }) => (
                     <li key={title}>
-                      <strong>{author}</strong> · <cite>{title}</cite> ({year})<br />
+                      <strong>{author}</strong> ·{" "}
+                      <cite>{href ? <a href={href}>{title}</a> : title}</cite>
+                      {year && ` (${year})`}<br />
                       {note}
                     </li>
                   ))}

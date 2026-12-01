@@ -87,14 +87,16 @@ export default function DirectoryCatalog({ data }: { data: CatalogData }) {
   const reviewDialog = useRef<HTMLDialogElement>(null);
   const filterTrigger = useRef<HTMLButtonElement>(null);
   const reviewTrigger = useRef<HTMLButtonElement>(null);
+  const showResultsButton = useRef<HTMLButtonElement>(null);
+  const results = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!fragment?.startsWith('directory-result-')) return;
-    const item = document.getElementById(fragment);
-    if (!item) return;
     const frame = window.requestAnimationFrame(() => {
-      item.scrollIntoView({ block: 'start', behavior: 'instant' });
-      item.querySelector('a')?.focus({ preventScroll: true });
+      const item = document.getElementById(fragment);
+      const target = item ?? results.current;
+      target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      (item?.querySelector('a') ?? target)?.focus({ preventScroll: true });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [fragment, params]);
@@ -115,7 +117,8 @@ export default function DirectoryCatalog({ data }: { data: CatalogData }) {
     (!picks || tool.staffPick) && (category === 'All' || tool.category === category) &&
     (!role || tool.roles.some(value => value === role)) && (!task || tool.tasks.some(value => value === task)) &&
     (!pricing || tool.pricing.model === pricing) && (!review || tool.review.status === review) &&
-    (!text || [tool.name, tool.category, tool.tagline, tool.description, ...tool.values, ...tool.tasks].some(value => value.toLowerCase().includes(text))));
+    (!text || [tool.name, tool.category, tool.summary, tool.tagline, tool.description, ...tool.values, ...tool.tasks]
+      .some(value => value.toLowerCase().includes(text))));
   if (sort === 'reviewed') filtered.sort(compareAiDirectoryReviewDates);
   if (sort === 'updated') filtered.sort(compareAiDirectoryContentDates);
 
@@ -170,7 +173,12 @@ export default function DirectoryCatalog({ data }: { data: CatalogData }) {
             </label>
           ))}
         </div>
-        {prefix === 'mobile' && hasFilters && <button type="button" data-analytics-action="directory_clear_filters" className={styles.clear} onClick={clear}>Clear all filters</button>}
+        {prefix === 'mobile' && hasFilters && (
+          <button type="button" data-analytics-action="directory_clear_filters" className={styles.clear} onClick={() => {
+            showResultsButton.current?.focus();
+            clear();
+          }}>Clear all filters</button>
+        )}
       </>
     );
   }
@@ -190,7 +198,7 @@ export default function DirectoryCatalog({ data }: { data: CatalogData }) {
           aria-pressed={category === 'Research'}
           onClick={() => {
             setFilter('category', 'Research');
-            document.getElementById('directory-results')?.focus();
+            results.current?.focus();
           }}
         >
           <span className={styles.artwork} aria-hidden="true" />
@@ -205,7 +213,7 @@ export default function DirectoryCatalog({ data }: { data: CatalogData }) {
 
       <div className={styles.catalog}>
         <aside className={styles.sidebar} aria-label="Filter tools">{filters('desktop')}</aside>
-        <section id="directory-results" className={styles.results} aria-label="AI tools" tabIndex={-1}>
+        <section id="directory-results" ref={results} className={styles.results} aria-label="AI tools" tabIndex={-1}>
           <div className={styles.toolbar}>
             <h2 className={styles.count} aria-live="polite">{filtered.length} tool{filtered.length === 1 ? '' : 's'}</h2>
             <button type="button" data-analytics-action="directory_filter" ref={filterTrigger} className={`${styles.control} ${styles.mobileFilter}`} onClick={() => filterDialog.current?.showModal()}>
@@ -235,11 +243,19 @@ export default function DirectoryCatalog({ data }: { data: CatalogData }) {
           {hasFilters && (
             <div className={styles.applied} aria-label="Applied filters">
               {activeFilters.map(({ key, label }) => (
-                <button type="button" key={key} className={styles.appliedFilter} aria-label={`Remove ${label} filter`} onClick={() => setFilter(key, defaultQuery[key])}>
+                <button type="button" key={key} className={styles.appliedFilter} aria-label={`Remove ${label} filter`} onClick={event => {
+                  const next = event.currentTarget.nextElementSibling;
+                  if ((activeFilters.length > 1 || q || sort !== 'all') && next instanceof HTMLElement) next.focus();
+                  else results.current?.focus();
+                  setFilter(key, defaultQuery[key]);
+                }}>
                   {label} <X size={14} aria-hidden="true" />
                 </button>
               ))}
-              <button type="button" data-analytics-action="directory_clear_filters" className={styles.clear} onClick={clear}>Clear all filters</button>
+              <button type="button" data-analytics-action="directory_clear_filters" className={styles.clear} onClick={() => {
+                results.current?.focus();
+                clear();
+              }}>Clear all filters</button>
             </div>
           )}
 
@@ -255,14 +271,17 @@ export default function DirectoryCatalog({ data }: { data: CatalogData }) {
         </section>
       </div>
 
-      <dialog onKeyDown={containDialogFocus} ref={filterDialog} className={`${styles.dialog} ${styles.sheet}`} aria-labelledby="filter-dialog-title" onClose={() => filterTrigger.current?.focus()}>
+      <dialog onKeyDown={containDialogFocus} ref={filterDialog} className={`${styles.dialog} ${styles.sheet}`} aria-labelledby="filter-dialog-title" onClose={() => {
+        const trigger = filterTrigger.current;
+        (trigger?.getClientRects().length ? trigger : results.current)?.focus();
+      }}>
         <div className={styles.dialogHeader}>
           <h2 id="filter-dialog-title">Filter tools</h2>
           <button type="button" data-analytics-action="directory_filters_close" aria-label="Close filters" onClick={() => filterDialog.current?.close()}><X size={22} aria-hidden="true" /></button>
         </div>
         <div className={styles.sheetBody}>{filters('mobile')}</div>
         <div className={styles.sheetFooter}>
-          <button type="button" data-analytics-action="directory_results_show" className={styles.primary} onClick={() => filterDialog.current?.close()}>Show {filtered.length} tool{filtered.length === 1 ? '' : 's'}</button>
+          <button type="button" ref={showResultsButton} data-analytics-action="directory_results_show" className={styles.primary} onClick={() => filterDialog.current?.close()}>Show {filtered.length} tool{filtered.length === 1 ? '' : 's'}</button>
         </div>
       </dialog>
 

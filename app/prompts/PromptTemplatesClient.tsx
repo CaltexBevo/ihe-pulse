@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import styles from "./prompts.module.css";
 
 interface PromptTemplate {
@@ -35,20 +35,27 @@ export function CopyPromptButton({
   className: string;
   disabled?: boolean;
 }) {
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
   const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const manualText = useRef<HTMLTextAreaElement>(null);
+  const manualHelp = useId();
 
   useEffect(() => () => clearTimeout(reset.current), []);
 
+  useEffect(() => {
+    if (status === "manual") manualText.current?.focus();
+  }, [status]);
+
   async function handleCopy() {
+    clearTimeout(reset.current);
     try {
       await navigator.clipboard.writeText(text);
-      setStatus("Copied!");
+      setStatus("copied");
+      reset.current = setTimeout(() => setStatus("idle"), 2000);
     } catch {
-      setStatus("Copy failed");
+      setStatus("manual");
+      manualText.current?.focus();
     }
-    clearTimeout(reset.current);
-    reset.current = setTimeout(() => setStatus(""), 2000);
   }
 
   return (
@@ -61,9 +68,23 @@ export function CopyPromptButton({
         className={className}
         disabled={disabled}
       >
-        {status || label}
+        {status === "copied" ? "Copied!" : label}
       </button>
-      <span className="sr-only" role="status">{status}</span>
+      <span className="sr-only" role="status">{status === "copied" ? "Copied!" : ""}</span>
+      {status === "manual" && (
+        <div className={styles.copyFallback}>
+          <p id={manualHelp}>Automatic copy is unavailable. Copy the selected text using your device’s copy command.</p>
+          <textarea
+            ref={manualText}
+            readOnly
+            rows={3}
+            value={text}
+            aria-label="Copy prompt text manually"
+            aria-describedby={manualHelp}
+            onFocus={(event) => event.currentTarget.select()}
+          />
+        </div>
+      )}
     </>
   );
 }
