@@ -109,7 +109,11 @@
   margin-top: 13px;
 }
 
-.pager button { padding-inline: 12px; border: 1px solid var(--home-rule); font-size: .8125rem; }
+.pager button {
+  padding-inline: 12px;
+  border: 1px solid color-mix(in srgb, var(--home-rule) 70%, var(--home-link));
+  font-size: .8125rem;
+}
 .pager button:hover, .close:hover { background: var(--home-panel); }
 .pager > span { color: var(--home-muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
 

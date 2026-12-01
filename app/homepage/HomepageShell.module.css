@@ -48,7 +48,7 @@
 }
 .welcomeCopy { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 9px 15px; margin-top: 14px; }
 .welcomeCopy p { max-width: 67ch; color: var(--home-muted); line-height: 1.45; }
-.welcomeCopy a, .sectionLinks a, .feedLinks a {
+.welcomeCopy a, .sectionLinks a, .feedLinks > a {
   color: var(--home-link);
   font-size: .85rem;
   font-weight: 675;
@@ -114,7 +114,7 @@
 }
 .feedList img { width: clamp(56px, 7vw, 112px); height: clamp(54px, 6vw, 90px); object-fit: cover; border-radius: var(--image-radius, 12px); }
 .feedLinks { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 8px; }
-.feedLinks a { display: inline-flex; min-height: 36px; align-items: center; }
+.feedLinks > a { display: inline-flex; min-height: 36px; align-items: center; }
 .feature {
   grid-area: feature;
   position: relative;
