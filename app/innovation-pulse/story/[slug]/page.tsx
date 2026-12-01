@@ -8,48 +8,15 @@ import {
   getAllStorySlugs,
   formatPulseDate,
   formatShortDate,
+  V4_CATEGORY_SLUGS,
 } from "@/lib/data/innovation-pulse";
 import StoryPageClient from "./StoryPageClient";
 import ShareBar from "@/components/ShareBar";
 import { pageMetadata } from "@/lib/og";
 import { STORY_SOCIAL_IMAGES } from "@/lib/story-social-images";
+import styles from "../../PulseRoute.module.css";
 
-// V4 Category colors and slugs — palette-locked (no green, teal, coral, blue)
-const V4_CATEGORY_CONFIG: Record<string, { color: string; slug: string }> = {
-  "Insights & Trends": { color: "var(--cyan)", slug: "insights-and-trends" },
-  "Case Study": { color: "var(--purple)", slug: "case-study" },
-  "Practical Tips": { color: "var(--cyan)", slug: "practical-tips" },
-  "Ethical AI": { color: "var(--amber)", slug: "ethical-ai" },
-  "Latest AI Products": { color: "var(--purple)", slug: "latest-ai-products" },
-  "Research": { color: "var(--purple)", slug: "research" },
-  "Beyond Ed": { color: "var(--cyan)", slug: "beyond-ed" },
-  "Week in Review": { color: "var(--magenta)", slug: "week-in-review" },
-  "Tool Spotlight": { color: "var(--cyan)", slug: "practical-tips" },
-  "AI Workforce & Careers": { color: "var(--amber)", slug: "ai-workforce-and-careers" },
-  // Old categories mapping
-  "Research & Innovation": { color: "var(--cyan)", slug: "insights-and-trends" },
-  "Infrastructure & Operations": { color: "var(--purple)", slug: "case-study" },
-  "Teaching & Learning": { color: "var(--cyan)", slug: "practical-tips" },
-  "Policy & Ethics": { color: "var(--amber)", slug: "ethical-ai" },
-  "Tools & Products": { color: "var(--purple)", slug: "latest-ai-products" },
-  "Student Experience": { color: "var(--cyan)", slug: "beyond-ed" },
-  "Leadership & Strategy": { color: "var(--cyan)", slug: "insights-and-trends" },
-};
-
-// Map old categories to V4
-const OLD_TO_V4: Record<string, string> = {
-  "Research & Innovation": "Insights & Trends",
-  "Infrastructure & Operations": "Case Study",
-  "Teaching & Learning": "Practical Tips",
-  "Policy & Ethics": "Ethical AI",
-  "Tools & Products": "Latest AI Products",
-  "Student Experience": "Beyond Ed",
-  "Leadership & Strategy": "Insights & Trends",
-};
-
-function mapToV4Category(category: string): string {
-  return OLD_TO_V4[category] || category;
-}
+import { mapToV4Category } from "@/lib/data/innovation-pulse-types";
 
 // Default fallback image if story doesn't have one
 const DEFAULT_STORY_IMAGE = "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1400&h=600&fit=crop";
@@ -90,7 +57,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
 
   const relatedStories = getRelatedStories(slug, story.category, 3);
   const v4Category = mapToV4Category(story.category);
-  const categoryConfig = V4_CATEGORY_CONFIG[story.category] || V4_CATEGORY_CONFIG["Insights & Trends"];
+  const categorySlug = V4_CATEGORY_SLUGS[v4Category] ?? V4_CATEGORY_SLUGS["Insights & Trends"];
   // Use pre-assigned image from story data, or fall back to default
   const storyImage = story.heroImage || story.image || DEFAULT_STORY_IMAGE;
   const usesSeptember04Card = story.episodeDate === "2026-09-04";
@@ -104,220 +71,75 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
   );
 
   return (
-    <div className="min-h-screen">
-      {/* Back Bar */}
-      <div className="max-w-[1200px] mx-auto px-[var(--px)] py-3 flex items-center gap-4 border-b border-[var(--border)]">
-        <Link
-          href="/innovation-pulse"
-          className="font-mono text-[0.72rem] text-[var(--cyan)] flex items-center gap-2 hover:text-[var(--text)] transition-colors"
-        >
-          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current" strokeWidth="2">
-            <path d="M19 12H5" />
-            <path d="M12 19l-7-7 7-7" />
-          </svg>
-          Back to Innovation Pulse
-        </Link>
-        <span className="font-mono text-[0.68rem] text-[var(--text-muted)] ml-auto">
-          {formatPulseDate(story.publishedAt || story.date)}
-        </span>
-      </div>
+    <article className={styles.page}>
+      <nav className={styles.storyBackBar} aria-label="Story breadcrumb">
+        <Link href="/innovation-pulse" className={styles.back}>Back to Innovation Pulse</Link>
+        <time dateTime={story.publishedAt || story.date}>{formatPulseDate(story.publishedAt || story.date)}</time>
+      </nav>
 
-      {/* Hero Image */}
-      {!story.omitImage && <div
-        className={
-          usesSeptember04Card
-            ? "max-w-[820px] mx-auto relative aspect-[1672/941] overflow-hidden bg-[#e7f2ff]"
-            : "max-w-[820px] mx-auto px-[var(--px)]"
-        }
-      >
-        <Image
-          src={storyImage}
-          alt={story.title}
-          fill={usesSeptember04Card}
-          width={usesSeptember04Card ? undefined : story.standalone ? 1536 : 1200}
-          height={usesSeptember04Card ? undefined : story.standalone ? 1024 : 800}
-          className={usesSeptember04Card ? "object-contain" : `block w-full h-auto ${story.standalone ? "rounded-[var(--image-radius)]" : ""}`}
-          sizes="(max-width: 820px) 100vw, 820px"
-          priority
-        />
-
-      </div>}
-
-      {/* Article Content */}
-      <div className="max-w-[820px] mx-auto px-[var(--px)] relative z-10 pt-8">
-        {/* Meta */}
-        <div className="flex items-center gap-3 flex-wrap mb-4">
-          {story.type === "deepDive" && !usesSeptember04Card && (
-            <span className="font-mono text-[0.6rem] font-semibold tracking-[0.06em] px-2 py-1 rounded-[5px] bg-[var(--cyan-soft)] text-[var(--cyan)]">
-              LEAD STORY
-            </span>
-          )}
-          <Link
-            href={`/innovation-pulse/category/${categoryConfig.slug}`}
-            className="font-mono text-[0.6rem] font-semibold tracking-[0.06em] uppercase px-2 py-1 rounded-[5px]"
-            style={{
-              // color-mix, not `${var}20` — appending alpha hex to a CSS var string is invalid CSS
-              backgroundColor: `color-mix(in srgb, ${categoryConfig.color} 12%, transparent)`,
-              color: categoryConfig.color,
-            }}
-          >
-            {v4Category}
-          </Link>
-          {story.editorialLens && <span className="font-mono text-[0.6rem] font-semibold tracking-[0.06em] uppercase px-2 py-1 rounded-[5px] bg-[var(--magenta-dim)] text-[var(--magenta)]">
-            {story.editorialLens}
-          </span>}
-          <span className="font-mono text-[0.7rem] text-[var(--text-muted)]">
-            {formatShortDate(story.publishedAt || story.date)}
-          </span>
-          <span className="font-mono text-[0.68rem] text-[var(--text-muted)]">
-            · {Math.max(1, Math.ceil(story.summary.trim().split(/\s+/).length / 200))} min read
-          </span>
+      <header className={styles.storyHeader}>
+        <div className={styles.storyCopy}>
+          <div className={styles.storyMeta}>
+            {story.type === "deepDive" && !usesSeptember04Card && <span>Lead story</span>}
+            <Link href={`/innovation-pulse/category/${categorySlug}`} className={styles.category}>{v4Category}</Link>
+            {story.editorialLens && <span>{story.editorialLens}</span>}
+            <span>{Math.max(1, Math.ceil(story.summary.trim().split(/\s+/).length / 200))} min read</span>
+          </div>
+          <h1 className={styles.storyTitle}>{story.title}</h1>
+          {story.standalone && <div className={styles.storyByline}>The Innovation Pulse · Innovating Higher Ed</div>}
         </div>
+        {!story.omitImage && <figure className={`${styles.storyArt}${usesSeptember04Card ? ' ' + styles.storyArtFixed : ''}`}>
+          <Image src={storyImage} alt={story.title} fill={usesSeptember04Card}
+            width={usesSeptember04Card ? undefined : story.standalone ? 1536 : 1200}
+            height={usesSeptember04Card ? undefined : story.standalone ? 1024 : 800}
+            sizes="(max-width: 760px) 96vw, (max-width: 1512px) 48vw, 735px" priority />
+        </figure>}
+      </header>
 
-        {/* Title */}
-        <h1 className="text-[clamp(1.8rem,4vw,2.6rem)] font-bold leading-[1.15] mb-4 tracking-[-0.02em]">
-          {story.title}
-        </h1>
-
-        {story.standalone && <p className="text-sm text-[var(--text-secondary)] mb-6">The Innovation Pulse · Innovating Higher Ed</p>}
-
-        {/* Story Audio Clip (if lead story) */}
-        {story.type === "deepDive" && story.audioUrl && (
-          <StoryPageClient audioUrl={story.audioUrl} />
-        )}
-
-        {/* Article Body */}
-        <div className="prose prose-invert max-w-none mb-8">
-          {summaryParagraphs.map((paragraph, index) => (
-            <p key={`summary-${index}`} className="text-[1.05rem] leading-[1.8] text-[var(--text-secondary)] mb-6">
-              {paragraph}
-            </p>
-          ))}
-
-          {/* Pull quote for lead stories */}
-          {story.type === "deepDive" && story.editorialCallout && (
-            <blockquote className="text-[1.2rem] font-semibold italic text-[var(--text)] leading-[1.5] py-6 pl-6 border-l-[3px] border-[var(--magenta)] my-8">
-              {story.editorialCallout.split('.').slice(0, 2).join('.')}...
-            </blockquote>
-          )}
-
-          {/* Full content for lead stories */}
-          {story.fullText && story.fullText !== story.summary && (
-            <div>
-              {story.fullText.split(/\n\n+/).filter((paragraph) => paragraph.trim()).map((paragraph, index) => (
-                <p key={`full-${index}`} className="text-[1.05rem] leading-[1.8] text-[var(--text-secondary)] mb-6">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+      <div className={styles.articleContent}>
+        {story.type === "deepDive" && story.audioUrl && <StoryPageClient audioUrl={story.audioUrl} />}
+        <div className={styles.articleBody}>
+          {summaryParagraphs.map((paragraph, index) => <p key={`summary-${index}`}>{paragraph}</p>)}
+          {story.type === "deepDive" && story.editorialCallout && <blockquote>{story.editorialCallout.split('.').slice(0, 2).join('.')}...</blockquote>}
+          {story.fullText && story.fullText !== story.summary && story.fullText.split(/\n\n+/).filter(paragraph => paragraph.trim()).map((paragraph, index) =>
+            <p key={`full-${index}`}>{paragraph}</p>
           )}
         </div>
 
-        {/* Source Block */}
-        <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[14px] p-5 mb-8">
-          <div>
-            <span className="font-mono text-[0.6rem] text-[var(--text-muted)] tracking-[0.08em] uppercase block mb-1">
-              {storySourceLinks.length === 1 ? "Original reporting" : "Sources and further reading"}
-            </span>
-            <span className="text-[0.9rem] font-semibold">{story.source}</span>
-          </div>
-          <ul className="mt-4 grid gap-2 list-none p-0">
-            {storySourceLinks.map((source) => (
-              <li key={source.url}>
-                <a
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-[0.72rem] text-[var(--cyan)] px-3 py-2 rounded-[8px] bg-[var(--cyan-dim)] hover:bg-[rgba(0,212,255,0.2)] transition-colors"
-                >
-                  {source.label}
-                  <svg viewBox="0 0 24 24" className="w-3 h-3 fill-none stroke-current" strokeWidth="2" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {storySourceLinks.length > 0 && <section className={styles.articleSources} aria-labelledby="story-sources">
+          <h2 id="story-sources">{storySourceLinks.length === 1 ? "Original reporting" : "Sources and further reading"}</h2>
+          <span>{story.source}</span>
+          <ul>{storySourceLinks.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul>
+        </section>}
 
-        {/* Our Take Section (for lead stories) */}
-        {story.type === "deepDive" && story.editorialTake && (
-          <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[20px] p-8 relative overflow-hidden mb-8">
-            <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[var(--magenta)] to-[var(--cyan)]" />
-            <div className="flex items-center gap-2 mb-4">
-              <span className="font-mono text-[0.62rem] font-semibold tracking-[0.06em] uppercase text-[var(--magenta)]">
-                OUR TAKE
-              </span>
-              <span className="font-mono text-[0.62rem] text-[var(--text-muted)] tracking-[0.04em]">
-                — {story.editorialLens}
-              </span>
-            </div>
-            <div className="text-[1rem] leading-[1.75] text-[var(--text)] italic space-y-4">
-              <p>{story.editorialTake}</p>
-            </div>
-            <div className="flex items-center gap-2 mt-5 pt-4 border-t border-[var(--border)] text-[0.82rem] text-[var(--text-secondary)]">
-              <strong className="text-[var(--text)]">The Innovation Pulse</strong>
-              <span>·</span>
-              <span>Innovating Higher Ed</span>
-            </div>
-          </div>
-        )}
+        {story.type === "deepDive" && story.editorialTake && <section className={styles.take} aria-labelledby="our-take">
+          <h2 id="our-take">Our take</h2>
+          {story.editorialLens && <span>{story.editorialLens}</span>}
+          <p>{story.editorialTake}</p>
+          <div><strong>The Innovation Pulse</strong> · Innovating Higher Ed</div>
+        </section>}
 
-        {/* Share Bar — working links (copy, X, LinkedIn, email) */}
-        <ShareBar
-          url={`https://www.innovatinghighered.com/innovation-pulse/story/${slug}`}
-          title={story.title}
-        />
+        <ShareBar url={`https://www.innovatinghighered.com/innovation-pulse/story/${slug}`} title={story.title} />
       </div>
 
-      {/* Related Stories */}
-      {relatedStories.length > 0 && (
-        <div className="max-w-[1200px] mx-auto px-[var(--px)] py-10 border-t border-[var(--border)]">
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="text-[1.2rem] font-bold">Related Stories</h2>
-            <Link
-              href="/innovation-pulse"
-              className="font-mono text-[0.68rem] text-[var(--cyan)] tracking-[0.06em]"
-            >
-              Back to all stories →
-            </Link>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-            {relatedStories.map(related => <StoryPreviewCard key={related.slug}
-              href={'/innovation-pulse/story/' + related.slug} title={related.title}
-              intro={related.preview || related.summary} category={mapToV4Category(related.category)}
-              image={related.omitImage ? undefined : related.image || DEFAULT_STORY_IMAGE}
-              source={related.source} sourceUrl={related.sourceUrl}
-              dateLabel={formatShortDate(related.publishedAt || related.date)} />)}
-          </div>
+      {relatedStories.length > 0 && <section className={styles.related} aria-labelledby="related-stories">
+        <header><h2 id="related-stories">Related stories</h2><Link href="/innovation-pulse/stories" className={styles.back}>Browse all stories</Link></header>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+          {relatedStories.map(related => <StoryPreviewCard key={related.slug} headingLevel={3}
+            href={'/innovation-pulse/story/' + related.slug} title={related.title}
+            intro={related.preview || related.summary} category={mapToV4Category(related.category)}
+            image={related.omitImage ? undefined : related.image || DEFAULT_STORY_IMAGE}
+            source={related.source} sourceUrl={related.sourceUrl}
+            dateLabel={formatShortDate(related.publishedAt || related.date)} />)}
         </div>
-      )}
+      </section>}
 
-      {/* Story Navigation */}
-      <div className="max-w-[820px] mx-auto px-[var(--px)] pb-12">
-        <div className="grid grid-cols-2 gap-4">
-          <Link
-            href="/innovation-pulse"
-            className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[14px] p-5 hover:border-[var(--border-hover)] transition-all"
-          >
-            <span className="font-mono text-[0.6rem] text-[var(--text-muted)] tracking-[0.08em] uppercase block mb-2">
-              ← Back to
-            </span>
-            <span className="text-[0.9rem] font-semibold">Innovation Pulse</span>
-          </Link>
-          {story.episodeDate && <Link
-            href={`/innovation-pulse/${story.episodeDate}`}
-            className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[14px] p-5 hover:border-[var(--border-hover)] transition-all text-right"
-          >
-            <span className="font-mono text-[0.6rem] text-[var(--text-muted)] tracking-[0.08em] uppercase block mb-2">
-              Full edition →
-            </span>
-            <span className="text-[0.9rem] font-semibold">{story.editionNumber ? `Weekly Edition ${story.editionNumber}` : formatShortDate(story.episodeDate)}</span>
-          </Link>}
-        </div>
-      </div>
-    </div>
+      <nav className={styles.storyNavigation} aria-label="More Innovation Pulse coverage">
+        <Link href="/innovation-pulse"><span>Back to</span><span>Innovation Pulse</span></Link>
+        {story.episodeDate && <Link href={`/innovation-pulse/${story.episodeDate}`}>
+          <span>Full edition</span><span>{story.editionNumber ? `Weekly Edition ${story.editionNumber}` : formatShortDate(story.episodeDate)}</span>
+        </Link>}
+      </nav>
+    </article>
   );
 }

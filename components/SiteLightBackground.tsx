@@ -2,22 +2,11 @@
 
 import { usePathname } from 'next/navigation';
 
-/**
- * A route-aware styling marker, with no layout or accessibility-tree footprint.
- * The Grant Portal retains its own independent canvas on every nested route.
- */
+/** Keep the two deferred sections on their existing design, including detail routes. */
 export default function SiteLightBackground() {
   const pathname = usePathname();
-  const isGrantPortal = pathname === '/innovation-grants' || pathname.startsWith('/innovation-grants/');
+  const section = pathname.split('/')[1];
+  const wavelength = section !== 'ai-directory' && section !== 'prompts';
 
-  const wavelength = [
-    '/podcast',
-    '/educator-tools',
-    '/feature-coverage',
-    '/feature-coverage/the-measure-of-a-man',
-    '/innovation-pulse/stories',
-    '/innovation-pulse/archive',
-  ].includes(pathname);
-
-  return isGrantPortal ? null : <span hidden aria-hidden="true" data-site-light-background data-wavelength={wavelength || undefined} />;
+  return <span hidden aria-hidden="true" data-site-light-background data-wavelength={wavelength || undefined} />;
 }

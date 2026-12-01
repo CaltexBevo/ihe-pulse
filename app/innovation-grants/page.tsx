@@ -1,5 +1,6 @@
 import type { InnovationGrantAsOf } from "@/lib/innovation-grants-shared";
 import Link from "next/link";
+import Image from "next/image";
 import EmailSignup from "@/components/EmailSignup";
 import GrantUpdatedDate from "@/components/GrantUpdatedDate";
 import GrantFinder from "./GrantFinder";
@@ -105,19 +106,6 @@ function deadlineCountdown(opportunity: InnovationGrantOpportunity, asOf: Innova
   return "Deadline passed";
 }
 
-function tileTone(area: InnovationGrantArea): string {
-  if (area === "ai-emerging-technology" || area === "digital-transformation-infrastructure") {
-    return "var(--purple)";
-  }
-  if (area === "student-success" || area === "research-evidence-building") {
-    return "var(--magenta)";
-  }
-  if (area === "workforce-pathways" || area === "faculty-development") {
-    return "var(--amber)";
-  }
-  return "var(--cyan)";
-}
-
 function OpportunityLine({
   opportunity,
   asOf,
@@ -129,14 +117,11 @@ function OpportunityLine({
 }) {
   const firstArea = opportunity.innovationAreas[0];
   const lifecycle = getInnovationGrantLifecycle(opportunity, asOf);
-  const tone = tileTone(firstArea);
   return (
     <Link
       className="row"
-      style={{ "--c": tone } as React.CSSProperties}
       href={`/innovation-grants/directory?id=${opportunity.id}#grant-${opportunity.id}`}
     >
-      <span className="keel" aria-hidden="true" />
       <span className="copy">
         <span className="tag">{areaLabel(firstArea)}</span>
         <h3>{opportunity.title}</h3>
@@ -186,62 +171,77 @@ export default function InnovationGrantsPage() {
     <>
     <div className={`${styles.portal} ${styles.home}`}>
         <PortalDayRefresh asOfDate={asOfDate} refreshAt={summary.refreshAt} />
-        <div className="field" aria-hidden="true">
-          <div className="shard s1" />
-          <div className="shard s2" />
-          <div className="shard s3" />
-          <div className="shard s4" />
-          <div className="sweep" />
-        </div>
+        <header className="grant-masthead">
+          <h1>Grant <em>Portal</em></h1>
+          <Link href="/innovation-grants/directory">Find grant opportunities</Link>
+        </header>
 
-        <header className="hero">
-          <section className="panel statement reveal" style={{ "--d": "0.05s" } as React.CSSProperties}>
-            <div className="spectrum" aria-hidden="true">
-              <i style={{ "--i": 0, background: "var(--t-cyan)" } as React.CSSProperties} />
-              <i style={{ "--i": 1, background: "var(--t-purple)" } as React.CSSProperties} />
-              <i style={{ "--i": 2, background: "var(--t-magenta)" } as React.CSSProperties} />
-              <i style={{ "--i": 3, background: "var(--t-amber)" } as React.CSSProperties} />
-            </div>
-            <div className="page-kicker">Grant Portal</div>
-            <h1>
-              Your innovation. <span className="grad">Our grant portal.</span>
-            </h1>
+        <div className="hero">
+          <section className="statement" aria-labelledby="portal-statement">
+            <Image
+              className="cover"
+              src="/images/wavelength/grant-pair.webp"
+              alt="An open book shaped into a humanities amphitheater and a model bridge."
+              width={1728}
+              height={910}
+              sizes="(max-width: 760px) 100vw, 62vw"
+              priority
+            />
+            <h2 id="portal-statement">Your innovation. <em>Our grant portal.</em></h2>
             <p>Start with the filters below to explore higher-education grant opportunities by who can apply, what they fund, and when they close. Each listing points you to the official funder for details.</p>
-            <div className="metrics" id="metrics" aria-label="Current grant directory totals">
-              <div className="funding">
-                <PortalFundingTally amount={snapshot.publishedProgramPoolUsd} />
-                <small>reported current program funding</small>
-              </div>
-              <div className="program-total">
-                <b>{summary.totalCount}</b>
-                <small>grants &amp; support programs</small>
-                <small className="metric-detail">{snapshot.openOpportunityCount} currently open</small>
-              </div>
-              <div className="latest-additions">
-                <b>{summary.latestCount}</b>
-                <small>{cohortLabel ? <>added <time dateTime={summary.latestDate!}>{cohortLabel}</time></> : "No dated additions yet"}</small>
-                {statusLabel && <small className="metric-detail">{statusLabel}</small>}
-              </div>
-              <div>
-                <b>{snapshot.closingSoonCount}</b>
-                <small>closing soon</small>
-              </div>
-            </div>
-            <p className="funding-note" id="fundingNote">
-              Across {snapshot.publishedProgramPoolCount} program pools, including {snapshot.approximatePoolCount} approximate totals. Not a promise of remaining funds. Awards are competitive.
-            </p>
-            <p className="checkpoint" id="checkpoint">
-              <GrantUpdatedDate /> · Latest inventory check {INNOVATION_GRANTS_VERIFIED_ON} · Full discovery search {INNOVATION_GRANTS_FULL_SEARCH_DATE}. Status calculated for {dateLabel(asOfDate)} (Pacific). Individual records retain their own dates.
-            </p>
           </section>
 
-          <section className="finder reveal" style={{ "--d": "0.12s" } as React.CSSProperties} aria-labelledby="finder-heading">
-            <h2 id="finder-heading">Tell us what you&apos;re working on</h2>
+          <section className="finder" aria-labelledby="finder-heading">
+            <h2 id="finder-heading">Tell us what you&apos;re <em>working on</em></h2>
             <p className="sub">Choose the broadest fit that feels right. You can refine every field in the full directory.</p>
             <GrantFinder />
             <p className="fine">Matches are potential matches. Confirm eligibility, deadlines, and application access with the official funder.</p>
           </section>
-        </header>
+        </div>
+
+        <div className="inventory">
+          <div className="metrics" id="metrics" aria-label="Current grant directory totals">
+            <div className="funding">
+              <PortalFundingTally amount={snapshot.publishedProgramPoolUsd} />
+              <small>reported current program funding</small>
+            </div>
+            <div className="program-total">
+              <b>{summary.totalCount}</b>
+              <small>grants &amp; support programs</small>
+              <small className="metric-detail">{snapshot.openOpportunityCount} currently open</small>
+            </div>
+            <div className="latest-additions">
+              <b>{summary.latestCount}</b>
+              <small>{cohortLabel ? <>added <time dateTime={summary.latestDate!}>{cohortLabel}</time></> : "No dated additions yet"}</small>
+              {statusLabel && <small className="metric-detail">{statusLabel}</small>}
+            </div>
+            <div>
+              <b>{snapshot.closingSoonCount}</b>
+              <small>closing soon</small>
+            </div>
+          </div>
+          <p className="funding-note" id="fundingNote">
+            Across {snapshot.publishedProgramPoolCount} program pools, including {snapshot.approximatePoolCount} approximate totals. Not a promise of remaining funds. Awards are competitive.
+          </p>
+          <p className="checkpoint" id="checkpoint">
+            <GrantUpdatedDate /> · Latest inventory check {INNOVATION_GRANTS_VERIFIED_ON} · Full discovery search {INNOVATION_GRANTS_FULL_SEARCH_DATE}. Status calculated for {dateLabel(asOfDate)} (Pacific). Individual records retain their own dates.
+          </p>
+        </div>
+
+        <div className="rails">
+          <section className="rail">
+            <div className="rail-heading"><h2>New this week</h2><Link href="/innovation-grants/directory?freshness=new-this-week&sort=recently-added">See all</Link></div>
+            <div id="recentRail">
+              {recent.length > 0 ? recent.map((opportunity) => <OpportunityLine key={opportunity.id} opportunity={opportunity} asOf={asOf} />) : <p className="fine">No new active opportunities were added in the last seven days. Browse all opportunities for the current inventory.</p>}
+            </div>
+          </section>
+          <section className="rail">
+            <div className="rail-heading"><h2>Closing soon</h2><Link href="/innovation-grants/directory?status=closing-soon&sort=deadline">See all</Link></div>
+            <div id="closingRail">
+              {closingSoon.length > 0 ? closingSoon.map((opportunity) => <OpportunityLine key={opportunity.id} opportunity={opportunity} asOf={asOf} urgent />) : <p className="fine">No currently listed opportunities are closing within fourteen calendar days.</p>}
+            </div>
+          </section>
+        </div>
 
         <section className="section" aria-labelledby="areas-heading">
           <div className="sec-head">
@@ -266,20 +266,6 @@ export default function InnovationGrantsPage() {
                 </Link>
               );
             })}
-          </div>
-          <div className="rails">
-            <section className="rail">
-              <div className="rail-heading"><h2>New this week</h2><Link href="/innovation-grants/directory?freshness=new-this-week&sort=recently-added">See all</Link></div>
-              <div id="recentRail">
-                {recent.length > 0 ? recent.map((opportunity) => <OpportunityLine key={opportunity.id} opportunity={opportunity} asOf={asOf} />) : <p className="fine">No new active opportunities were added in the last seven days. Browse all opportunities for the current inventory.</p>}
-              </div>
-            </section>
-            <section className="rail">
-              <div className="rail-heading"><h2>Closing soon</h2><Link href="/innovation-grants/directory?status=closing-soon&sort=deadline">See all</Link></div>
-              <div id="closingRail">
-                {closingSoon.length > 0 ? closingSoon.map((opportunity) => <OpportunityLine key={opportunity.id} opportunity={opportunity} asOf={asOf} urgent />) : <p className="fine">No currently listed opportunities are closing within fourteen calendar days.</p>}
-              </div>
-            </section>
           </div>
         </section>
 

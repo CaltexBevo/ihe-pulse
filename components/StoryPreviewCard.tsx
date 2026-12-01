@@ -27,7 +27,7 @@ export default function StoryPreviewCard({ title,intro,category,href,image,artwo
       {byline && <p className={styles.meta}>{byline}</p>}
       {expandedText && <details className={styles.details}><summary>Read more</summary>{expandedText.split(/\n\n+/).map((p,i)=><p key={i}>{p}</p>)}</details>}
       {(source || dateLabel) && <div className={styles.footer}>
-        {source && <p className={styles.source}>{sourceUrl ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{source} <span aria-hidden="true">↗</span></a> : source}</p>}
+        {source && <p className={styles.source}>{sourceUrl ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{source}</a> : source}</p>}
         {dateLabel && <p className={styles.meta}>{dateLabel}</p>}
       </div>}
       {children}

@@ -798,3 +798,32 @@
     font-size: 1rem;
   }
 }
+
+/* Shared editorial hierarchy over existing Feature-specific artwork and article structure. */
+.page { background: transparent; }
+.officialFeatureHero {
+  max-width: 1512px;
+  background: transparent;
+}
+:global([data-theme='light']) .officialFeatureHero { background: transparent; }
+.officialFeatureTitle {
+  max-width: 22ch;
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 5.6vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: .96;
+}
+.officialFeatureLabel, .featureLabel, .analysisLabel {
+  font-family: var(--font-sans);
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+.officialFeatureArt, .officialFeatureImage, .articleFigure img { border-radius: var(--image-radius, 12px); }
+.hero { background: transparent; }
+.heroArt, .heroImage { border-radius: var(--image-radius, 12px); }
+.articleHeading { border-left-color: var(--cyan); }
+.articleParagraph { line-height: 1.7; }
+@media (max-width: 767px) {
+  .officialFeatureTitle { font-size: clamp(2.75rem, 10.8vw, 4.5rem); }
+}

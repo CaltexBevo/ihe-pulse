@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft, ArrowRight, Check, ChevronDown, HandCoins, Mail, X } from 'lucide-react';
+import { Check, HandCoins, Mail, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type FormEvent, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { INNOVATION_GRANT_JURISDICTIONS } from '@/lib/innovation-grants-directory';
@@ -109,7 +109,7 @@ function Checklist({ field, value, open, onOpen, onChange, triggerRef }: {
       <button type="button" ref={triggerRef} className={styles.trigger}
         aria-labelledby={id + '-label ' + id + '-value'} aria-expanded={open} aria-controls={open ? id + '-menu' : undefined}
         onClick={() => onOpen(!open)} onKeyDown={(event) => { if (event.key === 'ArrowDown') { event.preventDefault(); onOpen(true); } }}>
-        <span id={id + '-value'}>{summary}</span><ChevronDown size={17} aria-hidden="true" />
+        <span id={id + '-value'}>{summary}</span>
       </button>
       <div className={styles.chips} aria-label={`${field.label} selections`}>
         {selected.slice(0, 2).map((option) => (
@@ -255,7 +255,7 @@ export default function EmailSignup({ id: anchorId, className = '', variant = 'c
         </div>
         <div className={styles.bannerActions}>
           <EmailChoices choices={choices} onChange={(value) => { setChoices(value); setError(''); }} compact disabled={loading} />
-          <button type="button" data-analytics-action="newsletter_open" className={styles.primary} onClick={(event) => open(event.currentTarget)}>Sign me up <ArrowRight size={18} aria-hidden="true" /></button>
+          <button type="button" data-analytics-action="newsletter_open" className={styles.primary} onClick={(event) => open(event.currentTarget)}>Sign me up</button>
           <Link className={styles.preferences} href="/email-preferences">Already subscribed? <u>Update preferences</u></Link>
           {!step && error && <p className={styles.error} role="alert">{error}</p>}
         </div>
@@ -303,8 +303,8 @@ export default function EmailSignup({ id: anchorId, className = '', variant = 'c
                 {ready && choices.pulse && !choices.grants && <TurnstileChallenge active onTokenChange={setTurnstileToken} resetSignal={challengeReset} statusId={id + '-security'} />}
                 {error && <p className={styles.error} role="alert">{error}</p>}
                 <div className={styles.modalFooter}>
-                  <button type="button" className={styles.back} onClick={close}><ArrowLeft size={18} aria-hidden="true" /> Back</button>
-                  <button className={styles.primary} type="submit" disabled={loading || (!choices.grants && (!ready || !turnstileToken))}>{loading ? 'Signing you up…' : choices.grants ? 'Set my grant criteria' : 'Sign me up'}<ArrowRight size={18} aria-hidden="true" /></button>
+                  <button type="button" className={styles.back} onClick={close}>Back</button>
+                  <button className={styles.primary} type="submit" disabled={loading || (!choices.grants && (!ready || !turnstileToken))}>{loading ? 'Signing you up…' : choices.grants ? 'Set my grant criteria' : 'Sign me up'}</button>
                 </div>
                 <p className={styles.previewNote}>{choices.grants ? 'Grant criteria are a draft in this page only. Nothing is sent or saved.' : ready ? 'Check your inbox to confirm your subscription after signing up.' : 'Signups are not open yet. Nothing is sent or saved.'}</p>
               </form>
@@ -319,8 +319,8 @@ export default function EmailSignup({ id: anchorId, className = '', variant = 'c
                   ))}
                 </div>
                 <div className={styles.modalFooter}>
-                  <button type="button" className={styles.back} onClick={() => { setOpenField(null); setStep('identity'); }}><ArrowLeft size={18} aria-hidden="true" /> Back</button>
-                  <button type="button" className={styles.primary} disabled>Start my weekly matches<ArrowRight size={18} aria-hidden="true" /></button>
+                  <button type="button" className={styles.back} onClick={() => { setOpenField(null); setStep('identity'); }}>Back</button>
+                  <button type="button" className={styles.primary} disabled>Start my weekly matches</button>
                 </div>
                 <p className={styles.footerHint}>Grant Matches signup is not open yet. Your selections are not saved.</p>
                 <p className={styles.previewNote}>To sign up for Innovation Pulse when available, go Back and select Innovation Pulse only.</p>

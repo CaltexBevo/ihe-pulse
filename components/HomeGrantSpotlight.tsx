@@ -1,62 +1,61 @@
 import Link from "next/link";
-import ResourceIcon from "@/app/homepage/ResourceIcon";
 import GrantUpdatedDate from "@/components/GrantUpdatedDate";
 import PortalDayRefresh from "@/app/innovation-grants/PortalDayRefresh";
 import PortalFundingTally from "@/app/innovation-grants/PortalFundingTally";
 import { getPublicInnovationGrants } from "@/lib/data/innovation-grants-public";
+import { INNOVATION_GRANTS_AREA_FILTERS } from "@/lib/innovation-grants-shared";
 import { getHomepageGrantSummary } from "@/lib/innovation-grants-homepage";
 import styles from "./HomeGrantSpotlight.module.css";
 
-export default function HomeGrantSpotlight({ compact = false }: { compact?: boolean }) {
-  const summary = getHomepageGrantSummary(getPublicInnovationGrants());
-  const { funding, breakdown } = summary;
-  const cohortLabel = summary.latestDate ? new Date(`${summary.latestDate}T12:00:00Z`).toLocaleDateString("en-US", {
-    month: "long", day: "numeric", year: "numeric", timeZone: "UTC",
-  }) : null;
-  const statusLabel = [
-    breakdown.open && `${breakdown.open} open`,
-    breakdown.watchlist && `${breakdown.watchlist} watchlist`,
-    breakdown.openingSoon && `${breakdown.openingSoon} opening soon`,
-    breakdown.closed && `${breakdown.closed} closed`,
-  ].filter(Boolean).join(" + ");
+export function HomeGrantTeaser() {
+  const { funding } = getHomepageGrantSummary(getPublicInnovationGrants());
+  return <aside className={styles.earlyGrant} aria-label="Grant Portal availability">
+    <strong>Grant Portal</strong>
+    <Link href="/innovation-grants/directory?status=active"><b>{funding.openOpportunityCount}</b> open opportunities</Link>
+    <Link href="/innovation-grants/directory?status=closing-soon&sort=deadline" className={styles.earlyDeadline}>{funding.closingSoonCount} closing soon</Link>
+  </aside>;
+}
 
-  if (compact) return <section className={styles.wrapper} aria-labelledby="grant-spotlight-title">
-    <PortalDayRefresh asOfDate={summary.asOfDate} refreshAt={summary.refreshAt} />
-    <div className={styles.compact}>
-      <div className={styles.portalIdentity}><span className={styles.portalBadge}><ResourceIcon name="portal" /></span><h2 id="grant-spotlight-title">Grant Portal</h2></div>
-      <div><strong>{funding.openOpportunityCount}</strong><span>currently open</span></div>
-      <div><strong>{summary.totalCount}</strong><span>grants &amp; support programs</span></div>
-      <div className={styles.compactFunding}><strong><PortalFundingTally amount={funding.publishedProgramPoolUsd} /></strong><span>reported current program funding</span><span><GrantUpdatedDate /></span></div>
-      <Link href="/innovation-grants" className={styles.action}>Explore Grant Portal <span aria-hidden="true">→</span></Link>
-    </div>
-  </section>;
+export default function HomeGrantSpotlight() {
+  const records = getPublicInnovationGrants();
+  const summary = getHomepageGrantSummary(records);
+  const { funding } = summary;
+  const latest = records.find(record => record.portalAddedDate === summary.latestDate);
 
   return (
-    <section className={styles.wrapper} aria-labelledby="grant-spotlight-title">
+    <section id="funding" className={styles.fundingPanel} aria-labelledby="grant-spotlight-title">
       <PortalDayRefresh asOfDate={summary.asOfDate} refreshAt={summary.refreshAt} />
-      <div className={styles.card}>
-        <div className={styles.funding}>
-          <p className={styles.kicker}>GRANT PORTAL</p>
-          <h2 id="grant-spotlight-title">Your innovation. <span className={styles.gradient}>Our grant portal.</span></h2>
-          <div className={styles.amount}><PortalFundingTally amount={funding.publishedProgramPoolUsd} /></div>
-          <p className={styles.amountLabel}>reported current program funding</p>
-          <p className={styles.amountLabel}><GrantUpdatedDate /></p>
+      <div className={styles.fundingLead}>
+        <div>
+          <p className={styles.fundingEyebrow}>Grant Portal · <GrantUpdatedDate /></p>
+          <h2 id="grant-spotlight-title">Find funding <em>for your work.</em></h2>
         </div>
-        <div className={styles.details}>
-          <div className={styles.stats}>
-            <div>
-              <strong>{summary.totalCount}</strong>
-              <p>grants &amp; support programs</p>
-              <p className={styles.open}>{funding.openOpportunityCount} currently open</p>
-            </div>
-            <div className={styles.cohort}>
-              <strong>{summary.latestCount}</strong>
-              <p>{cohortLabel ? <>added <time dateTime={summary.latestDate!}>{cohortLabel}</time></> : "No dated additions yet"}</p>
-              {statusLabel && <p className={styles.breakdown}>{statusLabel}</p>}
-            </div>
-          </div>
-          <Link href="/innovation-grants" className={styles.action}>Explore Grant Portal <span aria-hidden="true">→</span></Link>
+        <div className={styles.fundingStats}>
+          <div><strong>{summary.totalCount}</strong><span>grants &amp; support programs</span></div>
+          <div><strong className={styles.amount}><PortalFundingTally amount={funding.publishedProgramPoolUsd} /></strong><span>reported current program funding</span></div>
         </div>
+      </div>
+      <div className={styles.finder}>
+        <form action="/innovation-grants/directory" method="get">
+          <label>Funding area
+            <select name="area" defaultValue="all">
+              {INNOVATION_GRANTS_AREA_FILTERS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>
+          </label>
+          <label>Availability
+            <select name="status" defaultValue="active">
+              <option value="active">All open opportunities</option>
+              <option value="closing-soon">Closing soon</option>
+              <option value="opening-soon">Opening soon</option>
+              <option value="all">All opportunities</option>
+            </select>
+          </label>
+          <button type="submit">Find grants</button>
+        </form>
+        {latest && <div className={styles.fundingRecent}>
+          <p className={styles.fundingEyebrow}>Added <time dateTime={latest.portalAddedDate}>{new Date(`${latest.portalAddedDate}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></p>
+          <Link href={`/innovation-grants/directory?id=${latest.id}#grant-${latest.id}`}>{latest.title}</Link>
+        </div>}
       </div>
     </section>
   );

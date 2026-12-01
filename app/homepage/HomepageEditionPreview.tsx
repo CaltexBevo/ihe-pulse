@@ -1,0 +1,89 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import styles from './HomepagePulse.module.css';
+
+export type EditionPreview = {
+  title: string;
+  href: string;
+  category: string;
+  image?: string;
+  imageAlt?: string;
+  summary: string;
+  source?: { label: string; href: string };
+};
+
+export default function HomepageEditionPreview({ stories }: { stories: EditionPreview[] }) {
+  const [index, setIndex] = useState(0);
+  const [rotate, setRotate] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(true);
+  const count = stories.length;
+  const story = stories[index] ?? stories[0];
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduceMotion(preference.matches);
+    update();
+    preference.addEventListener('change', update);
+    return () => preference.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (!rotate || hovered || focused || reduceMotion || count < 2) return;
+    const timeout = window.setTimeout(() => {
+      if (!document.hidden) setIndex((index + 1) % count);
+    }, 5000);
+    const restartWhenVisible = () => {
+      if (!document.hidden) setIndex(current => (current + 1) % count);
+    };
+    document.addEventListener('visibilitychange', restartWhenVisible);
+    return () => {
+      window.clearTimeout(timeout);
+      document.removeEventListener('visibilitychange', restartWhenVisible);
+    };
+  }, [index, rotate, hovered, focused, count, reduceMotion]);
+
+  if (!story) return null;
+  const select = (next: number) => {
+    setRotate(false);
+    setIndex((next + count) % count);
+  };
+
+  return (
+    <div className={styles.editionGrid}>
+      <div className={styles.previewColumn}>
+        <article id="homepage-edition-preview" className={styles.preview} aria-live={rotate && !reduceMotion ? 'off' : 'polite'} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
+          {story.image && <Image src={story.image} alt={story.imageAlt || ""} width={1000} height={666} sizes="(max-width: 680px) 96vw, (max-width: 1600px) 49vw, 725px" />}
+          <div className={styles.previewCopy}>
+            <p className={styles.previewMeta}><b>{story.category}</b><span>{index + 1} / {count}</span></p>
+            <h3><Link href={story.href}>{story.title}</Link></h3>
+            <p>{story.summary}</p>
+            <div className={styles.previewLinks}>
+              <Link href={story.href}>Read story</Link>
+              {story.source && <a href={story.source.href} target="_blank" rel="noopener noreferrer">Source: {story.source.label}</a>}
+            </div>
+          </div>
+        </article>
+        {count > 1 && <div className={styles.previewControls} aria-label="Edition preview controls">
+          <button type="button" aria-controls="homepage-edition-preview" onClick={() => select(index - 1)}>Previous</button>
+          <button type="button" aria-controls="homepage-edition-preview" onClick={() => select(index + 1)}>Next</button>
+          {!reduceMotion && <button type="button" aria-pressed={rotate} aria-controls="homepage-edition-preview" onClick={() => setRotate(!rotate)}>{rotate ? 'Stop rotating previews' : 'Rotate previews'}</button>}
+        </div>}
+      </div>
+      <div className={styles.index}>
+        <h3>Story index</h3>
+        <ol>
+          {stories.map((item, i) => <li key={item.href} className={i === index ? styles.selected : undefined}>
+            <span className={styles.indexNumber} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <Link href={item.href}><span>{item.category}</span>{item.title}</Link>
+            <button type="button" onClick={() => select(i)} aria-controls="homepage-edition-preview" aria-pressed={i === index} aria-label={`Preview ${item.title}`}>Preview</button>
+          </li>)}
+        </ol>
+      </div>
+    </div>
+  );
+}

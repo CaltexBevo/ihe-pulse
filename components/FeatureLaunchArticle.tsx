@@ -34,7 +34,7 @@ export default function FeatureLaunchArticle({ feature }: { feature: FeaturedCov
           <p key={paragraph}>{paragraph}</p>
         ))}
         <Link href="/innovation-grants" className={styles.cta}>
-          Explore the Grant Portal <span aria-hidden="true">→</span>
+          Explore the Grant Portal
         </Link>
         <aside className={styles.sources} aria-label="Sources and further reading">
           <h2>Sources and further reading</h2>
@@ -44,7 +44,7 @@ export default function FeatureLaunchArticle({ feature }: { feature: FeaturedCov
             ))}
           </ul>
         </aside>
-        <Link href="/" className={styles.back}>← Return to Innovating Higher Ed</Link>
+        <Link href="/" className={styles.back}>Return to Innovating Higher Ed</Link>
       </div>
     </article>
   );

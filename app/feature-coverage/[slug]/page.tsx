@@ -118,7 +118,7 @@ function ArticleParagraph({ text, sourceUrl }: { text: string; sourceUrl?: strin
           rel="noopener noreferrer"
           className={styles.articleLink}
         >
-          {text} <span aria-hidden="true">↗</span>
+          {text}
         </a>
       </p>
     );
@@ -207,7 +207,7 @@ function SourcesRail({ feature }: { feature: FeaturedCoverage }) {
         {sources.map((source) => (
           <li key={source.url}>
             <a href={source.url} target="_blank" rel="noopener noreferrer" className={styles.articleLink}>
-              {source.label} <span aria-hidden="true">↗</span>
+              {source.label}
             </a>
           </li>
         ))}
@@ -324,7 +324,7 @@ function OfficialFeatureArticle({ feature }: { feature: FeaturedCoverage }) {
           {feature.videoLink && (
             <div className={styles.teachingVideo} id="watch-video">
               <h2>Watch the teaching video</h2>
-              <a href={feature.videoLink.url} target="_blank" rel="noopener noreferrer" className={styles.articleLink}>{feature.videoLink.label} <span aria-hidden="true">↗</span></a>
+              <a href={feature.videoLink.url} target="_blank" rel="noopener noreferrer" className={styles.articleLink}>{feature.videoLink.label}</a>
             </div>
           )}
           <h2 id="official-feature-sources">{feature.sourcesHeading || "Sources"}</h2>
@@ -332,7 +332,7 @@ function OfficialFeatureArticle({ feature }: { feature: FeaturedCoverage }) {
             {(feature.sources ?? [{ label: feature.sourceLabel, url: feature.sourceUrl }]).map((source) => (
               <li key={source.url}>
                 <a href={source.url} target="_blank" rel="noopener noreferrer" className={styles.articleLink}>
-                  {source.label} <span aria-hidden="true">↗</span>
+                  {source.label}
                 </a>
               </li>
             ))}
@@ -341,7 +341,7 @@ function OfficialFeatureArticle({ feature }: { feature: FeaturedCoverage }) {
 
         <div className={styles.articleFooter}>
           <Link href="/" className={styles.backLink}>
-            <span aria-hidden="true">←</span> Return to the Innovation Pulse
+            Return to the Innovation Pulse
           </Link>
         </div>
       </div>
@@ -439,7 +439,7 @@ export default async function FeaturedCoveragePage({
                     {(feature.sources ?? [{ label: feature.sourceLabel, url: feature.sourceUrl }]).map((source) => (
                       <li key={source.url}>
                         <a href={source.url} target="_blank" rel="noopener noreferrer" className={styles.articleLink}>
-                          {source.label} <span aria-hidden="true">↗</span>
+                          {source.label}
                         </a>
                       </li>
                     ))}
@@ -451,7 +451,7 @@ export default async function FeaturedCoveragePage({
 
           <div className={styles.articleFooter}>
             <Link href="/" className={styles.backLink}>
-              <span aria-hidden="true">←</span> Return to the Innovation Pulse
+              Return to the Innovation Pulse
             </Link>
           </div>
         </div>

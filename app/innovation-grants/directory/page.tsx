@@ -27,13 +27,6 @@ export default function InnovationGrantsDirectoryPage() {
 
   return (
     <div className={`${styles.portal} ${styles.results}`}>
-      <div className="field" aria-hidden="true">
-        <div className="shard s1" />
-        <div className="shard s2" />
-        <div className="shard s3" />
-        <div className="shard s4" />
-        <div className="sweep" />
-      </div>
       <PortalDayRefresh asOfDate={asOfDate} refreshAt={getInnovationGrantNextDeadlineAt(opportunities, now)} />
       <Suspense fallback={<DirectoryFallback />}>
         <InnovationGrantsDirectory opportunities={opportunities} asOfDate={asOfDate} asOfInstant={now.toISOString()} />
@@ -45,7 +38,7 @@ export default function InnovationGrantsDirectoryPage() {
 function DirectoryFallback() {
   return (
     <div className="wrap" aria-busy="true">
-      <div className="pagehead"><div><div className="page-kicker">Grant Portal</div><h1>Find <b>grant opportunities</b></h1></div></div>
+      <div className="pagehead"><div><div className="page-kicker">Grant Portal</div><h1>Find <em>grant opportunities</em></h1></div></div>
       <p className="page-intro">Loading the current directory…</p>
     </div>
   );

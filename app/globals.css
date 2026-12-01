@@ -3372,3 +3372,32 @@ body:has([data-wavelength]) {
   --brand-grad: linear-gradient(110deg,#123957,#246693);
   --wavelength-band: #e2edf5;
 }
+
+body:has([data-wavelength]),
+[data-theme="light"] body:has([data-site-light-background][data-wavelength]) {
+  background: var(--bg);
+  color: var(--text);
+  --cyan-soft: color-mix(in srgb, var(--cyan) 12%, transparent);
+  --cyan-dim: color-mix(in srgb, var(--cyan) 18%, transparent);
+  --cyan-strong: color-mix(in srgb, var(--cyan) 35%, transparent);
+}
+body:has([data-wavelength]) nav.glass,
+body:has([data-wavelength]) nav .glass {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+body:has([data-wavelength]) .btn-primary {
+  background: #f29555;
+  color: #152333;
+}
+body:has([data-wavelength]) .btn-primary:hover {
+  background: #ffc293;
+  color: #152333;
+}
+@media (forced-colors: active) {
+  body:has([data-wavelength]),
+  [data-theme="light"] body:has([data-site-light-background][data-wavelength]) {
+    background: Canvas;
+    color: CanvasText;
+  }
+}

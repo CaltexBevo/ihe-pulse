@@ -1,0 +1,5 @@
+.tool-return{background:#0c1b2d;color:#dae6f1;border-bottom:1px solid #42566d;padding:.6rem max(1rem,calc((100% - 920px)/2));font:600 .85rem/1.4 system-ui,sans-serif}
+.tool-return a{color:inherit;text-underline-offset:3px}
+.wl-QTI-quiz-builder{--ink:#132940;--paper:#f4f7fa;--warm:#e9eff5;--border:#acbdca;--border-light:#d5dfe7;--muted:#506274;--accent:#19527b;--accent-hover:#123c5b;--accent-bg:#e2edf6;--purple:#285575;--purple-bg:#e3eef6}
+.wl-cor-checker{--bg:#0c1b2d;--surface:#142a43;--surface2:#1b3653;--surface3:#233f5a;--border:#415970;--border2:#607993;--text:#f5f2ea;--text2:#bfcedb;--text3:#a0b3c6;--accent:#9acdf1;--accent2:#4594cc;--purple:#9dbddd;--purple-bg:#243a51}
+@media print{.tool-return{display:none}}

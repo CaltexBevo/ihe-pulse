@@ -1,20 +1,25 @@
 import Link from 'next/link';
-import ResourceIcon, { type ResourceIconName } from './ResourceIcon';
+import Image from 'next/image';
+import type { ReactNode } from 'react';
 import EmailSignup from '@/components/EmailSignup';
-import QuickHitsSlider from '@/components/QuickHitsSlider';
+import HomepageEditionPreview from './HomepageEditionPreview';
+import HomepageResources from './HomepageResources';
 import { FEATURED_COVERAGE, featureCardSource } from '@/lib/data/featured-coverage';
 import {
   formatPulseDate,
+  getStoriesByV4Category,
+  generateSlug,
   V4_CATEGORY_SLUGS,
   type InnovationPulseEpisode,
   type V4Category,
 } from '@/lib/data/innovation-pulse';
-import { getHomepageEpisodeStories } from '@/lib/homepagePulse';
-import { pillColorsFor } from '@/lib/categoryPalette';
+import { getHomepageEpisodeStories, getHomepageStoryHref, getHomepageStoryImage } from '@/lib/homepagePulse';
+import { mapToV4Category } from '@/lib/data/innovation-pulse-types';
 import styles from './HomepagePulse.module.css';
 
 interface HomepagePulseProps {
   episode: InnovationPulseEpisode | null;
+  funding: ReactNode;
 }
 
 const TOPICS: V4Category[] = [
@@ -22,38 +27,29 @@ const TOPICS: V4Category[] = [
   'Beyond Ed', 'Research', 'AI Workforce & Careers', 'Investing in Innovation',
 ];
 
-const EXPLORE_LINKS: Array<{ label: string; description: string; href: string; icon: ResourceIconName }> = [
-  {
-    label: 'Grant Portal',
-    description: 'Explore grant opportunities for higher education.',
-    href: '/innovation-grants',
-    icon: 'portal',
+const edition22Art: Record<string, { file: string; alt: string }> = {
+  'cornell-puts-students-in-charge-of-questioning-classroom-ai': {
+    file: 'cornell', alt: 'Give classroom AI a purpose you can defend. Cornell makes source-checking part of the debate.',
   },
-  {
-    label: 'AI Directory',
-    description: 'Curated tools and solutions for teaching and learning.',
-    href: '/ai-directory',
-    icon: 'directory',
+  'philosophys-ai-role-reaches-into-reasoning-and-model-rules': {
+    file: 'philosophy', alt: 'Read AI answers with a philosopher’s eye. Look at the values guiding the reply.',
   },
-  {
-    label: 'Top Prompts',
-    description: 'Classroom-ready prompts from educators like you.',
-    href: '/prompts',
-    icon: 'prompts',
+  'three-learning-questions-make-ai-teaching-choices-clearer': {
+    file: 'learning', alt: 'Stop mistaking polish for learning. Look for thinking, revision and self-awareness.',
   },
-  {
-    label: 'Educator Tools',
-    description: 'Practical guides and resources to save you time.',
-    href: '/educator-tools',
-    icon: 'tools',
+  'a-fallen-robot-learns-to-choose-its-way-back-up': {
+    file: 'robot', alt: 'Understand how robots choose a way up. RISE steers a recovery toward the next task.',
   },
-  {
-    label: 'Podcast',
-    description: 'Weekly conversations with higher ed leaders and innovators.',
-    href: '/podcast',
-    icon: 'podcast',
+  'an-academics-ai-writing-experiment-shows-why-meaning-needs-c': {
+    file: 'writing', alt: 'Keep AI edits true to your argument. Smooth prose can still change the reasoning.',
   },
-];
+  'mark-cuban-puts-learning-at-the-center-of-ais-career-promise': {
+    file: 'cuban', alt: 'Make AI a reason to keep learning. Mark Cuban on curiosity and human judgment.',
+  },
+  'having-a-say-in-ai-use-is-linked-to-better-worker-experience': {
+    file: 'charter', alt: 'Understand what workers need from AI. Inside Charter’s survey of AI users.',
+  },
+};
 
 function formatCoverageRange(episode: InnovationPulseEpisode): string {
   if (!episode.weekCovered) return formatPulseDate(episode.date);
@@ -71,17 +67,8 @@ function formatCoverageRange(episode: InnovationPulseEpisode): string {
     : `${startMonth} ${startDay} – ${endMonth} ${endDay}`;
 }
 
-export default function HomepagePulse({ episode }: HomepagePulseProps) {
-  if (!episode) {
-    return (
-      <section className={styles.empty} aria-labelledby="homepage-empty-heading">
-        <h2 id="homepage-empty-heading">No editions yet</h2>
-        <p>Check back soon for the latest Innovation Pulse.</p>
-      </section>
-    );
-  }
-
-  const episodeStories = getHomepageEpisodeStories(episode).map((story) => {
+export default function HomepagePulse({ episode, funding }: HomepagePulseProps) {
+  const episodeStories = episode ? getHomepageEpisodeStories(episode).map((story) => {
     const sourceUrl = story.sourceUrl.trim().toLowerCase();
     const feature = FEATURED_COVERAGE.find((record) => {
       return (
@@ -102,95 +89,65 @@ export default function HomepagePulse({ episode }: HomepagePulseProps) {
           },
         }
       : story;
+  }) : [];
+
+  const previews = episodeStories.map(story => {
+    const art = episode?.date === '2026-10-23' ? edition22Art[generateSlug(story.title)] : undefined;
+    const source = story.feature?.originalSource;
+    return {
+      title: story.title,
+      href: getHomepageStoryHref(story),
+      category: story.feature ? 'Original Feature' : mapToV4Category(story.category),
+      image: story.omitImage ? undefined : art ? `/images/wavelength/home/${art.file}.webp` : getHomepageStoryImage(story) || undefined,
+      imageAlt: art?.alt,
+      summary: story.preview || story.summary.split(/\n\n+/)[0],
+      source: source ? { label: source.label, href: source.url } : story.sourceUrl ? { label: story.source, href: story.sourceUrl } : undefined,
+    };
   });
+
   return (
     <>
-      <section className={styles.section} aria-labelledby="quick-hits-heading">
-        <div className="mx-auto max-w-[var(--max-w)] px-[var(--px)]">
-          <div className={styles.module}>
-            <QuickHitsSlider stories={episodeStories} header={<>
-              <div className={styles.sectionHeading}>
-                <h2 id="quick-hits-heading">This Week&apos;s Stories</h2>
-                <p>
-                  {episodeStories.length} {episodeStories.length === 1 ? 'story' : 'stories'} {episode.editionNumber ? `from Innovation Pulse Weekly Edition ${episode.editionNumber}.` : `from the ${formatCoverageRange(episode)} Innovation Pulse.`}
-                </p>
-              </div>
-            </>} headerAction={
-              <Link href={`/innovation-pulse/${episode.date}`} className={styles.sectionAction}>
-                View all {episodeStories.length} stories <span aria-hidden="true">→</span>
-              </Link>
-            } />
+      {episode && previews.length > 0 && <section className={styles.edition} aria-labelledby="quick-hits-heading">
+        <header className={styles.sectionHeader}>
+          <div>
+            <h2 id="quick-hits-heading">Inside <em>{episode.editionNumber ? `Edition ${episode.editionNumber}` : 'this week’s edition'}</em></h2>
+            <p>{previews.length} {previews.length === 1 ? 'story' : 'stories'} · {formatCoverageRange(episode)}</p>
           </div>
+          <div className={styles.sectionLinks}>
+            <Link href={`/innovation-pulse/${episode.date}`}>Read the full edition</Link>
+            <Link href="/innovation-pulse/stories?tab=editions">Weekly editions</Link>
+          </div>
+        </header>
+        <HomepageEditionPreview stories={previews} />
+      </section>}
+
+      {funding}
+      <HomepageResources />
+
+      <section id="topics" className={styles.topics} aria-labelledby="topics-heading">
+        <div>
+          <h2 id="topics-heading">Explore stories <em>by topic.</em></h2>
+          <nav className={styles.topicActions} aria-label="Story library">
+            <Link href="/innovation-pulse/stories?tab=features">Original Features</Link>
+            <Link href="/innovation-pulse/stories">All Stories</Link>
+            <Link href="/innovation-pulse/stories?tab=editions">Weekly Editions</Link>
+          </nav>
         </div>
+        <ul className={styles.topicGrid}>
+          {TOPICS.map(category => {
+            const latest = getStoriesByV4Category(category)[0];
+            return <li key={category}>
+              <Link className={styles.topicName} href={`/innovation-pulse/category/${V4_CATEGORY_SLUGS[category]}`}>{category}</Link>
+              {latest && <Link className={styles.topicStory} href={`/innovation-pulse/story/${latest.slug}`}>{latest.title}</Link>}
+            </li>;
+          })}
+        </ul>
       </section>
 
-
-      <div className={styles.lowerGroups}>
-      <section className={styles.topicsSection} aria-labelledby="topics-heading">
-        <div className="mx-auto max-w-[var(--max-w)] px-[var(--px)]">
-          <div className={styles.topicModule}>
-            <div className={styles.topicHeading}>
-              <h2 id="topics-heading">Explore Stories <span>by Topic</span></h2>
-              <p>Explore all coverage across the topics that matter to your work.</p>
-            </div>
-
-            <nav className={styles.topicGrid} aria-label="Explore Innovation Pulse topics">
-              {TOPICS.map((category) => {
-                const colors = pillColorsFor(category);
-                return (
-                  <Link
-                    key={category}
-                    href={`/innovation-pulse/category/${V4_CATEGORY_SLUGS[category]}`}
-                    className={styles.topicLink}
-                  >
-                    <span className={styles.topicDot} style={{ background: colors.text }} aria-hidden="true" />
-                    <span>{category}</span>
-                    <span className={styles.topicArrow} aria-hidden="true">→</span>
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className={styles.topicActions}>
-              <Link href="/innovation-pulse/stories?tab=features" className={styles.centerLink}>
-                Original Features <span aria-hidden="true">→</span>
-              </Link>
-              <Link href="/innovation-pulse/stories" className={styles.centerLink}>
-                All Stories <span aria-hidden="true">→</span>
-              </Link>
-              <Link href="/innovation-pulse/stories?tab=editions" className={styles.centerLink}>
-                Weekly Editions <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.exploreSection} aria-labelledby="explore-more-heading">
-        <div className="mx-auto max-w-[var(--max-w)] px-[var(--px)]">
-          <div className={styles.resourceModule}>
-            <h2 id="explore-more-heading">More from <span>Innovating Higher Ed</span></h2>
-            <p className={styles.exploreIntro}>Tools, directories, and practical resources for your work.</p>
-            <nav className={styles.exploreNav} aria-label="More Innovating Higher Ed resources">
-              {EXPLORE_LINKS.map(({ label, description, href, icon }) => (
-                <Link key={href} href={href} className={styles.exploreLink}>
-                  <span className={styles.exploreIconWrap}>
-                    <ResourceIcon name={icon} className={styles.exploreIcon} />
-                  </span>
-                  <span className={styles.exploreCopy}>
-                    <span className={styles.exploreLabel}>{label}</span>
-                    <span className={styles.exploreDescription}>{description}</span>
-                  </span>
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </div>
-      </section>
-      </div>
-      <div className={styles.signupBanner}>
+      <section className={styles.signupBanner} aria-label="Email updates">
+        <Image src="/images/wavelength/home/newsletter.webp" alt="" fill sizes="(max-width: 680px) 96vw, 90vw" />
         <EmailSignup id="email-signup" variant="compact" placement="homepage" />
-      </div>
+      </section>
     </>
   );
 }

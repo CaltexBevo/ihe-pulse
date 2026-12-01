@@ -5,8 +5,6 @@ import PageTransition from '@/components/PageTransition';
 import styles from './educator-tools.module.css';
 import { paletteFor } from '@/lib/palette';
 import {
-  ExternalLink,
-  ArrowRight,
   Sparkles,
   FileText,
   CheckCircle,
@@ -45,7 +43,7 @@ const educatorTools: EducatorTool[] = [
       'Set custom point values per question type',
       'No login or install required',
     ],
-    platformUrl: 'https://innovatinghighered.com/QTI-quiz-builder.html',
+    platformUrl: '/QTI-quiz-builder.html',
     cta: 'Launch Quiz Builder',
     icon: ListChecks,
     attribution: 'A Cyber Doctor · Norma Jones Build',
@@ -60,7 +58,7 @@ const educatorTools: EducatorTool[] = [
       'Discipline-specific suggestions',
       'No data uploaded (processed locally)',
     ],
-    platformUrl: 'https://innovatinghighered.com/cor-checker.html',
+    platformUrl: '/cor-checker.html',
     cta: 'Launch COR Checker',
     icon: FileText,
     attribution: 'A Cyber Doctor · Norma Jones Build',
@@ -185,7 +183,6 @@ function ToolCard({ tool, accent }: { tool: EducatorTool; accent: string }) {
           className={styles.cta}
         >
           {tool.cta}
-          <ExternalLink size={16} />
         </a>
       </div>
     </div>
@@ -260,7 +257,6 @@ export default function EducatorToolsPage() {
                   className={styles.cta}
                 >
                   Share Your Tool
-                  <ArrowRight size={18} />
                 </Link>
               </div>
             </div>
