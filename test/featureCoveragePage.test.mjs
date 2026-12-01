@@ -114,10 +114,11 @@ test("the route keeps one semantic title per rendered layout and responsive side
   assert.match(cssSource, /@media \(max-width: 1279px\)/);
   assert.match(cssSource, /@media \(max-width: 767px\)/);
   assert.match(cssSource, /\.sideRail[\s\S]*position: static/);
-  assert.match(cssSource, /\.heroImage \{[\s\S]*object-position: 100% center;[\s\S]*transform: scale\(1\.5\)/);
-  assert.match(cssSource, /@media \(max-width: 767px\)[\s\S]*object-position: 100% top;[\s\S]*transform: scale\(1\.34\)/);
+  assert.match(cssSource, /\.heroImage \{[^}]*width: 100%;[^}]*height: auto;/);
+  assert.doesNotMatch(cssSource, /\.heroImage \{[^}]*transform:/);
 
   const defaultLayout = await renderFeaturePage();
+  assert.match(defaultLayout, /<img(?=[^>]*width="2752")(?=[^>]*height="1536")[^>]*>/);
   const officialLayout = await renderFeaturePage("could-ai-become-our-teaching-superpower");
   assert.equal((defaultLayout.match(/<h1\b/g) ?? []).length, 1);
   assert.equal((officialLayout.match(/<h1\b/g) ?? []).length, 1);

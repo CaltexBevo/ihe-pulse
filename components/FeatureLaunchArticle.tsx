@@ -44,7 +44,7 @@ export default function FeatureLaunchArticle({ feature }: { feature: FeaturedCov
             ))}
           </ul>
         </aside>
-        <Link href="/" className={styles.back}>Return to Innovating Higher Ed</Link>
+        <Link href="/innovation-pulse/stories?tab=features" className={styles.back}>Browse Original Features</Link>
       </div>
     </article>
   );

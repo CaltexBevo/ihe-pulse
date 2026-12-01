@@ -15,8 +15,8 @@ import { getWeeklyEditionContent } from '@/lib/weeklyEdition';
 import pageStyles from '@/app/innovation-pulse/stories/AllStories.module.css';
 import styles from './WeeklyEditionView.module.css';
 
-export default function WeeklyEditionView({ episode, current = false, previousDate, nextDate }: {
-  episode: InnovationPulseEpisode; current?: boolean; previousDate?: string; nextDate?: string;
+export default function WeeklyEditionView({ episode, current = false, previousEdition, nextEdition }: {
+  episode: InnovationPulseEpisode; current?: boolean; previousEdition?: InnovationPulseEpisode; nextEdition?: InnovationPulseEpisode;
 }) {
   const { lead, feature, promotedFeature, stories, storyCount } = getWeeklyEditionContent(episode);
   const currentStudio = current && episode.date === '2026-10-23';
@@ -108,10 +108,17 @@ export default function WeeklyEditionView({ episode, current = false, previousDa
       <summary>Read the full broadcast transcript</summary>
       <div className={styles.body}>{cleanBroadcastScript(episode.broadcastScript).map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div>
     </details></section>}
-    <nav className={styles.previous} aria-label="Adjacent editions">
-      {previousDate && <Link href={'/innovation-pulse/' + previousDate}>Previous edition</Link>}
-      {nextDate && <Link href={'/innovation-pulse/' + nextDate}>Next edition</Link>}
-    </nav>
+    {(previousEdition || nextEdition) && <nav className={styles.adjacentEditions} aria-label="Adjacent editions">
+      {[previousEdition, nextEdition].map((adjacent, index) => adjacent && (
+        <Link key={adjacent.date} href={'/innovation-pulse/' + adjacent.date}>
+          {adjacent.weeklyHeroImageUrl && <Image src={adjacent.weeklyHeroImageUrl} alt="" width={144} height={96} sizes="96px" />}
+          <span>
+            <small>{index === 0 ? 'Previous edition' : 'Next edition'}{adjacent.editionNumber && ` · ${adjacent.editionNumber}`}</small>
+            <strong>{adjacent.deepDive.title}</strong>
+          </span>
+        </Link>
+      ))}
+    </nav>}
     <p className={styles.meta}>The Innovation Pulse is produced using A.I. voice technology with editorial oversight by the Innovating Higher Ed team.</p>
   </div>;
 }

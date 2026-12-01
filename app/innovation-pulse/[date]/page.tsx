@@ -43,5 +43,5 @@ export default async function InnovationPulseDatePage({ params }: { params: Prom
   if (!episode) notFound();
   const episodes = getAllEpisodes();
   const index = episodes.findIndex(item => item.date === date);
-  return <WeeklyEditionView episode={episode} previousDate={episodes[index + 1]?.date} nextDate={episodes[index - 1]?.date} />;
+  return <WeeklyEditionView episode={episode} previousEdition={episodes[index + 1]} nextEdition={episodes[index - 1]} />;
 }

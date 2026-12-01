@@ -20,8 +20,6 @@
 .body ul { list-style:disc; padding-left:24px; }
 .body li { margin:10px 0; }
 .transcript { max-width:900px; margin:40px auto; }
-.previous { display:flex; flex-wrap:wrap; gap:16px 32px; margin-top:40px; }
-.previous a { color:var(--cyan); padding:12px 0; }
 @media(max-width:480px) { .editionLink { width:100%; } .body { padding:0 16px 20px; } .disclosure summary { padding:16px; } }
 
 .editionPage.editionPage { max-width: 1512px; }
@@ -39,7 +37,7 @@
 .currentIntro h1 { margin: 0; color: var(--text); font-size: clamp(2.5rem, 6vw, 6.5rem); font-weight: 740; line-height: .94; letter-spacing: -.065em; }
 .currentIntro h1 em { display: block; color: var(--cyan); font-family: var(--font-serif); font-weight: 400; letter-spacing: -.045em; }
 .currentLinks { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; }
-.currentLinks a, .previous a { color: var(--cyan); font-size: .88rem; text-decoration: underline; text-underline-offset: .2em; }
+.currentLinks a { color: var(--cyan); font-size: .88rem; text-decoration: underline; text-underline-offset: .2em; }
 .editionPage .label { font: 750 .7rem/1.3 var(--font-sans); letter-spacing: .105em; }
 .editionPage .editionLink { background: var(--cyan); color: var(--bg); }
 .editionPage .article { padding-top: 20px; border-top: 1px solid var(--border-strong); }
@@ -47,3 +45,25 @@
 .editionPage .disclosure { border-radius: var(--image-radius, 12px); }
 .editionPage .stories { padding-top: 18px; border-top: 1px solid var(--border-strong); }
 .editionPage .stories > h2 { font-family: var(--font-serif); font-size: clamp(2.1rem, 4.4vw, 4rem); font-weight: 400; line-height: .99; }
+
+
+.adjacentEditions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.adjacentEditions a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 5rem;
+  padding-block: .85rem;
+  border-block-start: 1px solid var(--border-strong);
+  color: var(--text);
+  text-decoration: none;
+}
+.adjacentEditions img { width: clamp(4.5rem, 9vw, 6rem); height: auto; border-radius: 6px; }
+.adjacentEditions small { display: block; color: var(--cyan); font-weight: 650; }
+.adjacentEditions strong { display: block; margin-top: .25rem; font: 400 clamp(1.2rem, 2vw, 1.65rem)/1.12 var(--font-serif); }
+.adjacentEditions a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .15em; }

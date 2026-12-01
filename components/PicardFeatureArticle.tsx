@@ -34,7 +34,7 @@ export default function PicardFeatureArticle() {
           })}
         </section>)}
         <section className={styles.references} id="references"><h2>Episodes & references</h2><ul>{feature.sources?.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul></section>
-        <div className={styles.endCard}><p>Explore new ideas. Shape higher ed together.</p><Link href="/#email-signup">Subscribe to Innovating Higher Ed</Link></div>
+        <div className={styles.endCard}><p>Explore new ideas. Shape higher ed together.</p><div className={styles.endLinks}><Link href="/innovation-pulse/stories?tab=features">Browse Original Features</Link><Link href="/#email-signup">Subscribe to Innovating Higher Ed</Link></div></div>
       </article>
     </div>
   </div>;

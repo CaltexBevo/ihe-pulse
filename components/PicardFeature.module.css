@@ -69,7 +69,11 @@
 .page .article p.salute { font-family: var(--font-serif); }
 .page .contents a[aria-current="location"] { text-decoration: underline; text-underline-offset: 3px; }
 .page .references { overflow-wrap: anywhere; }
+.endLinks { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.endLinks a { text-decoration: underline; text-underline-offset: .2em; }
 
 @media (max-width: 760px) {
   .page .contents { border-radius: var(--image-radius); }
+  .page .copy { grid-row: 1; }
+  .page .artWrap { grid-row: 2; }
 }

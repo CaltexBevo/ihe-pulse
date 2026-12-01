@@ -167,6 +167,11 @@ export default function InnovationGrantsPage() {
     "deadline",
     asOf,
   ).slice(0, 3);
+  const featured = sortInnovationGrantOpportunities(
+    active.filter((opportunity) => getInnovationGrantLifecycle(opportunity, asOf) === "open-now"),
+    "recommended",
+    asOf,
+  )[0] ?? closingSoon[0];
   return (
     <>
     <div className={`${styles.portal} ${styles.home}`}>
@@ -178,15 +183,6 @@ export default function InnovationGrantsPage() {
 
         <div className="hero">
           <section className="statement" aria-labelledby="portal-statement">
-            <Image
-              className="cover"
-              src="/images/wavelength/grant-pair.webp"
-              alt="An open book shaped into a humanities amphitheater and a model bridge."
-              width={1728}
-              height={910}
-              sizes="(max-width: 760px) 100vw, 62vw"
-              priority
-            />
             <h2 id="portal-statement">Your innovation. <em>Our grant portal.</em></h2>
             <p>Start with the <a href="#portal-finder">filters below</a> to explore higher-education grant opportunities by who can apply, what they fund, and when they close. Each listing points you to the official funder for details.</p>
           </section>
@@ -197,6 +193,30 @@ export default function InnovationGrantsPage() {
             <GrantFinder />
             <p className="fine">Matches are potential matches. Confirm eligibility, deadlines, and application access with the official funder.</p>
           </section>
+
+          <div className={styles.grantShowcase}>
+            <Image
+              className={styles.grantArtwork}
+              src="/images/wavelength/grant-review.webp"
+              alt="A blue magnifier highlights eligibility on a grant opportunity sheet with an application deadline."
+              width={1400}
+              height={933}
+              sizes="(max-width: 720px) 93vw, (max-width: 1080px) 54vw, 34vw"
+            />
+            {featured && (
+              <section className={styles.grantExample} aria-labelledby="featured-grant-heading">
+                <h2 id="featured-grant-heading">Open opportunity</h2>
+                <Link href={`/innovation-grants/directory?id=${featured.id}#grant-${featured.id}`}>
+                  {featured.title}
+                </Link>
+                <p>{featured.source}</p>
+                <dl>
+                  <dt>Deadline</dt>
+                  <dd>{featured.deadline}</dd>
+                </dl>
+              </section>
+            )}
+          </div>
         </div>
 
         <div className="inventory">

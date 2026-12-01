@@ -141,7 +141,7 @@ function Checklist({ field, value, open, onOpen, onChange, triggerRef }: {
   );
 }
 
-/** Aurora presentation with Pulse enrollment and unsaved grant criteria drafts. */
+/** Weekly email selector with Pulse enrollment and unsaved grant criteria drafts. */
 export default function EmailSignup({ id: anchorId, className = '', variant = 'compact', placement = variant }: { id?: string; className?: string; variant?: 'compact' | 'portal'; placement?: string }) {
   const id = useId();
   const [choices, setChoices] = useState<ReviewEmailChoices>({ pulse: false, grants: false });
@@ -248,7 +248,6 @@ export default function EmailSignup({ id: anchorId, className = '', variant = 'c
   return (
     <>
       <section id={anchorId} data-email-signup className={[styles.surface, styles.banner, className].join(' ')} aria-labelledby={id + '-banner-title'}>
-        <div className={styles.bannerArt} aria-hidden="true" />
         <div className={styles.bannerIntro}>
           <h2 id={id + '-banner-title'}>Innovation worth reading <span>Grants worth pursuing</span></h2>
           <p>Get our Innovation Pulse and/or relevant grant opportunities delivered to your inbox each week.</p>
@@ -259,6 +258,7 @@ export default function EmailSignup({ id: anchorId, className = '', variant = 'c
           <Link className={styles.preferences} href="/email-preferences">Already subscribed? <u>Update preferences</u></Link>
           {!step && error && <p className={styles.error} role="alert">{error}</p>}
         </div>
+        <div className={styles.bannerArt} aria-hidden="true" />
       </section>
       {typeof document !== 'undefined' && createPortal(
         <dialog ref={dialogRef} className={[styles.surface, styles.dialog].join(' ')} data-signup-dialog

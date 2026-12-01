@@ -78,11 +78,6 @@
 .topicGrid li { padding-top: 8px; border-top: 1px solid var(--home-rule); }
 .topicName, .topicStory { display: block; }
 .topicStory { margin-top: 5px; font-family: var(--font-editorial); font-size: clamp(1.13rem, 1.6vw, 1.65rem); line-height: 1.05; }
-.signupBanner { position: relative; isolation: isolate; border-radius: var(--image-radius, 12px); overflow: hidden; background: #112742; }
-.signupBanner > img { z-index: -2; object-fit: cover; object-position: center; }
-.signupBanner::before { position: absolute; z-index: -1; inset: 0; content: ''; background: linear-gradient(90deg, #112742ee 0%, #112742d9 65%, #11274233); }
-.signupBanner > section { background: transparent; border: 0; margin-inline: auto; }
-
 @media (max-width: 910px) {
   .topicGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -98,15 +93,3 @@
   .resourceContent { padding: 17px; }
   .resourceStage { min-height: 290px; }
 }
-
-.signupBanner :global([data-email-signup]) {
-  --review-ink: #fcf8ef;
-  --review-muted: #d1dfef;
-  --review-accent: #91c8ff;
-  --review-cyan-button: #e1eeff;
-  --amber: #ffc48a;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
-.signupBanner :global([data-email-signup]) > div[aria-hidden='true'] { display: none; }

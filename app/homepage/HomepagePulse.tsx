@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import type { ReactNode } from 'react';
 import EmailSignup from '@/components/EmailSignup';
 import HomepageEditionPreview from './HomepageEditionPreview';
@@ -127,10 +126,9 @@ export default function HomepagePulse({ episode, funding }: HomepagePulseProps) 
         </ul>
       </section>
 
-      <section className={styles.signupBanner} aria-label="Email updates">
-        <Image src="/images/wavelength/home/newsletter.webp" alt="" fill sizes="(max-width: 680px) 96vw, 90vw" />
+      <div className={styles.signupBanner}>
         <EmailSignup id="email-signup" variant="compact" placement="homepage" />
-      </section>
+      </div>
     </>
   );
 }

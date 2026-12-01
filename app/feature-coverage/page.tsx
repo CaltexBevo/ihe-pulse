@@ -3,6 +3,7 @@ import StoryPreviewCard from '@/components/StoryPreviewCard';
 import Link from 'next/link';
 import { FEATURED_COVERAGE, featureCardSource } from '@/lib/data/featured-coverage';
 import { pageMetadata } from '@/lib/og';
+import { getWavelengthFeatureCover } from '@/lib/wavelengthLibraryArtwork';
 import styles from './page.module.css';
 
 export const metadata: Metadata = pageMetadata({
@@ -15,10 +16,10 @@ export default function FeatureCoverageIndexPage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <Link href="/" className={styles.backLink}>
-          <span aria-hidden="true">←</span> Back to Home
-        </Link>
-        <p className={styles.eyebrow}>Innovating Higher Ed</p>
+        <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+          <Link href="/">Home</Link><span aria-hidden="true">/</span>
+          <Link href="/innovation-pulse/stories">Library</Link>
+        </nav>
         <h1 id="feature-coverage-heading">Original Features</h1>
         <p className={styles.intro}>
           Independent Feature Coverage exploring the questions, tools, and decisions shaping higher education.
@@ -26,12 +27,13 @@ export default function FeatureCoverageIndexPage() {
       </header>
 
       <section className={styles.content} aria-labelledby="feature-coverage-heading">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+        <div className={styles.grid}>
           {FEATURED_COVERAGE.map(feature => {
             const source = featureCardSource(feature);
+            const cover = getWavelengthFeatureCover(feature.slug);
             return <StoryPreviewCard headingLevel={2} key={feature.slug} href={'/feature-coverage/' + feature.slug}
               title={feature.title} intro={feature.teaser} category={feature.eyebrow}
-              image={feature.imagePath} byline={feature.byline} source={source.label}
+              image={cover?.image || feature.imagePath} imageAspectRatio={cover?.imageAspectRatio} byline={feature.byline} source={source.label}
               sourceUrl={source.url} dateLabel={feature.publishedLabel} />;
           })}
         </div>

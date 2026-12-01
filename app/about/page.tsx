@@ -39,14 +39,30 @@ export default function AboutPage() {
           <p>Technology to Enrich Learning and Advance Discovery</p>
           <a href="#founders">Meet the Founders</a>
         </div>
-        <Image
-          src="/images/wavelength/about-film-and-book.webp"
-          alt="A film reel unspools into the stitched pages of a book."
-          width={1536}
-          height={1024}
-          sizes="(max-width: 760px) 100vw, 51vw"
-          priority
-        />
+        <figure className={styles.production}>
+          <div className={styles.productionArtwork}>
+            <Image
+              className={styles.finishedFrame}
+              src="/images/feature-coverage/my-voice-at-scale-v17/final-keyboard.png"
+              alt="Finished teaching-video frame of an illustrated Dr. Norma Jones at her computer."
+              width={880}
+              height={495}
+              sizes="(max-width: 760px) 88vw, 44vw"
+              loading="eager"
+            />
+            <Image
+              className={styles.editTimeline}
+              src="/images/feature-coverage/my-voice-at-scale-v17/premiere-timeline-detail.png"
+              alt="Premiere timeline with separate tracks for text graphics, illustration and narration."
+              width={1558}
+              height={426}
+              sizes="(max-width: 760px) 70vw, 34vw"
+            />
+          </div>
+          <figcaption>
+            A finished frame and the edit timeline from <Link href="/feature-coverage/my-voice-at-scale">My Voice at Scale</Link>.
+          </figcaption>
+        </figure>
       </header>
       <section id="founders" tabIndex={-1} className={styles.founders} aria-labelledby="founders-heading">
         <header className={styles.sectionHeader}>
