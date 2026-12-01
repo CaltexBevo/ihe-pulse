@@ -9,6 +9,8 @@ import {
 } from '@/lib/data/ai-directory-schema';
 
 export type CatalogTool = Pick<AiDirectoryTool, 'slug' | 'name' | 'tagline' | 'description' | 'category' | 'values' | 'tasks' | 'roles' | 'staffPick'> & {
+  summary: string;
+  logoUrl: string | null;
   pricing: Pick<AiDirectoryTool['pricing'], 'model'>;
   review: Pick<AiDirectoryTool['review'], 'status' | 'reviewedAt' | 'contentUpdatedAt'>;
 };

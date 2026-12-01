@@ -11,16 +11,48 @@ export default function PromptOutline({ sections }: { sections: OutlineSection[]
   const mobileOutline = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
+    const bar = outline.current;
+    const page = bar?.parentElement;
+    if (!bar || !page) return;
+
+    const primaryNav = document.querySelector('nav[aria-label="Primary navigation"]');
     const targets = sections.map(({ id }) => document.getElementById(id));
+    const initialHash = window.location.hash;
+    let initialTarget = targets.find((target) => target && `#${target.id}` === initialHash);
     let frame = 0;
+    let previousNavEdge = -1;
+    let previousBarHeight = -1;
+    let initialAnchorJumped = false;
 
     const findCurrent = () => {
       frame = 0;
+      const navEdge = Math.max(0, Math.ceil(primaryNav?.getBoundingClientRect().bottom ?? 0));
+      const barBounds = bar.getBoundingClientRect();
+      const barHeight = Math.ceil(barBounds.height);
+      const threshold = Math.max(navEdge, barBounds.top) + barHeight + 40;
       let id = sections[0].id;
-      const threshold = (outline.current?.getBoundingClientRect().bottom ?? 0) + 40;
 
       for (const target of targets) {
         if (target && target.getBoundingClientRect().top <= threshold) id = target.id;
+      }
+      if (navEdge !== previousNavEdge) {
+        page.style.setProperty("--prompt-primary-nav-edge", `${navEdge}px`);
+        previousNavEdge = navEdge;
+      }
+      if (barHeight !== previousBarHeight) {
+        page.style.setProperty("--prompt-outline-height", `${barHeight}px`);
+        previousBarHeight = barHeight;
+      }
+      if (initialTarget) {
+        if (window.location.hash === initialHash) {
+          initialTarget.scrollIntoView({ block: "start", behavior: "instant" });
+          // A header at the top of the page can scroll out of view during the first jump.
+          if (!initialAnchorJumped && navEdge > 0) schedule();
+          else initialTarget = undefined;
+          initialAnchorJumped = true;
+        } else {
+          initialTarget = undefined;
+        }
       }
       setCurrent(id);
     };
@@ -29,10 +61,14 @@ export default function PromptOutline({ sections }: { sections: OutlineSection[]
       if (!frame) frame = window.requestAnimationFrame(findCurrent);
     };
 
+    const resize = new ResizeObserver(schedule);
+    resize.observe(bar);
+    if (primaryNav) resize.observe(primaryNav);
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
+      resize.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       window.cancelAnimationFrame(frame);

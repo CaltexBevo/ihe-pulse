@@ -17,18 +17,6 @@ import { replaceDirectoryLocation, useDirectoryLocation } from './useDirectoryLo
 import styles from './catalog.module.css';
 
 const directoryPath = '/ai-directory';
-const compactDescriptions: Record<string, string> = {
-  chatgpt: 'Draft materials and compare explanations.',
-  claude: 'Compare drafts and organize documents.',
-  gemini: 'Explore a topic and draft explanations.',
-  perplexity: 'Find starting sources and investigate a question.',
-  eduaide: 'Draft instructional materials for teacher preparation.',
-  consensus: 'Find research papers and compare findings.',
-  elicit: 'Screen papers and organize evidence.',
-  gradescope: 'Apply rubrics and coordinate grading.',
-  gamma: 'Turn an outline into a presentation draft.',
-};
-
 const advancedFilters = [
   { key: 'role', label: 'Role', options: AI_DIRECTORY_ROLES.map(value => [value, roleLabels[value]]) },
   { key: 'task', label: 'Task', options: AI_DIRECTORY_TASKS.map(value => [value, value]) },
@@ -64,14 +52,14 @@ function ToolCard({ tool, query }: { tool: CatalogTool; query: string }) {
   return (
     <article className={styles.card} id={id}>
       <div className={styles.identity}>
-        <DirectoryLogo name={tool.name} slug={tool.slug} />
+        <DirectoryLogo name={tool.name} src={tool.logoUrl} />
         <div className={styles.nameBlock}>
           <h3>{tool.name}</h3>
           <p>{tool.category}</p>
           {tool.staffPick && <span className={styles.pick}><Star size={12} fill="currentColor" aria-hidden="true" /> Staff Pick</span>}
         </div>
       </div>
-      <p className={styles.description}>{compactDescriptions[tool.slug] ?? tool.tagline}</p>
+      <p className={styles.description}>{tool.summary}</p>
       <div className={styles.cardFooter}>
         <div className={styles.facts}>
           <strong>{pricingLabels[tool.pricing.model]}</strong>

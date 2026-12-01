@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { pageMetadata } from '@/lib/og';
 import { formatAiDirectoryDate, getAiDirectoryReviewLabel } from '@/lib/data/ai-directory-schema';
-import { getDirectoryData } from '../directory-data';
+import { getDirectoryData, getDirectoryLogoUrl } from '../directory-data';
 import { pricingLabels, roleLabels } from '../directory-query';
 import DirectoryLogo from '../DirectoryLogo';
 import DirectoryReturn from '../DirectoryReturn';
@@ -62,7 +62,7 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
       <article>
         <header className={detail.header}>
           <div className={detail.titleRow}>
-            <DirectoryLogo name={tool.name} slug={tool.slug} />
+            <DirectoryLogo name={tool.name} src={getDirectoryLogoUrl(tool.slug)} />
             <div>
               <p className={styles.kicker}>{tool.category}</p>
               <h1>{tool.name}</h1>
