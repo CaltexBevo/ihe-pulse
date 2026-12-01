@@ -111,7 +111,9 @@ export default function WeeklyEditionView({ episode, current = false, previousEd
     {(previousEdition || nextEdition) && <nav className={styles.adjacentEditions} aria-label="Adjacent editions">
       {[previousEdition, nextEdition].map((adjacent, index) => adjacent && (
         <Link key={adjacent.date} href={'/innovation-pulse/' + adjacent.date}>
-          {adjacent.weeklyHeroImageUrl && <Image src={adjacent.weeklyHeroImageUrl} alt="" width={144} height={96} sizes="96px" />}
+          {adjacent.weeklyHeroImageUrl && <span className={styles.adjacentCover}>
+            <Image src={adjacent.weeklyHeroImageUrl} alt="" fill sizes="96px" />
+          </span>}
           <span>
             <small>{index === 0 ? 'Previous edition' : 'Next edition'}{adjacent.editionNumber && ` · ${adjacent.editionNumber}`}</small>
             <strong>{adjacent.deepDive.title}</strong>

@@ -63,7 +63,8 @@
   color: var(--text);
   text-decoration: none;
 }
-.adjacentEditions img { width: clamp(4.5rem, 9vw, 6rem); height: auto; border-radius: 6px; }
+.adjacentCover { position: relative; flex: 0 0 clamp(4.5rem, 9vw, 6rem); aspect-ratio: 2.23; }
+.adjacentCover img { object-fit: contain; border-radius: var(--image-radius, 12px); }
 .adjacentEditions small { display: block; color: var(--cyan); font-weight: 650; }
 .adjacentEditions strong { display: block; margin-top: .25rem; font: 400 clamp(1.2rem, 2vw, 1.65rem)/1.12 var(--font-serif); }
 .adjacentEditions a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .15em; }
