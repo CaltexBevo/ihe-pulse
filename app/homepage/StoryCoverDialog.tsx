@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { X } from 'lucide-react';
+import { Eye, X } from 'lucide-react';
 import type { StoryCover } from './homepage-story-covers';
 import styles from './StoryCoverDialog.module.css';
 
@@ -62,7 +62,7 @@ export default function StoryCoverDialog({ covers }: { covers: StoryCover[] }) {
   return (
     <>
       <button ref={triggerRef} type="button" className={styles.trigger} aria-haspopup="dialog" aria-controls={dialogId} onClick={openReader}>
-        Browse by cover
+        Browse by cover <Eye size={13} aria-hidden="true" />
       </button>
       <dialog
         ref={dialogRef}

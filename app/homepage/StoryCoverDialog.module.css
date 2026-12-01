@@ -1,10 +1,13 @@
 .trigger {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 36px;
+  padding-inline: 4px;
   color: var(--home-link);
-  font-size: .85rem;
-  font-weight: 675;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
 }
 
@@ -39,19 +42,21 @@
   margin-bottom: 15px;
 }
 
-.heading h2 { font-size: clamp(1.18rem, 1.75vw, 1.5rem); font-weight: 700; line-height: 1.1; }
+.heading h2 {
+  font: 400 2.25rem/1.05 var(--font-editorial);
+  letter-spacing: -.025em;
+}
 
 .close, .pager button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 40px;
-  border-radius: 999px;
   font-weight: 650;
   cursor: pointer;
 }
 
-.close { flex: none; width: 40px; background: var(--home-soft); }
+.close { flex: none; width: 40px; border-radius: 999px; background: var(--home-soft); }
 
 .content {
   display: grid;
@@ -88,13 +93,13 @@
 .read {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 42px;
   margin-top: 6px;
-  padding-inline: 15px;
+  padding-inline: 16px;
   border-radius: 999px;
-  background: var(--home-button);
-  color: var(--home-button-ink);
-  font-size: .8125rem;
+  background: var(--home-link);
+  color: var(--home-paper);
+  font-size: .875rem;
   font-weight: 700;
 }
 
@@ -110,8 +115,11 @@
 }
 
 .pager button {
-  padding-inline: 12px;
+  min-width: 74px;
+  min-height: 44px;
+  padding-inline: 14px;
   border: 1px solid color-mix(in srgb, var(--home-rule) 70%, var(--home-link));
+  border-radius: 6px;
   font-size: .8125rem;
 }
 .pager button:hover, .close:hover { background: var(--home-panel); }
@@ -124,5 +132,7 @@
   .content { grid-template-columns: minmax(0, 1fr); gap: 11px; }
   .article h3 { font-size: 24px; }
   .summary { font-size: .8125rem; }
-  .pager { margin-top: 10px; }
+  .read { min-height: 40px; }
+  .pager { margin-top: 6px; }
+  .pager button { min-width: 66px; }
 }
