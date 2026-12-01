@@ -17,12 +17,13 @@ export default function PromptOutline({ sections }: { sections: OutlineSection[]
 
     const primaryNav = document.querySelector('nav[aria-label="Primary navigation"]');
     const targets = sections.map(({ id }) => document.getElementById(id));
-    const initialHash = window.location.hash;
-    let initialTarget = targets.find((target) => target && `#${target.id}` === initialHash);
+    const targetForHash = () => targets.find((target) => target && `#${target.id}` === window.location.hash);
+    let anchor = targetForHash();
+    let anchorJumped = false;
+    let focusAnchor = false;
     let frame = 0;
     let previousNavEdge = -1;
     let previousBarHeight = -1;
-    let initialAnchorJumped = false;
 
     const findCurrent = () => {
       frame = 0;
@@ -43,16 +44,13 @@ export default function PromptOutline({ sections }: { sections: OutlineSection[]
         page.style.setProperty("--prompt-outline-height", `${barHeight}px`);
         previousBarHeight = barHeight;
       }
-      if (initialTarget) {
-        if (window.location.hash === initialHash) {
-          initialTarget.scrollIntoView({ block: "start", behavior: "instant" });
-          // A header at the top of the page can scroll out of view during the first jump.
-          if (!initialAnchorJumped && navEdge > 0) schedule();
-          else initialTarget = undefined;
-          initialAnchorJumped = true;
-        } else {
-          initialTarget = undefined;
-        }
+      if (anchor && window.location.hash === `#${anchor.id}`) {
+        if (focusAnchor) anchor.focus({ preventScroll: true });
+        anchor.scrollIntoView({ block: "start", behavior: "instant" });
+        // Realign after the browser restores history scroll or the primary header moves out of view.
+        if (!anchorJumped) schedule();
+        else anchor = undefined;
+        anchorJumped = true;
       }
       setCurrent(id);
     };
@@ -61,16 +59,25 @@ export default function PromptOutline({ sections }: { sections: OutlineSection[]
       if (!frame) frame = window.requestAnimationFrame(findCurrent);
     };
 
+    const followHash = () => {
+      anchor = targetForHash();
+      anchorJumped = false;
+      focusAnchor = true;
+      schedule();
+    };
+
     const resize = new ResizeObserver(schedule);
     resize.observe(bar);
     if (primaryNav) resize.observe(primaryNav);
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", followHash);
     return () => {
       resize.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", followHash);
       window.cancelAnimationFrame(frame);
     };
   }, [sections]);
