@@ -48,6 +48,6 @@ export function PicardContents() {
     <p>Explore the Feature</p>
     {entries.map(([index, label]) => { const id = PICARD_SECTIONS[index].id; return <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>; })}
     <a href="#references" aria-current={active === 'references' ? 'location' : undefined}>Episodes & references</a>
-    <a className={styles.backListen} href="#listen">↑ Back to listening</a>
+    <a className={styles.backListen} href="#listen">Back to listening</a>
   </aside>;
 }

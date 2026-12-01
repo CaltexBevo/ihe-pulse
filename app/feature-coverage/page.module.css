@@ -1,4 +1,5 @@
 .page {
+  composes: libraryCardTheme from "../innovation-pulse/stories/AllStories.module.css";
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
@@ -12,8 +13,8 @@
 }
 
 .header {
-  padding-top: clamp(2.5rem, 7vw, 5rem);
-  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  padding-top: clamp(28px, 4vw, 60px);
+  padding-bottom: clamp(26px, 4vw, 46px);
 }
 
 .backLink,
@@ -29,8 +30,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 24px;
 }
+
+.backLink > span { display: none; }
 
 .backLink:hover,
 .readLink:hover {
@@ -64,18 +67,16 @@
   max-width: 34rem;
   margin: 0;
   color: var(--text);
-  font-family: var(--font-heading);
-  font-size: clamp(2.4rem, 6vw, 4.7rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 0.98;
+  font: 720 clamp(2.5rem, 5.2vw, 5rem)/1.02 var(--font-sans);
+  letter-spacing: -.055em;
+  text-wrap: balance;
 }
 
 .intro {
   max-width: 42rem;
-  margin: 1.2rem 0 0;
-  color: var(--text-muted);
-  font-size: clamp(0.95rem, 1.7vw, 1.12rem);
+  margin: 14px 0 0;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 1.6vw, 1.16rem);
   line-height: 1.6;
 }
 
