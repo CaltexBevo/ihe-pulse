@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import PageTransition from '@/components/PageTransition';
 import styles from './educator-tools.module.css';
 import { paletteFor } from '@/lib/palette';
@@ -267,12 +266,12 @@ export default function EducatorToolsPage() {
                   Innovating Higher Ed features tools created by the higher education community. If you have built something that helps faculty or students navigate AI, we want to hear from you.
                 </p>
 
-                <Link
-                  href="/be-our-guest"
+                <a
+                  href="mailto:info@innovatinghighered.com"
                   className={styles.cta}
                 >
-                  Share Your Tool
-                </Link>
+                  Email Us About Your Tool
+                </a>
               </div>
             </div>
           </section>

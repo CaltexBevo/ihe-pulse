@@ -76,13 +76,15 @@ export default function HomepagePulse({ episode, funding }: HomepagePulseProps) 
   const previews = episodeStories.map(story => {
     const art = episode?.date === '2026-10-23' ? edition22Art[generateSlug(story.title)] : undefined;
     const source = story.feature?.originalSource;
+    const category = story.category === 'Tool Spotlight' ? story.category : mapToV4Category(story.category);
     return {
       title: story.title,
       href: getHomepageStoryHref(story),
-      category: story.feature ? 'Original Feature' : mapToV4Category(story.category),
+      category: story.feature ? 'Original Feature' : category,
       image: story.omitImage ? undefined : art ? `/images/wavelength/home/${art.file}.webp` : getHomepageStoryImage(story) || undefined,
       imageAlt: art?.alt,
       summary: story.preview || story.summary.split(/\n\n+/)[0],
+      byline: story.feature?.byline,
       source: source ? { label: source.label, href: source.url } : story.sourceUrl ? { label: story.source, href: story.sourceUrl } : undefined,
     };
   });

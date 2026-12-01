@@ -4,10 +4,12 @@ import {
   generateSlug,
   getAllStoriesAggregated,
   getEpisodeByDate,
+  type AggregatedStory,
 } from '@/lib/data/innovation-pulse';
 import { mapToV4Category } from '@/lib/data/innovation-pulse-types';
 import { getHomepageEpisodeStories, getHomepageStoryHref } from '@/lib/homepagePulse';
 import { getMostViewedStories } from '@/lib/mostViewedStories';
+import { getHomepageStoryCovers } from './homepage-story-covers';
 import StoryRail from './StoryRail';
 
 const archiveTitles = [
@@ -23,9 +25,9 @@ const latestArt: Record<string, string> = {
   'when-the-homework-problem-changes-the-reasoning-has-to-trave': 'tutorial',
 };
 
-function getLatestStories() {
+function getLatestStories(stories: AggregatedStory[]) {
   const used = new Set<string>();
-  return getAllStoriesAggregated().filter(story => {
+  return stories.filter(story => {
     const slug = generateSlug(story.title);
     if (used.has(slug)) return false;
     used.add(slug);
@@ -53,14 +55,23 @@ function getArchiveStories() {
   });
 }
 
+function getStoryRailContent() {
+  const stories = getAllStoriesAggregated();
+  return {
+    latest: getLatestStories(stories),
+    archive: getArchiveStories(),
+    covers: getHomepageStoryCovers(stories),
+  };
+}
+
 export default async function MoreStoriesToExplore({ funding }: { funding: ReactNode }) {
   const ranking = await getMostViewedStories();
   const rankingDate = ranking && new Date(ranking.until).toLocaleString('en-US', {
     timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric',
   });
-  return <StoryRail latest={getLatestStories()} archive={getArchiveStories()} ranked={ranking?.articles} rankingDate={rankingDate || undefined} funding={funding} />;
+  return <StoryRail {...getStoryRailContent()} ranked={ranking?.articles} rankingDate={rankingDate || undefined} funding={funding} />;
 }
 
 export function ArchiveStoriesSidebar({ funding }: { funding: ReactNode }) {
-  return <StoryRail latest={getLatestStories()} archive={getArchiveStories()} funding={funding} />;
+  return <StoryRail {...getStoryRailContent()} funding={funding} />;
 }

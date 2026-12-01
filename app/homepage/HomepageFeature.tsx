@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import FeatureAudioPlayer from '@/components/FeatureAudioPlayer';
-import { PICARD_FEATURED_COVERAGE as feature } from '@/lib/data/featured-coverage-picard';
+import { PICARD_AUDIO_DURATION_SECONDS, PICARD_FEATURED_COVERAGE as feature } from '@/lib/data/featured-coverage-picard';
 import styles from './HomepageShell.module.css';
 
 export default function HomepageFeature() {
@@ -18,7 +18,7 @@ export default function HomepageFeature() {
         <p className={styles.featureTeaser}>{feature.teaser}</p>
         <div className={styles.featureActions}>
           <Link href={readHref}>Read the Feature</Link>
-          {feature.audioUrl && <FeatureAudioPlayer audioUrl={feature.audioUrl} audioTitle={feature.title} measuredDuration={feature.audioDuration} compact />}
+          {feature.audioUrl && <FeatureAudioPlayer audioUrl={feature.audioUrl} audioTitle={feature.title} initialDurationSeconds={PICARD_AUDIO_DURATION_SECONDS} compact />}
           {feature.audioUrl && <a className={styles.featureDownload} href={feature.audioUrl} download>Download the narration</a>}
         </div>
       </div>

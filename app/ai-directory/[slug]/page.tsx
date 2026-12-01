@@ -136,7 +136,8 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
             <DetailList title="Integrations" items={tool.integrations} />
             <section className={detail.section} id="tool-sources" tabIndex={-1} aria-labelledby="tool-sources-title">
               <h2 id="tool-sources-title">Sources and review</h2>
-              <p>{reviewDate && <>Official information checked {reviewDate}. </>}Practical uses are editorial suggestions based on documented capabilities.</p>
+              <p>{reviewDate && <>Official information checked {reviewDate}. </>}Practical uses are editorial suggestions based on documented capabilities. This is not a hands-on product test or an institutional endorsement.</p>
+              {tool.staffPick && <p><strong>Staff Pick</strong> is an editorial selection. The label is not a product-testing or verification badge.</p>}
               {uniqueSources.length > 0 && (
                 <ul>
                   {uniqueSources.map(source => (

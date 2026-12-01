@@ -30,7 +30,6 @@ function HomepagePlatforms() {
 export default function Nav() {
   const pathname = usePathname();
   const isHomepage = pathname === "/";
-  const wavelength = !["prompts", "ai-directory"].includes(pathname.split("/")[1]);
   const menuButton = useRef<HTMLButtonElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -125,7 +124,7 @@ export default function Nav() {
           <ThemeToggle />
           <button
             ref={menuButton}
-            className={wavelength ? styles.menuTrigger : "p-2 text-[var(--text-secondary)]"}
+            className={styles.menuTrigger}
             aria-controls={mobileMenuOpen ? "mobile-site-menu" : undefined}
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
@@ -154,7 +153,7 @@ export default function Nav() {
                 />
               )}
             </svg>
-            {wavelength && <span>{mobileMenuOpen ? "Close" : "Menu"}</span>}
+            <span>{mobileMenuOpen ? "Close" : "Menu"}</span>
           </button>
         </div>
       </div>
@@ -182,12 +181,12 @@ export default function Nav() {
                 {link.label}
               </Link>
             ))}
-            {wavelength && <div className={styles.libraryLinks} role="group" aria-label="Story library">
+            <div className={styles.libraryLinks} role="group" aria-label="Story library">
               <p>Story library</p>
               <Link href="/innovation-pulse/stories" onClick={() => setMobileMenuOpen(false)}>All Stories</Link>
               <Link href="/innovation-pulse/stories?tab=editions" onClick={() => setMobileMenuOpen(false)}>Weekly Editions</Link>
               <Link href="/innovation-pulse/stories?tab=features" onClick={() => setMobileMenuOpen(false)}>Original Features</Link>
-            </div>}
+            </div>
             {isHomepage && <HomepagePlatforms />}
           </div>
         </div>

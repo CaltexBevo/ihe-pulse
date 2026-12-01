@@ -302,8 +302,8 @@ export default function DirectoryCatalog({ data }: { data: CatalogData }) {
         <div className={styles.reviewBody}>
           <p><strong>{sourceStatus}.</strong> Directory content updated {formatAiDirectoryDate(data.directoryReview.contentUpdatedAt)}{data.directoryReview.fullReviewCompletedAt ? `. Full source review completed ${formatAiDirectoryDate(data.directoryReview.fullReviewCompletedAt)}.` : '. A complete current review of every record is still pending.'}</p>
           <p>We use official product, pricing and education sources. Each tool shows its recorded source-review date or limited or pending status. Tool details include source links, pricing context and unresolved claims.</p>
-          <p>Practical uses are editorial suggestions based on documented capabilities. Confirm current terms with the vendor before choosing a tool.</p>
-          <p><strong>Staff Picks</strong> are editorial selections.</p>
+          <p>Practical uses are editorial suggestions based on documented capabilities, not hands-on ratings. Confirm current terms with the vendor before choosing a tool.</p>
+          <p><strong>Staff Picks</strong> are editorial selections. The label is not a product-testing or verification badge.</p>
         </div>
       </dialog>
     </div>

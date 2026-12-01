@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { attemptFeaturePlayback, formatFeatureAudioTime, installExclusiveAudioPlayback } from '@/lib/featureAudioPlayback';
-import { PICARD_FEATURED_COVERAGE as feature } from '@/lib/data/featured-coverage-picard';
+import { PICARD_AUDIO_DURATION_SECONDS, PICARD_FEATURED_COVERAGE as feature } from '@/lib/data/featured-coverage-picard';
 import styles from './PicardFeature.module.css';
 
 export default function PicardFeatureHero({ home = false }: { home?: boolean }) {
@@ -12,7 +12,7 @@ export default function PicardFeatureHero({ home = false }: { home?: boolean }) 
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
   const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(1300.172744);
+  const [duration, setDuration] = useState(PICARD_AUDIO_DURATION_SECONDS);
   useEffect(() => installExclusiveAudioPlayback(document), []);
   async function toggle() {
     const audio = audioRef.current;

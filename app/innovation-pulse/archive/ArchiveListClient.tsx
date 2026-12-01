@@ -91,6 +91,8 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
   const [audioErrorDate, setAudioErrorDate] = useState<string | null>(null);
 
   const filteredEpisodes = useMemo(() => {
+    const issue = /^(?:weekly\s+)?edition\s*#?\s*(\d+)$/i.exec(query.trim());
+    if (issue) return episodes.filter(episode => episode.editionNumber === Number(issue[1]));
     const terms = librarySearchTerms(query);
     return episodes.filter((episode) => matchesLibrarySearch(terms, episode.searchText));
   }, [episodes, query]);

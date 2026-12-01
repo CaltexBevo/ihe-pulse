@@ -130,7 +130,9 @@ export default function AllStoriesClient({
         <div className={styles.grid}>
           {results.slice(0, limit).map(story => (
             <StoryPreviewCard headingLevel={headingLevel} key={story.id} href={story.href} title={story.title} intro={story.preview || story.summary}
-              image={story.image} imageAspectRatio={story.imageAspectRatio} category={collection === "features" ? story.featureLabel || story.category : story.category} source={story.source} sourceUrl={story.sourceUrl} byline={story.byline} dateLabel={story.dateLabel} />
+              image={story.image} imageAspectRatio={story.imageAspectRatio} category={story.category}
+              badge={collection === "features" && story.featureLabel?.toLowerCase() !== story.category.toLowerCase() ? story.featureLabel : undefined}
+              source={story.source} sourceUrl={story.sourceUrl} byline={story.byline} dateLabel={story.dateLabel} />
           ))}
         </div>
       ) : (

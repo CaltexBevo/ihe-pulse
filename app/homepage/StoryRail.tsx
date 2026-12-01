@@ -4,14 +4,17 @@ import { useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './HomepageShell.module.css';
+import type { StoryCover } from './homepage-story-covers';
+import StoryCoverDialog from './StoryCoverDialog';
 
 type RailStory = { title: string; href: string; date?: string; category?: string; image?: string };
 
-export default function StoryRail({ latest, ranked, rankingDate, archive, funding }: {
+export default function StoryRail({ latest, ranked, rankingDate, archive, covers, funding }: {
   latest: RailStory[];
   ranked?: RailStory[];
   rankingDate?: string;
   archive: RailStory[];
+  covers: StoryCover[];
   funding: ReactNode;
 }) {
   const [showSecondary, setShowSecondary] = useState(false);
@@ -41,7 +44,7 @@ export default function StoryRail({ latest, ranked, rankingDate, archive, fundin
       </ul>
       <div className={styles.feedLinks}>
         <Link href="/innovation-pulse/stories">Browse the story library</Link>
-        <Link href="/innovation-pulse/archive">Browse by cover</Link>
+        {covers.length > 0 && <StoryCoverDialog covers={covers} />}
       </div>
       {funding}
     </aside>
