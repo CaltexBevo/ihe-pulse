@@ -32,6 +32,13 @@ interface ArchiveListClientProps {
   episodes: ArchiveEpisodeData[];
 }
 
+function filterEditions(episodes: ArchiveEpisodeData[], query: string) {
+  const issue = /^(?:weekly\s+)?edition\s*#?\s*(\d+)$/i.exec(query.trim());
+  if (issue) return episodes.filter(episode => episode.editionNumber === Number(issue[1]));
+  const terms = librarySearchTerms(query);
+  return episodes.filter(episode => matchesLibrarySearch(terms, episode.searchText));
+}
+
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
   const minutes = Math.floor(seconds / 60);
@@ -90,12 +97,7 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
   const [duration, setDuration] = useState(0);
   const [audioErrorDate, setAudioErrorDate] = useState<string | null>(null);
 
-  const filteredEpisodes = useMemo(() => {
-    const issue = /^(?:weekly\s+)?edition\s*#?\s*(\d+)$/i.exec(query.trim());
-    if (issue) return episodes.filter(episode => episode.editionNumber === Number(issue[1]));
-    const terms = librarySearchTerms(query);
-    return episodes.filter((episode) => matchesLibrarySearch(terms, episode.searchText));
-  }, [episodes, query]);
+  const filteredEpisodes = useMemo(() => filterEditions(episodes, query), [episodes, query]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -150,12 +152,8 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
   };
 
   const handleSearchChange = (nextQuery: string) => {
-    const terms = librarySearchTerms(nextQuery);
-    if (terms.length && activeDate) {
-      const activeEpisode = episodes.find((episode) => episode.date === activeDate);
-      if (activeEpisode && !matchesLibrarySearch(terms, activeEpisode.searchText)) {
-        stopActiveAudio();
-      }
+    if (activeDate && !filterEditions(episodes, nextQuery).some(episode => episode.date === activeDate)) {
+      stopActiveAudio();
     }
     setBrowsing({ query: nextQuery });
   };
