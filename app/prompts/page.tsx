@@ -19,7 +19,7 @@ const outline = [
   { id: "techniques", title: "Core Techniques", detail: "9 techniques" },
   { id: "problems", title: "Common Problems", detail: "6 fixes" },
   { id: "workflow", title: "Refinement Workflow", detail: "8 steps" },
-  { id: "references", title: "References", detail: "19 references" },
+  { id: "references", title: "References", detail: "Further reading" },
 ];
 
 export default function PromptsPage() {

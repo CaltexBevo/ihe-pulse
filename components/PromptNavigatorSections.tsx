@@ -346,7 +346,7 @@ export default function PromptNavigatorSections() {
       <section id="references" className={styles.section} aria-labelledby="prompt-references-title" tabIndex={-1}>
         <div className={styles.sectionHeading}>
           <h2 id="prompt-references-title">References &amp; Further Reading</h2>
-          <p>19 references across foundational research, guides, and higher ed applications</p>
+          <p>16 distinct linked sources. Two original listings are awaiting citation verification.</p>
         </div>
         <details className={styles.references}>
           <summary>View sources</summary>
@@ -357,6 +357,7 @@ export default function PromptNavigatorSections() {
                 <ul>
                   {items.map(({ author, title, year, note, href }) => (
                     <li key={title}>
+                      {!href && <><strong>Unverified original listing</strong><br /></>}
                       <strong>{author}</strong> ·{" "}
                       <cite>{href ? <a href={href}>{title}</a> : title}</cite>
                       {year && ` (${year})`}<br />
