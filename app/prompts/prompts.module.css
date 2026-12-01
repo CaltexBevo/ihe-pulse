@@ -1,0 +1,966 @@
+.page {
+  --prompt-gutter: clamp(16px, 4.5vw, 64px);
+  --prompt-outline-offset: 82px;
+  width: min(calc(100% - 2 * var(--prompt-gutter)), 1180px);
+  margin-inline: auto;
+  padding-block: clamp(24px, 3.5vw, 48px) clamp(56px, 8vw, 105px);
+  color: var(--text);
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr);
+  align-items: end;
+  gap: clamp(22px, 5vw, 72px);
+  padding-bottom: clamp(24px, 3.3vw, 47px);
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: .73rem;
+  font-weight: 720;
+  letter-spacing: .077em;
+  line-height: 1.42;
+  text-transform: uppercase;
+}
+
+.masthead h1 {
+  max-width: 17ch;
+  margin-block: 7px 13px;
+  font: 400 clamp(43px, 6.5vw, 88px)/.96 var(--font-serif);
+  letter-spacing: -.036em;
+  text-wrap: balance;
+}
+
+.masthead h1 em {
+  color: var(--cyan);
+}
+
+.deck {
+  max-width: 52ch;
+  color: var(--text-secondary);
+  font-size: clamp(.97rem, 1.35vw, 1.12rem);
+  line-height: 1.55;
+}
+
+.featured {
+  min-width: 0;
+  padding: clamp(17px, 2.7vw, 31px);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--cyan);
+  border-radius: 13px;
+  background: var(--wavelength-band);
+}
+
+.featured h2,
+.submit h2 {
+  margin-block: .3em .29em;
+  font: 400 clamp(27px, 3.1vw, 41px)/1.03 var(--font-serif);
+  letter-spacing: -.016em;
+}
+
+.featured p:not(.eyebrow),
+.submit p {
+  color: var(--text-secondary);
+  font-size: .94rem;
+  line-height: 1.55;
+}
+
+.featured .primaryButton {
+  margin-top: 15px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding-inline: 15px;
+  font-size: .87rem;
+  font-weight: 720;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.primaryButton {
+  background: var(--cyan);
+  color: var(--bg);
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--cyan) 89%, var(--text));
+}
+
+.primaryButton:disabled {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.secondaryButton {
+  border-color: var(--border-strong);
+  background: var(--bg-card);
+  color: var(--cyan);
+}
+
+.secondaryButton:hover {
+  background: var(--bg-card-hover);
+}
+
+.outline {
+  position: sticky;
+  z-index: 12;
+  top: 0;
+  isolation: isolate;
+  border-block: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.desktopOutline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.outline a {
+  display: grid;
+  min-height: 55px;
+  align-content: center;
+  gap: 3px;
+  border-bottom: 2px solid transparent;
+  padding: 8px clamp(8px, 1.3vw, 18px);
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 680;
+  line-height: 1.18;
+}
+
+.outline a small {
+  color: var(--text-secondary);
+  font-size: .77rem;
+  font-weight: 500;
+}
+
+.outline a:hover,
+.outline a[aria-current="location"] {
+  border-bottom-color: var(--cyan);
+  background: var(--wavelength-band);
+}
+
+.mobileOutline {
+  display: none;
+}
+
+.section,
+.submit,
+.catalogue,
+.promptSheet {
+  scroll-margin-top: var(--prompt-outline-offset);
+}
+
+.section,
+.submit {
+  margin-top: clamp(37px, 5.25vw, 74px);
+}
+
+.outline + .section {
+  margin-top: clamp(25px, 3vw, 42px);
+}
+
+.sectionHeading {
+  margin-bottom: clamp(15px, 2.1vw, 25px);
+}
+
+.sectionHeading h2 {
+  font: 400 clamp(34px, 4vw, 53px)/1.02 var(--font-serif);
+  letter-spacing: -.025em;
+}
+
+.sectionHeading p {
+  max-width: 66ch;
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: .97rem;
+  line-height: 1.52;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(235px, .82fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.catalogue,
+.promptSheet {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+}
+
+.catalogueSearch,
+.catalogueFilters {
+  display: grid;
+  gap: 5px;
+  padding: clamp(13px, 1.75vw, 21px);
+}
+
+.catalogueFilters {
+  padding-top: 0;
+}
+
+.catalogueToggle {
+  display: none;
+}
+
+.filterLabel {
+  display: block;
+  color: var(--text);
+  font-size: .84rem;
+  font-weight: 690;
+}
+
+.search {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding-inline: 11px;
+  color: var(--text-secondary);
+}
+
+.search,
+.filters select {
+  min-height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg-elevated);
+}
+
+.search:focus-within {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.search svg {
+  flex: none;
+}
+
+.search input {
+  min-width: 0;
+  width: 100%;
+  min-height: 42px;
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 450;
+}
+
+.search input:focus-visible {
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--text-muted);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 5px;
+}
+
+.filters select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding-inline: 8px;
+  appearance: none;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filters select:hover {
+  border-color: var(--cyan);
+}
+
+.resultsLine {
+  display: flex;
+  min-height: 34px;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: .84rem;
+}
+
+.resultsLine p {
+  overflow-wrap: anywhere;
+}
+
+.resultsLine button,
+.backToList {
+  color: var(--cyan);
+  font-size: .84rem;
+  font-weight: 670;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+}
+
+.resultsLine button {
+  flex: none;
+  min-height: 34px;
+}
+
+.promptList {
+  max-height: 340px;
+  overflow: auto;
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 11px 11px;
+}
+
+.promptList li + li {
+  border-top: 1px solid var(--border);
+}
+
+.promptList button {
+  display: grid;
+  width: 100%;
+  min-height: 58px;
+  gap: 3px;
+  border-inline-start: 3px solid transparent;
+  padding: 10px clamp(10px, 1.6vw, 18px);
+  text-align: left;
+  font-size: .91rem;
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+.promptList button:focus-visible {
+  outline-offset: -3px;
+}
+
+.promptList button:hover {
+  background: var(--bg-card-hover);
+}
+
+.promptList button[aria-pressed="true"] {
+  border-inline-start-color: var(--cyan);
+  background: var(--wavelength-band);
+}
+
+.promptList small {
+  color: var(--text-secondary);
+  font-size: .79rem;
+  font-weight: 500;
+}
+
+.promptSheet {
+  padding: clamp(17px, 2.75vw, 34px);
+}
+
+.sheetHeading h3,
+.empty h3 {
+  margin-block: 5px 7px;
+  font: 400 clamp(30px, 4vw, 49px)/1.02 var(--font-serif);
+  letter-spacing: -.018em;
+}
+
+.sheetHeading > p:last-child,
+.empty p {
+  color: var(--text-secondary);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.guidance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 19px;
+  padding-block: 13px;
+  border-block: 1px solid var(--border);
+}
+
+.guidance dt,
+.techniqueTerms dt,
+.techniqueContent h4 {
+  margin-bottom: 4px;
+  color: var(--text);
+  font-size: .87rem;
+  font-weight: 720;
+}
+
+.guidance dd,
+.techniqueTerms dd {
+  color: var(--text-secondary);
+  font-size: .9rem;
+  line-height: 1.47;
+}
+
+.copyRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-block: 16px;
+}
+
+.backToList {
+  display: none;
+}
+
+.disclosure + .disclosure {
+  margin-top: 8px;
+}
+
+.disclosure > summary,
+.references > summary,
+.mobileOutline > summary,
+.technique > summary {
+  position: relative;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.disclosure > summary::-webkit-details-marker,
+.references > summary::-webkit-details-marker,
+.mobileOutline > summary::-webkit-details-marker,
+.technique > summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure > summary,
+.references > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: .92rem;
+  font-weight: 700;
+}
+
+.disclosure > summary:hover,
+.references > summary:hover {
+  background: var(--bg-card-hover);
+}
+
+.disclosure > summary::after,
+.references > summary::after,
+.mobileOutline > summary::after,
+.technique > summary::after {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background:
+    linear-gradient(var(--cyan), var(--cyan)) center / 12px 2px no-repeat,
+    linear-gradient(var(--cyan), var(--cyan)) center / 2px 12px no-repeat;
+}
+
+.disclosure[open] > summary::after,
+.references[open] > summary::after,
+.mobileOutline[open] > summary::after,
+.technique[open] > summary::after {
+  background-size: 12px 2px, 0 0;
+}
+
+.promptText {
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: .84rem/1.58 var(--font-mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.disclosure > .promptText,
+.sourcePrompt,
+.examples,
+.editor {
+  margin-top: 9px;
+}
+
+.sourcePrompt .secondaryButton {
+  margin-bottom: 7px;
+}
+
+.editor {
+  display: grid;
+  gap: 10px;
+  padding: clamp(10px, 1.5vw, 16px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+}
+
+.editor > p {
+  color: var(--text-secondary);
+  font-size: .88rem;
+}
+
+.editor label {
+  display: grid;
+  gap: 5px;
+  color: var(--text);
+  font-size: .87rem;
+  font-weight: 680;
+}
+
+.editor textarea {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 8px 10px;
+  resize: vertical;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 450;
+}
+
+.editor textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.editor .primaryButton {
+  justify-self: start;
+}
+
+.examples {
+  color: var(--text-secondary);
+  font-size: .88rem;
+  line-height: 1.56;
+}
+
+.example {
+  padding-block: 13px;
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+}
+
+.example h4 {
+  margin-block: 3px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.example p {
+  margin-bottom: 9px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.techniques,
+.problemGrid,
+.referenceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.techniqueLevel {
+  min-width: 0;
+  padding: 10px 13px 2px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg-card);
+}
+
+.techniqueLevel > h3,
+.workflow h3,
+.referenceGrid h3 {
+  color: var(--cyan);
+  font-size: .86rem;
+  font-weight: 740;
+  line-height: 1.35;
+}
+
+.techniqueLevel > h3 {
+  margin-bottom: 5px;
+  padding: 3px 0 6px;
+}
+
+.technique {
+  border-top: 1px solid var(--border);
+}
+
+.technique > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12px;
+  align-items: center;
+  column-gap: 5px;
+  padding-block: 9px;
+}
+
+.technique > summary::after {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.technique > summary:hover .techniqueTitle {
+  color: var(--cyan);
+}
+
+.techniqueTitle {
+  color: var(--text);
+  font-size: .95rem;
+  font-weight: 730;
+  line-height: 1.24;
+}
+
+.startHere,
+.useWhen {
+  grid-column: 1;
+  line-height: 1.33;
+}
+
+.startHere {
+  margin-top: 3px;
+  color: var(--cyan);
+  font-size: .72rem;
+  font-weight: 650;
+}
+
+.useWhen {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: .83rem;
+}
+
+.techniqueContent {
+  padding-block: 3px 13px;
+}
+
+.techniqueTerms {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.techniqueExample + .techniqueExample {
+  margin-top: 10px;
+}
+
+.techniqueExample .promptText {
+  padding: 9px;
+  font-size: .79rem;
+}
+
+.techniqueExample .secondaryButton {
+  margin-top: 5px;
+}
+
+.problem,
+.workflow > div,
+.referenceGrid > div {
+  min-width: 0;
+  padding: clamp(12px, 1.7vw, 21px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+
+.problem h3 {
+  margin-bottom: 5px;
+  font-size: 1.02rem;
+  line-height: 1.26;
+}
+
+.problem p,
+.problem blockquote,
+.workflow p,
+.workflow label span span,
+.referenceGrid li {
+  color: var(--text-secondary);
+  font-size: .9rem;
+  line-height: 1.48;
+}
+
+.problem blockquote {
+  margin-top: 9px;
+  border-inline-start: 2px solid var(--cyan);
+  padding-inline-start: 10px;
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.workflow h3,
+.referenceGrid h3 {
+  margin-bottom: 12px;
+}
+
+.workflow ol {
+  padding-inline-start: 1.3em;
+  list-style: decimal;
+}
+
+.workflow li {
+  margin-bottom: 9px;
+}
+
+.workflow li:last-child {
+  margin-bottom: 0;
+}
+
+.workflow li::marker {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.workflow strong,
+.referenceGrid strong {
+  color: var(--text);
+  font-size: .92rem;
+  font-weight: 700;
+}
+
+.workflow label {
+  display: flex;
+  min-height: 34px;
+  align-items: start;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.workflow label span span {
+  display: block;
+}
+
+.workflow input {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+
+.referenceGrid {
+  margin-top: 10px;
+}
+
+.referenceGrid li + li {
+  margin-top: 8px;
+}
+
+.referenceGrid cite {
+  color: var(--text);
+}
+
+.submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: clamp(17px, 3vw, 31px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--wavelength-band);
+}
+
+.submit p {
+  max-width: 65ch;
+}
+
+@media (max-width: 850px) {
+  .guidance {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .guidance dt {
+    margin-bottom: 0;
+  }
+
+  .referenceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    --prompt-outline-offset: 68px;
+    padding-top: 19px;
+  }
+
+  .masthead,
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .masthead {
+    gap: 16px;
+    padding-bottom: 20px;
+  }
+
+  .masthead h1 {
+    max-width: none;
+    margin-block: 5px 9px;
+    font-size: clamp(36px, 9.8vw, 56px);
+    text-wrap: initial;
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 12px;
+    padding: 11px 12px;
+  }
+
+  .featured h2 {
+    grid-column: 1;
+    margin: 0;
+    font-size: clamp(22px, 6.4vw, 32px);
+  }
+
+  .featured p:not(.eyebrow) {
+    display: none;
+  }
+
+  .featured .primaryButton {
+    grid-area: 1 / 2 / 3 / 3;
+    margin: 0;
+    padding-inline: 10px;
+  }
+
+  .desktopOutline {
+    display: none;
+  }
+
+  .mobileOutline {
+    display: block;
+  }
+
+  .mobileOutline > summary {
+    display: flex;
+    min-height: 49px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 7px;
+    color: var(--text);
+    font-size: .88rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .currentSection {
+    margin-inline-start: auto;
+    color: var(--cyan);
+    text-align: right;
+  }
+
+  .mobileOutline ul {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding: 2px 4px 4px;
+    border: 1px solid var(--border);
+    border-radius: 0 0 9px 9px;
+    background: var(--bg-elevated);
+  }
+
+  .mobileOutline a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 44px;
+    align-items: center;
+    gap: 10px;
+    padding-inline: 10px;
+  }
+
+  .section {
+    margin-top: 30px;
+  }
+
+  .catalogueToggle {
+    display: flex;
+    min-height: 44px;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-inline: 13px;
+    border-top: 1px solid var(--border);
+    color: var(--cyan);
+    text-align: left;
+    font-size: .88rem;
+    font-weight: 720;
+  }
+
+  .catalogueToggle small {
+    color: var(--text-secondary);
+    font-size: .79rem;
+    font-weight: 500;
+  }
+
+  .catalogue[data-catalogue-open="false"] .catalogueItems {
+    display: none;
+  }
+
+  .promptList {
+    max-height: min(30vh, 220px);
+  }
+
+  .backToList {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .techniques,
+  .problemGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .techniques,
+  .problemGrid,
+  .workflow,
+  .referenceGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (forced-colors: active) {
+  .outline a[aria-current="location"],
+  .promptList button[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+
+  .disclosure > summary::after,
+  .references > summary::after,
+  .mobileOutline > summary::after,
+  .technique > summary::after {
+    forced-color-adjust: none;
+    background-image:
+      linear-gradient(ButtonText, ButtonText),
+      linear-gradient(ButtonText, ButtonText);
+  }
+}

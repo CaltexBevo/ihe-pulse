@@ -1,8 +1,5 @@
-'use client';
-
-import { useState } from 'react';
-import { ChevronDown, ChevronUp, Copy, Check, ExternalLink } from 'lucide-react';
-import { paletteFor } from '@/lib/palette';
+import { CopyPromptButton } from "@/app/prompts/PromptTemplatesClient";
+import styles from "@/app/prompts/prompts.module.css";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // CORE TECHNIQUES DATA (ALL 9)
@@ -216,341 +213,136 @@ const references = [
   ]}
 ];
 
-// ═══════════════════════════════════════════════════════════════════════════
-// COMPONENT
-// ═══════════════════════════════════════════════════════════════════════════
 
-function getDifficultyColor(difficulty: string) {
-  switch (difficulty) {
-    case "Beginner": return { bg: "var(--cyan-dim)", color: "var(--cyan)" };
-    case "Intermediate": return { bg: "var(--amber-dim)", color: "var(--amber)" };
-    case "Advanced": return { bg: "var(--magenta-dim)", color: "var(--magenta)" };
-    default: return { bg: "var(--surface)", color: "var(--text-muted)" };
-  }
-}
+const techniqueLevels = ["Beginner", "Intermediate", "Advanced"];
 
-function TechniqueCard({ technique, index, isExpanded, onToggle }: {
-  technique: typeof coreTechniques[0];
-  index: number;
-  isExpanded: boolean;
-  onToggle: () => void;
-}) {
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
-  const diffColors = getDifficultyColor(technique.difficulty);
-  const accentColor = paletteFor(index);
-
-  const handleCopy = async (text: string, index: number) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedIndex(index);
-      setTimeout(() => setCopiedIndex(null), 2000);
-    } catch (err) {
-      console.error('Failed to copy:', err);
-    }
-  };
-
+function TechniqueCard({ technique }: { technique: (typeof coreTechniques)[number] }) {
   return (
-    <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[14px] overflow-hidden transition-all duration-300 hover:border-[var(--border-hover)]">
-      {/* Accent bar */}
-      <div className="h-[3px]" style={{ background: accentColor }} />
-
-      {/* Header - always visible */}
-      <div
-        className="p-5 cursor-pointer"
-        onClick={onToggle}
-      >
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex-1">
-            {/* Badges */}
-            <div className="flex gap-2 mb-2 flex-wrap">
-              <span
-                className="font-mono text-[0.5rem] font-semibold px-[6px] py-[2px] rounded-[3px]"
-                style={{ background: diffColors.bg, color: diffColors.color }}
-              >
-                {technique.difficulty}
-              </span>
-              {technique.startHere && (
-                <span className="font-mono text-[0.5rem] font-semibold px-[6px] py-[2px] rounded-[3px] bg-[var(--cyan-dim)] text-[var(--cyan)]">
-                  Start Here
-                </span>
-              )}
-            </div>
-
-            {/* Name */}
-            <h3 className="font-sans text-[1.1rem] font-bold leading-tight mb-2" style={{ color: accentColor }}>
-              {technique.name}
-            </h3>
-
-            {/* Use when */}
-            <p className="text-[0.78rem] text-[var(--text-muted)] leading-relaxed">
-              <span className="text-[var(--text-secondary)] font-medium">Use when:</span> {technique.useWhen}
-            </p>
-          </div>
-
-          {/* Expand icon */}
-          <div className="text-[var(--text-muted)] mt-1">
-            {isExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-          </div>
-        </div>
-      </div>
-
-      {/* Expanded content */}
-      {isExpanded && (
-        <div className="px-5 pb-5 border-t border-[var(--border)] pt-4 space-y-4 animate-[fadeIn_0.2s_ease-out]">
-          {/* Definition */}
-          <div>
-            <h4 className="font-mono text-[0.6rem] tracking-[0.1em] uppercase text-[var(--text-muted)] mb-1">Definition</h4>
-            <p className="text-[0.82rem] text-[var(--text-secondary)] leading-relaxed">{technique.definition}</p>
-          </div>
-
-          {/* Use Case */}
-          <div>
-            <h4 className="font-mono text-[0.6rem] tracking-[0.1em] uppercase text-[var(--text-muted)] mb-1">Use Case (Higher Ed)</h4>
-            <p className="text-[0.82rem] text-[var(--text-secondary)] leading-relaxed">{technique.useCase}</p>
-          </div>
-
-          {/* When/Why */}
-          <div>
-            <h4 className="font-mono text-[0.6rem] tracking-[0.1em] uppercase text-[var(--text-muted)] mb-1">When & Why</h4>
-            <p className="text-[0.82rem] text-[var(--text-secondary)] leading-relaxed">{technique.whenWhy}</p>
-          </div>
-
-          {/* Example Prompts */}
-          <div>
-            <h4 className="font-mono text-[0.6rem] tracking-[0.1em] uppercase text-[var(--text-muted)] mb-2">Example Prompts</h4>
-            <div className="space-y-3">
-              {technique.prompts.map((prompt, i) => (
-                <div key={i} className="relative">
-                  <div className="font-mono text-[0.72rem] text-[var(--cyan)] bg-[var(--bg)] border border-[rgba(0,212,255,0.15)] rounded-[8px] p-3 leading-[1.6] pr-16 whitespace-pre-wrap">
-                    {prompt.split(/(\[[^\]]+\])/).map((part, j) => {
-                      if (part.startsWith('[') && part.endsWith(']')) {
-                        return <span key={j} className="text-[var(--amber)] font-semibold">{part}</span>;
-                      }
-                      return part;
-                    })}
-                  </div>
-                  <button
-                    data-analytics-action="prompt_copy"
-                    onClick={(e) => { e.stopPropagation(); handleCopy(prompt, i); }}
-                    className="absolute top-2 right-2 font-mono text-[0.55rem] text-[var(--cyan)] px-2 py-1 rounded-[4px] border border-[rgba(0,212,255,0.2)] bg-[rgba(0,212,255,0.06)] hover:bg-[rgba(0,212,255,0.15)] transition-colors flex items-center gap-1"
-                  >
-                    {copiedIndex === i ? <><Check size={10} /> Copied</> : <><Copy size={10} /> Copy</>}
-                  </button>
-                </div>
+    <details className={styles.technique}>
+      <summary>
+        <span className={styles.techniqueTitle}>{technique.name}</span>
+        {technique.startHere && <span className={styles.startHere}>Start Here</span>}
+        <span className={styles.useWhen}><strong>Use when:</strong> {technique.useWhen}</span>
+      </summary>
+      <div className={styles.techniqueContent}>
+        <dl className={styles.techniqueTerms}>
+          <div><dt>Definition</dt><dd>{technique.definition}</dd></div>
+          <div><dt>Use Case (Higher Ed)</dt><dd>{technique.useCase}</dd></div>
+          <div><dt>When &amp; Why</dt><dd>{technique.whenWhy}</dd></div>
+        </dl>
+        <h4>Example Prompts</h4>
+        {technique.prompts.map((prompt, index) => (
+          <div className={styles.techniqueExample} key={prompt}>
+            <p className={styles.promptText}>
+              {prompt.replaceAll(" → ", "; ").split(/(\[[^\]]+\])/).map((part, partIndex) => (
+                part.startsWith("[") && part.endsWith("]") ? <strong key={partIndex}>{part}</strong> : part
               ))}
-            </div>
+            </p>
+            <CopyPromptButton
+              text={prompt}
+              label="Copy"
+              ariaLabel={`Copy ${technique.name} example ${index + 1}`}
+              className={styles.secondaryButton}
+            />
           </div>
-        </div>
-      )}
-    </div>
+        ))}
+      </div>
+    </details>
   );
 }
 
 export default function PromptNavigatorSections() {
-  const [expandedTechnique, setExpandedTechnique] = useState<number | null>(null);
-  const [showReferences, setShowReferences] = useState(false);
-
   return (
-    <div className="space-y-16">
-      {/* ═══════════════════════════════════════════════════════════════════
-          SECTION NAV CARDS
-          ═══════════════════════════════════════════════════════════════════ */}
-      <section className="max-w-[var(--max-w)] mx-auto px-[var(--px)]">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            { title: "Core Techniques", count: "9 techniques", href: "#techniques", color: "var(--cyan)" },
-            { title: "Common Problems", count: "6 fixes", href: "#problems", color: "var(--amber)" },
-            { title: "Refinement Workflow", count: "8 steps", href: "#workflow", color: "var(--magenta)" },
-            { title: "References", count: "19 sources", href: "#references", color: "var(--purple)" },
-          ].map((nav) => (
-            <a
-              key={nav.title}
-              href={nav.href}
-              className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[12px] p-4 hover:border-[var(--border-hover)] transition-all group"
-            >
-              <div className="font-sans text-[0.95rem] font-bold mb-1 group-hover:text-[var(--cyan)] transition-colors">
-                {nav.title}
-              </div>
-              <div className="font-mono text-[0.65rem] text-[var(--text-muted)]">{nav.count}</div>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          CORE TECHNIQUES (9)
-          ═══════════════════════════════════════════════════════════════════ */}
-      <section id="techniques" className="max-w-[var(--max-w)] mx-auto px-[var(--px)]">
-        <div className="mb-6">
-          <h2 className="font-sans text-[1.5rem] font-bold mb-2">
-            Core Prompting Techniques
-          </h2>
-          <div className="h-[2px] w-24 bg-gradient-to-r from-[var(--cyan)] to-transparent rounded-full mb-3" />
-          <p className="text-[0.88rem] text-[var(--text-secondary)] max-w-[600px]">
+    <>
+      <section id="techniques" className={styles.section} aria-labelledby="prompt-techniques-title" tabIndex={-1}>
+        <div className={styles.sectionHeading}>
+          <h2 id="prompt-techniques-title">Core Prompting Techniques</h2>
+          <p>
             Master these 9 techniques to unlock the full potential of AI in your teaching.
             Start with the basics, then progress to advanced strategies.
           </p>
         </div>
-
-        <div className="grid md:grid-cols-2 gap-4">
-          {coreTechniques.map((technique, i) => (
-            <TechniqueCard
-              key={technique.name}
-              technique={technique}
-              index={i}
-              isExpanded={expandedTechnique === i}
-              onToggle={() => setExpandedTechnique(expandedTechnique === i ? null : i)}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          COMMON PROBLEMS (6)
-          ═══════════════════════════════════════════════════════════════════ */}
-      <section id="problems" className="max-w-[var(--max-w)] mx-auto px-[var(--px)]">
-        <div className="mb-6">
-          <h2 className="font-sans text-[1.5rem] font-bold mb-2">
-            Common Prompt Problems (And How to Fix Them)
-          </h2>
-          <div className="h-[2px] w-24 bg-gradient-to-r from-[var(--amber)] to-transparent rounded-full mb-3" />
-          <p className="text-[0.88rem] text-[var(--text-secondary)] max-w-[600px]">
-            Most prompt failures come from these 6 common mistakes. Learn to recognize and fix them.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {commonProblems.map((item) => (
-            <div
-              key={item.problem}
-              className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[14px] p-5 hover:border-[var(--border-hover)] transition-all"
-            >
-              {/* Problem */}
-              <div className="flex items-center gap-2 mb-3">
-                <span className="font-mono text-[0.55rem] font-semibold px-2 py-[3px] rounded-[4px] bg-[var(--magenta-dim)] text-[var(--magenta)]">
-                  PROBLEM
-                </span>
-                <span className="font-bold text-[0.95rem]">{item.problem}</span>
-              </div>
-
-              {/* Fix */}
-              <div className="mb-3">
-                <span className="font-mono text-[0.55rem] font-semibold text-[var(--cyan)] block mb-1">FIX:</span>
-                <p className="text-[0.82rem] text-[var(--text-secondary)] leading-relaxed">{item.fix}</p>
-              </div>
-
-              {/* Example */}
-              <div className="text-[0.75rem] text-[var(--text-muted)] leading-relaxed p-2 bg-[var(--surface-1)] rounded-[6px] border-l-2 border-[var(--cyan)]">
-                {item.example}
-              </div>
+        <div className={styles.techniques}>
+          {techniqueLevels.map((level) => (
+            <div key={level} className={styles.techniqueLevel}>
+              <h3>{level}</h3>
+              {coreTechniques.filter(({ difficulty }) => difficulty === level).map((technique) => (
+                <TechniqueCard key={technique.name} technique={technique} />
+              ))}
             </div>
           ))}
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          REFINEMENT WORKFLOW & CHECKLIST
-          ═══════════════════════════════════════════════════════════════════ */}
-      <section id="workflow" className="max-w-[var(--max-w)] mx-auto px-[var(--px)]">
-        <div className="mb-6">
-          <h2 className="font-sans text-[1.5rem] font-bold mb-2">
-            Refinement Workflow & Tuning Checklist
-          </h2>
-          <div className="h-[2px] w-24 bg-gradient-to-r from-[var(--magenta)] to-transparent rounded-full mb-3" />
+      <section id="problems" className={styles.section} aria-labelledby="prompt-problems-title" tabIndex={-1}>
+        <div className={styles.sectionHeading}>
+          <h2 id="prompt-problems-title">Common Prompt Problems (And How to Fix Them)</h2>
+          <p>Most prompt failures come from these 6 common mistakes. Learn to recognize and fix them.</p>
         </div>
+        <div className={styles.problemGrid}>
+          {commonProblems.map(({ problem, fix, example }) => (
+            <article className={styles.problem} key={problem}>
+              <h3>{problem}</h3>
+              <p><strong>Fix:</strong> {fix}</p>
+              <blockquote>{example.replaceAll(" → ", "; ")}</blockquote>
+            </article>
+          ))}
+        </div>
+      </section>
 
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Workflow Steps */}
-          <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[14px] p-6">
-            <h3 className="font-mono text-[0.7rem] tracking-[0.1em] uppercase text-[var(--magenta)] mb-4">
-              8-Step Refinement Workflow
-            </h3>
-            <div className="space-y-3">
-              {refinementSteps.map((s) => (
-                <div key={s.step} className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[var(--cyan)] to-[var(--magenta)] flex items-center justify-center font-mono text-[0.65rem] font-bold text-white shrink-0">
-                    {s.step}
-                  </span>
-                  <div>
-                    <span className="font-semibold text-[0.88rem]">{s.title}</span>
-                    <p className="text-[0.78rem] text-[var(--text-muted)]">{s.desc}</p>
-                  </div>
-                </div>
+      <section id="workflow" className={styles.section} aria-labelledby="prompt-workflow-title" tabIndex={-1}>
+        <div className={styles.sectionHeading}>
+          <h2 id="prompt-workflow-title">Refinement Workflow &amp; Tuning Checklist</h2>
+        </div>
+        <div className={styles.workflow}>
+          <div>
+            <h3>8-Step Refinement Workflow</h3>
+            <ol>
+              {refinementSteps.map(({ step, title, desc }) => (
+                <li key={step}><strong>{title}</strong><p>{desc}</p></li>
               ))}
-            </div>
+            </ol>
           </div>
-
-          {/* Tuning Checklist */}
-          <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[14px] p-6">
-            <h3 className="font-mono text-[0.7rem] tracking-[0.1em] uppercase text-[var(--cyan)] mb-4">
-              7-Point Tuning Checklist
-            </h3>
-            <div className="space-y-3">
-              {tuningChecklist.map((c) => (
-                <div key={c.item} className="flex items-start gap-3">
-                  <span className="w-5 h-5 rounded border-2 border-[var(--cyan)] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-semibold text-[0.88rem] text-[var(--cyan)]">{c.item}</span>
-                    <p className="text-[0.78rem] text-[var(--text-muted)]">{c.question}</p>
-                  </div>
-                </div>
+          <div>
+            <h3>7-Point Tuning Checklist</h3>
+            <ul>
+              {tuningChecklist.map(({ item, question }) => (
+                <li key={item}>
+                  <label>
+                    <input type="checkbox" />
+                    <span><strong>{item}</strong><span>{question}</span></span>
+                  </label>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          REFERENCES (19)
-          ═══════════════════════════════════════════════════════════════════ */}
-      <section id="references" className="max-w-[var(--max-w)] mx-auto px-[var(--px)]">
-        <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[14px] overflow-hidden">
-          {/* Header - clickable to expand */}
-          <div
-            className="p-5 cursor-pointer flex items-center justify-between"
-            onClick={() => setShowReferences(!showReferences)}
-          >
-            <div>
-              <h2 className="font-sans text-[1.25rem] font-bold mb-1">
-                References & Further Reading
-              </h2>
-              <p className="text-[0.82rem] text-[var(--text-muted)]">
-                19 sources across foundational research, guides, and higher ed applications
-              </p>
-            </div>
-            <div className="text-[var(--text-muted)]">
-              {showReferences ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
-            </div>
-          </div>
-
-          {/* Expanded references */}
-          {showReferences && (
-            <div className="px-5 pb-5 border-t border-[var(--border)] pt-4 space-y-6 animate-[fadeIn_0.2s_ease-out]">
-              {references.map((group) => (
-                <div key={group.category}>
-                  <h3 className="font-mono text-[0.65rem] tracking-[0.1em] uppercase text-[var(--purple)] mb-3">
-                    {group.category}
-                  </h3>
-                  <ul className="space-y-2">
-                    {group.items.map((ref, i) => (
-                      <li key={i} className="text-[0.82rem] text-[var(--text-secondary)] leading-relaxed">
-                        <span className="text-[var(--text)]">{ref.author}</span>
-                        {" — "}
-                        <em>{ref.title}</em>
-                        {" "}({ref.year})
-                        {ref.note && <span className="text-[var(--text-muted)]"> — {ref.note}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          )}
+      <section id="references" className={styles.section} aria-labelledby="prompt-references-title" tabIndex={-1}>
+        <div className={styles.sectionHeading}>
+          <h2 id="prompt-references-title">References &amp; Further Reading</h2>
+          <p>19 sources across foundational research, guides, and higher ed applications</p>
         </div>
+        <details className={styles.references}>
+          <summary>View sources</summary>
+          <div className={styles.referenceGrid}>
+            {references.map(({ category, items }) => (
+              <div key={category}>
+                <h3>{category}</h3>
+                <ul>
+                  {items.map(({ author, title, year, note }) => (
+                    <li key={title}>
+                      <strong>{author}</strong> · <cite>{title}</cite> ({year})<br />
+                      {note}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
       </section>
-
-      {/* Spacer before prompt templates */}
-      <div className="h-4" />
-    </div>
+    </>
   );
 }
