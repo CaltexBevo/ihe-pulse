@@ -8,7 +8,7 @@ import { register } from "node:module";
 register("./innovationGrantsTestLoader.mjs", import.meta.url);
 
 const {
-  getPublicInnovationGrants: getCurrentPublicInnovationGrants,
+  getPublicInnovationGrants: getReleasedPublicInnovationGrants,
   INNOVATION_GRANTS_LAUNCH_HELD_IDS,
 } = await import("../lib/data/innovation-grants-public.ts");
 const { getInnovationGrantLifecycle, getInnovationGrantFundingSnapshot, getInnovationGrantPacificAsOfDate, sortInnovationGrantOpportunities } = await import("../lib/innovation-grants-shared.ts");
@@ -17,7 +17,52 @@ const {
   filterInnovationGrantOpportunities,
   classifyInnovationGrantCostShare,
 } = await import("../lib/innovation-grants-directory.ts");
-const { innovationGrants: currentInnovationGrants, INNOVATION_GRANTS_VERIFIED_ON, INNOVATION_GRANTS_FULL_SEARCH_DATE } = await import("../lib/data/innovation-grants.ts");
+const { innovationGrants: releasedInnovationGrants, INNOVATION_GRANTS_VERIFIED_ON, INNOVATION_GRANTS_FULL_SEARCH_DATE } = await import("../lib/data/innovation-grants.ts");
+
+// Preserve the data as released on December 1 for earlier snapshot tests.
+const december1RecordFields = {
+  69: { deadline: "Concept paper due Dec. 1, 2026", lastVerified: "Nov 6, 2026" },
+  71: { lastVerified: "Nov 6, 2026" },
+  72: { lastVerified: "Nov 6, 2026" },
+  76: { applicationAccess: "Submit the official MHEC online application with the required commissioner endorsement and in-state collaboration. Nov. 19 partial recheck reached the applicant-information step; later required sections were not traversed. The prior full-verification date is retained." },
+  80: { applicationAccess: "Public Grants.gov application package checked Oct. 10, 2026: Apply is available; authenticated submission not tested. Submit the Phase III application through official Grants.gov opportunity 362029. Include the signed research-collaboration agreement and required student leadership-development component. The public application route was checked; authenticated submission was not tested.", applicationUrl: "https://simpler.grants.gov/opportunity/093302d1-5ade-4c5b-a90a-ab6e43bcc72b", lastVerified: "Nov 6, 2026" },
+  84: { applicationAccess: "Apply through Grants.gov opportunity 362034, package PKG00292479. SAM, Grants.gov, and eRA registrations may take six weeks. Public application package checked Oct. 10; authenticated submission not tested.", awardAmount: "$15,000-$75,000 over one or two years", deadlineTimeZone: "AKST (officially stated; not converted for daylight saving time)", publishedProgramPoolApproximate: undefined, publishedProgramPoolUsd: undefined },
+  91: { lastVerified: "Nov 6, 2026" },
+  93: { applicationAccess: "Official rolling request-for-proposals Google Form is accessible. Sign-in is required for submission and uploads; authenticated submission was not tested." },
+  97: { lastVerified: "Dec 1, 2026" },
+  98: { applicationAccess: "Public application form with institution, course, and administrator fields is accessible. A Splunk account and valid physical mailing address are required. No application was submitted." },
+  100: { lastVerified: "Dec 1, 2026" },
+  101: { lastVerified: "Nov 6, 2026" },
+  103: { applicationAccess: "Nov. 18 partial recheck: the www Grants.gov route displays the correct opportunity after the prior non-www link failed certificate validation. Package continuation was not reverified today. Nov. 6 check: official NIFA notice and actual Grants.gov PACKAGE table verified: PKG00291858, January20–December31. Shared applicant login fully rendered. No Apply/workspace/authentication/submission. Track-specific LOI and match conditions remain required.", applicationUrl: "https://www.grants.gov/search-results-detail/361169", lastVerified: "Nov 6, 2026" },
+  108: { lastVerified: "Nov 6, 2026" },
+  114: { deadline: "Oct. 16, 2026 for full consideration; time and time zone not stated", finalDeadlineDate: undefined, lastVerified: "Nov 6, 2026" },
+  124: { applicationAccess: "Official Microsoft Forms link reaches an account-selection gate; authenticated form contents were not inspected" },
+  126: { lastVerified: "Nov 6, 2026" },
+  128: { lastVerified: "Nov 6, 2026" },
+  132: { applicationAccess: "The public application displays the Graduate Pedagogy Development Grant - AY 26-27 option in its required Grant Cycle field and is available through Submit. No application was submitted.", lastVerified: "Nov 12, 2026" },
+  138: { awardAmount: "Up to $1,000 per faculty member per academic year", lastVerified: "Nov 6, 2026", publishedProgramPoolUsd: undefined },
+  144: { lastVerified: "Dec 1, 2026" },
+  145: { lastVerified: "Dec 1, 2026" },
+  146: { lastVerified: "Dec 1, 2026" },
+  147: { applicationAccess: "Full proposals may be submitted through Research.gov or Grants.gov. Separately submitted collaborative proposals must use Research.gov. The proposal entry reached NSF Sign In on Nov. 11, but did not finish loading in the Nov. 12 check; confirm current access before preparing a submission. No authenticated proposal workspace was inspected.", lastVerified: "Nov 11, 2026" },
+  148: { lastVerified: "Nov 14, 2026" },
+  151: { lastVerified: "Dec 1, 2026" },
+  152: { lastVerified: "Dec 1, 2026" },
+  153: { lastVerified: "Dec 1, 2026" },
+  154: { lastVerified: "Dec 1, 2026" },
+  155: { lastVerified: "Dec 1, 2026" },
+  156: { lastVerified: "Dec 1, 2026" },
+  157: { lastVerified: "Dec 1, 2026" },
+  158: { lastVerified: "Dec 1, 2026" },
+  159: { lastVerified: "Dec 1, 2026" },
+  160: { lastVerified: "Dec 1, 2026" },
+  161: { lastVerified: "Dec 1, 2026" },
+  162: { lastVerified: "Dec 1, 2026" },
+};
+const beforeDecember2 = (record) => ({ ...record, ...december1RecordFields[record.id] });
+const currentInnovationGrants = releasedInnovationGrants.filter((record) => record.id < 163).map(beforeDecember2);
+const getDecember1PublicInnovationGrants = () =>
+  getReleasedPublicInnovationGrants().filter((record) => record.id < 163).map(beforeDecember2);
 
 // Historical assertions retain the deadline and pool known before later source corrections.
 // Current records are tested separately below; first-public dates are never projected.
@@ -37,10 +82,10 @@ function beforeNov7(record) {
   };
 }
 const innovationGrants = currentInnovationGrants.filter((record) => record.id < 144).map(beforeNov7);
-const getPublicInnovationGrants = () => getCurrentPublicInnovationGrants().filter((record) => record.id < 144).map(beforeNov7);
+const getPublicInnovationGrants = () => getDecember1PublicInnovationGrants().filter((record) => record.id < 144).map(beforeNov7);
 
 test("November 18 repairs the USDA route without overstating application freshness", () => {
-  const records = getCurrentPublicInnovationGrants();
+  const records = getDecember1PublicInnovationGrants();
   const usda = records.find(r => r.id === 103);
   assert.equal(usda.applicationUrl, "https://www.grants.gov/search-results-detail/361169");
   assert.equal(usda.lastVerified, "Nov 6, 2026");
@@ -55,7 +100,7 @@ test("November 18 repairs the USDA route without overstating application freshne
 });
 
 test("November 17 recovery archives mandatory entry deadlines and adds the scoped ASU call", () => {
-  const records = getCurrentPublicInnovationGrants().filter(r => r.id < 154);
+  const records = getDecember1PublicInnovationGrants().filter(r => r.id < 154);
   const now = getInnovationGrantPacificAsOfDate(new Date("2026-11-17T14:00:00Z"));
   for (const id of [83,127]) assert.equal(getInnovationGrantLifecycle(records.find(r => r.id === id), now), "closed");
   const asu = records.find(r => r.id === 153);
@@ -74,10 +119,10 @@ test("November 17 recovery archives mandatory entry deadlines and adds the scope
 });
 
 test("November 11 archives elapsed calls while retaining qualified application dates", () => {
-  const records = getCurrentPublicInnovationGrants().filter(r => r.id < 150);
+  const records = getDecember1PublicInnovationGrants().filter(r => r.id < 150);
   const now = new Date("2026-11-11T18:00:00Z");
-  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 1, 2026");
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 2, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
   assert.deepEqual(currentInnovationGrants.filter((r) => r.lastVerified === "Dec 1, 2026").map((r) => r.id).sort((a,b)=>a-b), [97,100,144,145,146,151,152,153,154,155,156,157,158,159,160,161,162]);
   const uno = records.find((r) => r.id === 125);
   assert.equal(uno.finalDeadlineDate, "2026-11-09");
@@ -106,7 +151,7 @@ test("November 11 archives elapsed calls while retaining qualified application d
 });
 
 test("November 11 additions preserve target dates, matching and international eligibility without inferred USD pools", () => {
-  const records = getCurrentPublicInnovationGrants().filter(r => r.id < 150);
+  const records = getDecember1PublicInnovationGrants().filter(r => r.id < 150);
   const additions = records.filter((record) => [147,148,149].includes(record.id));
   assert.equal(additions.length, 3);
   for (const record of additions) {
@@ -157,7 +202,7 @@ test("November 11 additions preserve target dates, matching and international el
 });
 
 test("November 10 RNI pool excludes administration without clearing the deadline qualification", () => {
-  const records = getCurrentPublicInnovationGrants().filter(r => r.id < 150);
+  const records = getDecember1PublicInnovationGrants().filter(r => r.id < 150);
   const rni = records.find((record) => record.id === 106);
   assert.equal(rni.publishedProgramPoolUsd, 55849990 - 3000000);
   assert.match(rni.awardAmount, /\$55,849,990.*\$3 million.*calculated \$52,849,990/);
@@ -177,7 +222,7 @@ test("November 10 RNI pool excludes administration without clearing the deadline
 });
 
 test("November 9 WMU additions preserve applicant boundaries and exclude award caps from the pool", () => {
-  const records = getCurrentPublicInnovationGrants().filter((record) => record.id < 147);
+  const records = getDecember1PublicInnovationGrants().filter((record) => record.id < 147);
   const additions = records.filter((record) => [144,145,146].includes(record.id));
   assert.equal(additions.length, 3);
   assert.equal(new Set(additions.map((record) => record.applicationUrl)).size, 3);
@@ -268,7 +313,7 @@ test("November 3 archives three elapsed calls and separates the Texas teaching m
   assert.equal(snapshot.openOpportunityCount, 37);
   assert.equal(snapshot.closingSoonCount, 10);
   assert.equal(snapshot.publishedProgramPoolUsd, 93769990);
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
 });
 
 test("November 2 adds distinct Penn State calls with explicit pools and institution restrictions", () => {
@@ -311,7 +356,7 @@ test("November 1 archives EDGE after its final date without inferring a program 
   assert.equal(snapshot.closingSoonCount, 10);
   assert.equal(snapshot.publishedProgramPoolUsd, 93369990);
   assert.equal(snapshot.publishedProgramPoolCount, 5);
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
 });
 
 test("October 31 retains elapsed calls and distinguishes mandatory intent from final proposals", () => {
@@ -330,7 +375,7 @@ test("October 31 retains elapsed calls and distinguishes mandatory intent from f
   assert.equal(snapshot.closingSoonCount, 10);
   assert.equal(snapshot.publishedProgramPoolUsd, 93369990);
   assert.equal(snapshot.publishedProgramPoolCount, 5);
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
 });
 const OCT17_VERIFIED_IDS = [44,69,71,72,76,77,83,87,91,93,94,97,98,100,101,103,106,107,108,110,111,112,113,114,115,116,117,118,120,122,125,126,127,128,129];
 const OCT18_VERIFIED_IDS = [44,69,71,72,76,77,80,83,87,91,93,94,97,98,100,101,103,106,107,108,111,112,113,114,116,117,118,120,122,125,126,127,128,129];
@@ -369,8 +414,8 @@ test("October 23 discovery adds JFEW, archives Song-Brown and preserves qualifie
 test("October 22 daily check retains discovery and unresolved dates without closing Song-Brown early", () => {
   const records = getPublicInnovationGrants().filter((record) => record.id < 134);
   const asOf = new Date("2026-10-22T13:00:00Z");
-  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 1, 2026");
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 2, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
   assert.deepEqual(innovationGrants.filter((record) => record.id < 134 && ["Oct 22, 2026", "Nov 6, 2026"].includes(record.lastVerified)).map((record) => record.id), [44,69,71,72,76,77,80,83,87,91,93,94,97,98,100,101,103,106,108,111,113,114,116,117,118,119,125,126,127,128,129,130,131,132,133]);
   for (const [id, date] of [[59,"Sep 20, 2026"],[79,"Sep 9, 2026"],[84,"Oct 10, 2026"],[90,"Sep 20, 2026"],[95,"Oct 8, 2026"],[96,"Sep 17, 2026"],[121,"Oct 10, 2026"],[122,"Oct 21, 2026"],[124,"Oct 12, 2026"]]) {
     assert.equal(records.find((record) => record.id === id).lastVerified, date);
@@ -391,8 +436,8 @@ test("October 21 discovery adds two verified calls, preserves qualifications and
   const records = getPublicInnovationGrants().filter((record) => record.id < 134);
   const asOf = new Date("2026-10-21T16:00:00Z");
   assert.equal(records.length, 79);
-  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 1, 2026");
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 2, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
   assert.deepEqual(innovationGrants.filter((record) => record.id < 134 && ["Oct 21, 2026", "Oct 22, 2026", "Nov 6, 2026"].includes(record.lastVerified)).map((record) => record.id), [...OCT18_VERIFIED_IDS,119,130,131,132,133].sort((a,b) => a-b));
   for (const id of [107,120]) assert.equal(getInnovationGrantLifecycle(records.find((record) => record.id === id), asOf), "closed");
   assert.match(records.find((record) => record.id === 120).applicationAccess, /deadline has passed.*no verified extension/);
@@ -426,8 +471,8 @@ test("October 20 daily verification archives Iowa and preserves same-day deadlin
   const records = getPublicInnovationGrants().filter((record) => record.id < 132);
   const asOf = new Date("2026-10-20T13:00:00Z");
   assert.equal(records.length, 77);
-  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 1, 2026");
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 2, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
   const iowa = records.find((record) => record.id === 112);
   assert.equal(getInnovationGrantLifecycle(iowa, asOf), "closed");
   assert.match(iowa.applicationAccess, /opportunity is closed/);
@@ -461,7 +506,7 @@ test("October 19 discovery adds two scoped calls and recovers the Bridge RFP", (
   const asOf = new Date("2026-10-19T12:00:00Z");
   assert.equal(records.length, 77);
   assert.deepEqual(innovationGrants.filter((record) => record.id < 132 && ["Oct 20, 2026", "Oct 21, 2026", "Oct 22, 2026", "Nov 6, 2026"].includes(record.lastVerified)).map((record) => record.id), [...OCT18_VERIFIED_IDS,119,130,131].sort((a,b) => a-b));
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
   const texas = records.find((record) => record.id === 130);
   const ccap = records.find((record) => record.id === 131);
   const bridge = records.find((record) => record.id === 119);
@@ -488,7 +533,7 @@ test("October 18 daily verification preserves qualified dates and historical lif
   const records = getPublicInnovationGrants().filter((record) => record.id < 130).map((record) => record.id === 125 ? { ...record, finalDeadlineDate: "2026-10-30" } : record);
   assert.equal(records.length, 75);
   assert.deepEqual(innovationGrants.filter((record) => verifiedBeforeOct19(record) === "Oct 18, 2026").map((record) => record.id), OCT18_VERIFIED_IDS);
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
   assert.equal(verifiedBeforeOct19(records.find((record) => record.id === 122)), "Oct 18, 2026");
   assert.equal(getInnovationGrantLifecycle(records.find((record) => record.id === 59), new Date("2026-10-18T19:00:00Z")), "closed");
   assert.deepEqual(getInnovationGrantFundingSnapshot(records, new Date("2026-10-18T19:00:00Z")), {
@@ -511,7 +556,7 @@ test("October 17 daily check preserves discovery and qualified dates while archi
   const asOf = new Date("2026-10-17T12:00:00Z");
   assert.equal(records.length, 75);
   assert.deepEqual(innovationGrants.filter((record) => verifiedBeforeOct18(record) === "Oct 17, 2026").map((record) => record.id), OCT17_VERIFIED_IDS);
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
   for (const id of [59, 67, 110, 115]) assert.equal(getInnovationGrantLifecycle(records.find((record) => record.id === id), asOf), "closed");
   const hppp = records.find((record) => record.id === 59);
   assert.equal(hppp.lastVerified, "Sep 20, 2026");
@@ -565,7 +610,7 @@ test("October 15 preserves the expired TCUP cycle and adds only the verified new
   assert.equal(current.announcedDateIso, "2021-06-29");
   assert.equal(current.finalDeadlineDate, "2027-10-14");
   assert.equal(current.publishedProgramPoolUsd, undefined);
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
   assert.deepEqual(getInnovationGrantFundingSnapshot(records, asOf), {
     publishedProgramPoolUsd: 115799990, publishedProgramPoolCount: 9, approximatePoolCount: 4,
     openOpportunityCount: 46, openNowCount: 34, closingSoonCount: 12, openingSoonCount: 0,
@@ -582,8 +627,8 @@ test("October 14 cohort preserves deadline-day TCUP and archived RIT and Tri-C w
   }
   assert.equal(records.filter((record) => getInnovationGrantLifecycle(record, asOf) === "closed").length, 24);
   assert.equal(getInnovationGrantLifecycle(records.find((record) => record.id === 61), asOf), "closing-soon");
-  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 1, 2026");
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 2, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
   assert.ok(records.filter((record) => record.id < 125).every((record) => verifiedBeforeOct17(record) !== "Oct 14, 2026"));
   const additions = records.filter((record) => record.id >= 125);
   assert.deepEqual(additions.map((record) => record.id), [125, 126, 127]);
@@ -634,7 +679,7 @@ test("October 10 daily verification preserves discovery, partial dates and fundi
     assert.equal(verifiedBeforeOct17(record), partialDates.get(record.id) ?? (OCT16_VERIFIED_IDS.includes(record.id) ? "Oct 16, 2026" : "Oct 10, 2026"));
     assert.notEqual(record.portalAddedDate, "2026-10-10");
   }
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
   assert.deepEqual(getInnovationGrantFundingSnapshot(records, asOf), {
     publishedProgramPoolUsd: 115799990, publishedProgramPoolCount: 9, approximatePoolCount: 4,
     openOpportunityCount: 43, openNowCount: 29, closingSoonCount: 14, openingSoonCount: 0,
@@ -755,8 +800,8 @@ test("October 10 verification advances only fully checked records and retains un
   for (const id of [105, 106]) {
     assert.doesNotMatch(innovationGrants.find((record) => record.id === id).sourceNotes, /Loading|prior full-verification date/);
   }
-  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 1, 2026");
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 2, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
   const verifiedIds = [44, 61, 69, 71, 72, 76, 77, 78, 80, 83, 84, 87, 91];
   assert.deepEqual(innovationGrants.filter((record) => record.id < 92 && (verifiedBeforeOct17(record) === "Oct 10, 2026" || (record.id < 123 && verifiedBeforeOct17(record) === "Oct 16, 2026"))).map((record) => record.id), verifiedIds);
   assert.equal(innovationGrants.filter((record) => (verifiedBeforeOct17(record) === "Oct 10, 2026" || (record.id < 123 && verifiedBeforeOct17(record) === "Oct 16, 2026"))).length, 37);
@@ -884,8 +929,8 @@ test("focused corporate additions preserve whole-inventory freshness and inclusi
   assert.deepEqual(additions.map((record) => record.id), [92, 93, 94, 95, 96, 97, 98, 99, 100]);
   assert.ok(additions.every((record) => record.portalAddedDate === "2026-09-15"));
   assert.ok(additions.every((record) => verifiedBeforeOct17(record) === (record.id === 96 ? "Sep 17, 2026" : record.id === 92 ? "Sep 22, 2026" : record.id === 99 ? "Sep 28, 2026" : record.id === 95 ? "Oct 8, 2026" : OCT16_VERIFIED_IDS.includes(record.id) ? "Oct 16, 2026" : "Oct 10, 2026")));
-  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 1, 2026");
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 2, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
   const californiaIds = filterInnovationGrantOpportunities(records, {
     ...DEFAULT_INNOVATION_GRANT_DIRECTORY_FILTERS, location: "CA", status: "all",
   }, today).map((record) => record.id);
@@ -1056,7 +1101,7 @@ test("September 23 daily snapshot preserves pools and archive while two more cal
   assert.equal(snapshot.publishedProgramPoolCount, 11);
   assert.equal(snapshot.approximatePoolCount, 7);
   assert.equal(records.filter((record) => getInnovationGrantLifecycle(record, today) === "closed").length, 11);
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
 });
 
 test("September 25 rolls the passed NSAW call into Closed/Past and removes its pool from active funding", () => {
@@ -1095,7 +1140,7 @@ test("September 26 rolls Rev Up EV into Closed/Past and removes its estimated po
   assert.equal(snapshot.approximatePoolCount, 5);
   assert.equal(snapshot.openOpportunityCount, 38);
   assert.equal(snapshot.closingSoonCount, 11);
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
 });
 
 test("Monday additions use actual publication dates, restricted geography, and only current-call cash pools", () => {
@@ -1148,7 +1193,7 @@ test("September 28 Monday additions include only fully verified, publicly action
   assert.equal(sure.publishedProgramPoolUsd, 300_000);
   assert.match(sure.applicationAccess, /Request an invitation/);
   assert.equal(records.find((record) => record.id === 109), undefined);
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
 });
 
 test("October 2 archives four final deadlines but retains DOE for timely LOI applicants", () => {
@@ -1216,7 +1261,7 @@ test("three September 21 deadlines archive without deleting records or refreshin
     getInnovationGrantFundingSnapshot(records, after).publishedProgramPoolUsd, 6_257_403);
   assert.match(records.find((record) => record.id === 92).applicationAccess, /no longer accepting responses/);
   assert.match(records.find((record) => record.id === 89).sourceNotes, /up to 50%.*conflicting RFA 25%/);
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
 });
 
 test("October 9 adds two scoped opportunities with mandatory entry deadlines and no inferred pools", () => {
@@ -1274,8 +1319,8 @@ test("AWS individual exclusion remains explicit after daily verification", () =>
   const records = getPublicInnovationGrants().filter((r) => r.id <= 135);
   const aws = records.find((record) => record.id === 97);
   assert.match(aws.eligibility, /Individuals and individual learning use cases.*not eligible/);
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
-  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 1, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
+  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 2, 2026");
   assert.equal(records.length, 81);
   assert.equal(getInnovationGrantFundingSnapshot(records, new Date("2026-10-27T15:00:00Z")).publishedProgramPoolUsd, 94052490);
 });
@@ -1329,14 +1374,14 @@ test("October 30 institutional additions preserve restrictions and exclude infer
   const snapshot = getInnovationGrantFundingSnapshot(records, new Date("2026-10-30T13:00:00Z"));
   assert.equal(snapshot.publishedProgramPoolUsd, 94052490);
   assert.equal(snapshot.openOpportunityCount, 44);
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
 });
 
 
 test("November 12 daily check archives Amazon without closing Mason early or changing discovery", () => {
-  const records = getCurrentPublicInnovationGrants().filter(r => r.id < 150);
+  const records = getDecember1PublicInnovationGrants().filter(r => r.id < 150);
   const now = getInnovationGrantPacificAsOfDate(new Date("2026-11-12T14:00:00Z"));
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
   assert.equal(getInnovationGrantLifecycle(records.find(r => r.id === 135), now), "closed");
   assert.equal(getInnovationGrantLifecycle(records.find(r => r.id === 143), now), "closing-soon");
   const snapshot = getInnovationGrantFundingSnapshot(records, now);
@@ -1347,7 +1392,7 @@ test("November 12 daily check archives Amazon without closing Mason early or cha
 
 
 test("November 13 explicit closures and early opening do not invent cutoff instants", () => {
- const records = getCurrentPublicInnovationGrants().filter(r=>r.id<153);
+ const records = getDecember1PublicInnovationGrants().filter(r=>r.id<153);
  const now = getInnovationGrantPacificAsOfDate(new Date("2026-11-13T14:00:00Z"));
  for (const id of [141,149]) { const r=records.find(r=>r.id===id); assert.equal(r.applicationClosedOn,"2026-11-13"); assert.equal(r.finalDeadlineAt,undefined); assert.equal(getInnovationGrantLifecycle(r,now),"closed"); assert.notEqual(getInnovationGrantLifecycle(r,new Date("2026-11-12T18:00:00Z")),"closed"); }
  assert.equal(getInnovationGrantLifecycle(records.find(r=>r.id===143),now),"closed");
@@ -1362,10 +1407,10 @@ test("November 13 explicit closures and early opening do not invent cutoff insta
  assert.equal(records.length,97);assert.equal(snapshot.openOpportunityCount,39);assert.equal(snapshot.publishedProgramPoolUsd,84449990);
 });
 
- test("November 14 retains the National extension and archives elapsed Iowa without changing discovery",()=>{const records=getCurrentPublicInnovationGrants().filter(r=>r.id<153),now=getInnovationGrantPacificAsOfDate(new Date("2026-11-14T18:00:00Z"));const national=records.find(r=>r.id===127),iowa=records.find(r=>r.id===150);assert.equal(national.finalDeadlineDate,"2026-11-16");assert.equal(national.lastVerified,"Nov 6, 2026");assert.equal(getInnovationGrantLifecycle(national,now),"closing-soon");assert.equal(getInnovationGrantLifecycle(iowa,now),"closed");assert.equal(iowa.portalAddedDate,"2026-11-13");assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE,"Nov 30, 2026");const snapshot=getInnovationGrantFundingSnapshot(records,now);assert.equal(records.length,97);assert.equal(snapshot.openOpportunityCount,38);assert.equal(snapshot.publishedProgramPoolUsd,84449990);});
+ test("November 14 retains the National extension and archives elapsed Iowa without changing discovery",()=>{const records=getDecember1PublicInnovationGrants().filter(r=>r.id<153),now=getInnovationGrantPacificAsOfDate(new Date("2026-11-14T18:00:00Z"));const national=records.find(r=>r.id===127),iowa=records.find(r=>r.id===150);assert.equal(national.finalDeadlineDate,"2026-11-16");assert.equal(national.lastVerified,"Nov 6, 2026");assert.equal(getInnovationGrantLifecycle(national,now),"closing-soon");assert.equal(getInnovationGrantLifecycle(iowa,now),"closed");assert.equal(iowa.portalAddedDate,"2026-11-13");assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE,"Dec 2, 2026");const snapshot=getInnovationGrantFundingSnapshot(records,now);assert.equal(records.length,97);assert.equal(snapshot.openOpportunityCount,38);assert.equal(snapshot.publishedProgramPoolUsd,84449990);});
 
 test("November 19 archives the elapsed Bridge Pilot while preserving source qualifications", () => {
-  const records = getCurrentPublicInnovationGrants().filter(r => r.id < 154);
+  const records = getDecember1PublicInnovationGrants().filter(r => r.id < 154);
   const now = getInnovationGrantPacificAsOfDate(new Date("2026-11-19T18:00:00Z"));
   const bridge = records.find(r => r.id === 119);
   assert.equal(getInnovationGrantLifecycle(bridge, now), "closed");
@@ -1378,11 +1423,11 @@ test("November 19 archives the elapsed Bridge Pilot while preserving source qual
   assert.equal(snapshot.openOpportunityCount, 36);
   assert.equal(snapshot.closingSoonCount, 4);
   assert.equal(snapshot.publishedProgramPoolUsd, 84449990);
-  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Nov 30, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
 });
 
  test("November 20 adds UMB without inflating the pool or closing today calls", () => {
- const records=getCurrentPublicInnovationGrants().filter(r=>r.id<155), now=getInnovationGrantPacificAsOfDate(new Date("2026-11-20T15:00:00Z"));
+ const records=getDecember1PublicInnovationGrants().filter(r=>r.id<155), now=getInnovationGrantPacificAsOfDate(new Date("2026-11-20T15:00:00Z"));
  const umb=records.find(r=>r.id===154);
  assert.equal(umb.portalAddedDate,"2026-11-20"); assert.equal(umb.finalDeadlineDate,"2027-02-01");
  assert.equal(umb.locationEligibility.scope,"institution-only"); assert.equal(umb.publishedProgramPoolUsd,undefined);
@@ -1391,19 +1436,19 @@ test("November 19 archives the elapsed Bridge Pilot while preserving source qual
 });
 
 test("November 21 archives elapsed calls and preserves the specific Japan credit exception", () => {
- const records=getCurrentPublicInnovationGrants().filter(r=>r.id<155), now=getInnovationGrantPacificAsOfDate(new Date("2026-11-21T14:00:00Z"));
+ const records=getDecember1PublicInnovationGrants().filter(r=>r.id<155), now=getInnovationGrantPacificAsOfDate(new Date("2026-11-21T14:00:00Z"));
  for(const id of [130,136]) assert.equal(getInnovationGrantLifecycle(records.find(r=>r.id===id),now),"closed");
  const ai4tl=records.find(r=>r.id===136),openai=records.find(r=>r.id===94);
  assert.match(ai4tl.applicationAccess,/no longer accepting responses/);assert.equal(ai4tl.lastVerified,"Nov 6, 2026");
  assert.match(openai.awardAmount,/Japan.*after Nov\. 13, 2026.*180 days/);assert.equal(openai.lastVerified,"Nov 6, 2026");
  const snapshot=getInnovationGrantFundingSnapshot(records,now);assert.equal(records.length,99);assert.equal(snapshot.openOpportunityCount,35);assert.equal(snapshot.closingSoonCount,2);assert.equal(snapshot.publishedProgramPoolUsd,83449990);
- assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE,"Nov 30, 2026");
+ assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE,"Dec 2, 2026");
 });
 
-test("November 23 adds institution-only XR and HOT grants without derived cash pools",()=>{const records=getCurrentPublicInnovationGrants().filter(r=>r.id<157),now=getInnovationGrantPacificAsOfDate(new Date("2026-11-23T15:00:00Z"));const xr=records.find(r=>r.id===155),hot=records.find(r=>r.id===156);for(const r of [xr,hot]){assert.equal(r.locationEligibility.scope,"institution-only");assert.equal(r.publishedProgramPoolUsd,undefined);assert.equal(r.portalAddedDate,"2026-11-23");}assert.equal(getInnovationGrantLifecycle(xr,now),"opening-soon");assert.equal(xr.openDate,"2026-11-30");assert.equal(xr.finalDeadlineAt,undefined);assert.match(xr.qualifiers.join(" "),/only after classroom implementation/);assert.equal(getInnovationGrantLifecycle(hot,now),"open-now");assert.equal(hot.finalDeadlineDate,undefined);assert.match(hot.applicationAccess,/sign-in is required/);const snapshot=getInnovationGrantFundingSnapshot(records,now);assert.equal(records.length,101);assert.equal(snapshot.openOpportunityCount,36);assert.equal(snapshot.openingSoonCount,1);assert.equal(snapshot.publishedProgramPoolUsd,83449990);});
+test("November 23 adds institution-only XR and HOT grants without derived cash pools",()=>{const records=getDecember1PublicInnovationGrants().filter(r=>r.id<157),now=getInnovationGrantPacificAsOfDate(new Date("2026-11-23T15:00:00Z"));const xr=records.find(r=>r.id===155),hot=records.find(r=>r.id===156);for(const r of [xr,hot]){assert.equal(r.locationEligibility.scope,"institution-only");assert.equal(r.publishedProgramPoolUsd,undefined);assert.equal(r.portalAddedDate,"2026-11-23");}assert.equal(getInnovationGrantLifecycle(xr,now),"opening-soon");assert.equal(xr.openDate,"2026-11-30");assert.equal(xr.finalDeadlineAt,undefined);assert.match(xr.qualifiers.join(" "),/only after classroom implementation/);assert.equal(getInnovationGrantLifecycle(hot,now),"open-now");assert.equal(hot.finalDeadlineDate,undefined);assert.match(hot.applicationAccess,/sign-in is required/);const snapshot=getInnovationGrantFundingSnapshot(records,now);assert.equal(records.length,101);assert.equal(snapshot.openOpportunityCount,36);assert.equal(snapshot.openingSoonCount,1);assert.equal(snapshot.publishedProgramPoolUsd,83449990);});
 
 test("November 25 adds scoped teaching grants with an explicit estimated current-call pool", () => {
- const records=getCurrentPublicInnovationGrants().filter(r=>r.id<159), now=getInnovationGrantPacificAsOfDate(new Date("2026-11-25T18:00:00Z"));
+ const records=getDecember1PublicInnovationGrants().filter(r=>r.id<159), now=getInnovationGrantPacificAsOfDate(new Date("2026-11-25T18:00:00Z"));
  const shsu=records.find(r=>r.id===157), dartmouth=records.find(r=>r.id===158);
  for(const r of [shsu,dartmouth]) { assert.equal(r.locationEligibility.scope,"institution-only"); assert.equal(r.portalAddedDate,"2026-11-25"); assert.equal(r.lastVerified,"Dec 1, 2026"); }
  assert.equal(shsu.finalDeadlineDate,"2026-12-04"); assert.equal(shsu.finalDeadlineAt,undefined); assert.equal(getInnovationGrantLifecycle(shsu,now),"closing-soon");
@@ -1414,7 +1459,7 @@ test("November 25 adds scoped teaching grants with an explicit estimated current
 
 
 test("November 27 adds Coast and the announced Stanford future cycle without inferred pools", () => {
- const records = getCurrentPublicInnovationGrants().filter(r => r.id < 161);
+ const records = getDecember1PublicInnovationGrants().filter(r => r.id < 161);
  const now = new Date("2026-11-27T18:00:00Z");
  const coast = records.find(r => r.id === 159), stanford = records.find(r => r.id === 160);
  for (const r of [coast, stanford]) {
@@ -1445,7 +1490,7 @@ test("November 27 adds Coast and the announced Stanford future cycle without inf
 });
 
 test("November 30 opens verified XR, adds the current IGSET pool and preserves watchlist boundaries", () => {
- const records=getCurrentPublicInnovationGrants(), now=new Date("2026-11-30T18:00:00Z");
+ const records=getDecember1PublicInnovationGrants(), now=new Date("2026-11-30T18:00:00Z");
  const mst=records.find(r=>r.id===161), clark=records.find(r=>r.id===162), xr=records.find(r=>r.id===155);
  assert.equal(getInnovationGrantLifecycle(xr,now),"open-now");
  assert.equal(getInnovationGrantLifecycle(mst,now),"closing-soon");
@@ -1457,4 +1502,44 @@ test("November 30 opens verified XR, adds the current IGSET pool and preserves w
  for(const r of [mst,clark]){assert.equal(r.portalAddedDate,"2026-11-30");assert.equal(r.locationEligibility.scope,"institution-only");}
  const s=getInnovationGrantFundingSnapshot(records,now);
  assert.equal(records.length,107);assert.equal(s.openOpportunityCount,41);assert.equal(s.openingSoonCount,0);assert.equal(s.closingSoonCount,9);assert.equal(s.publishedProgramPoolUsd,83659990);
+});
+
+test("December 2 discovery and lifecycle corrections use official deadlines and annual cash pools", () => {
+  const records = getReleasedPublicInnovationGrants();
+  const byId = (id) => records.find((record) => record.id === id);
+  const now = new Date("2026-12-02T14:00:00Z");
+  const lifecycle = (id, asOf = now) =>
+    getInnovationGrantLifecycle(byId(id), getInnovationGrantPacificAsOfDate(asOf));
+  assert.equal(INNOVATION_GRANTS_VERIFIED_ON, "Dec 2, 2026");
+  assert.equal(INNOVATION_GRANTS_FULL_SEARCH_DATE, "Dec 2, 2026");
+  assert.equal(records.length, 113);
+  assert.deepEqual(
+    records.filter((record) => record.lastVerified === "Dec 2, 2026").map((record) => record.id).sort((a,b) => a-b),
+    [69, 71, 72, 80, 91, 97, 100, 101, 103, 108, 114, 126, 128, 132, 138, 144, 145, 146, 147, 148, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168],
+  );
+  assert.equal(lifecycle(69), "closed");
+  assert.equal(lifecycle(114), "closed");
+  assert.equal(byId(114).finalDeadlineDate, "2026-10-16");
+  assert.equal(byId(114).finalDeadlineAt, undefined);
+  assert.equal(byId(84).lastVerified, "Oct 10, 2026");
+  assert.match(byId(84).deadlineTimeZone, /AKST.*daylight time/);
+  assert.equal(byId(84).publishedProgramPoolUsd, 200000);
+  assert.equal(byId(84).publishedProgramPoolApproximate, true);
+  assert.equal(byId(138).publishedProgramPoolUsd, 20000);
+  assert.equal(getInnovationGrantFundingSnapshot(records, now).publishedProgramPoolUsd, 83879990);
+
+  for (const id of [163,164,165,166,167,168]) assert.equal(byId(id).portalAddedDate, "2026-12-02");
+  assert.equal(byId(163).finalDeadlineDate, "2026-12-18");
+  assert.equal(byId(163).finalDeadlineAt, undefined);
+  assert.equal(lifecycle(164), "opening-soon");
+  assert.equal(lifecycle(165), "recurring-watchlist");
+  for (const [id, cutoff] of [
+    [166, "2026-12-12T04:59:59Z"],
+    [167, "2027-02-01T22:00:00Z"],
+    [168, "2027-01-14T23:00:00Z"],
+  ]) {
+    assert.equal(byId(id).finalDeadlineAt, cutoff);
+    assert.equal(lifecycle(id, new Date(Date.parse(cutoff) - 1000)), "closing-soon");
+    assert.equal(lifecycle(id, new Date(cutoff)), "closed");
+  }
 });

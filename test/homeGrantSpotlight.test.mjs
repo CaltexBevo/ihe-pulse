@@ -6,11 +6,16 @@ register("./innovationGrantsTestLoader.mjs", import.meta.url);
 const { getHomepageGrantSummary } = await import("../lib/innovation-grants-homepage.ts");
 const { getPublicInnovationGrants, INNOVATION_GRANTS_LAUNCH_HELD_IDS } = await import("../lib/data/innovation-grants-public.ts");
 const now = new Date("2026-09-15T18:00:00Z");
+const historicalRecords = getPublicInnovationGrants().map((record) => ({
+  ...record,
+  ...([84, 138].includes(record.id) ? { publishedProgramPoolUsd: undefined, publishedProgramPoolApproximate: undefined } : {}),
+  ...(record.id === 114 ? { finalDeadlineDate: undefined } : {}),
+}));
 // Historical September assertions predate the November 10 administrative set-aside clarification.
-const records = getPublicInnovationGrants().map(record => record.id === 106
+const records = historicalRecords.map(record => record.id === 106
   ? { ...record, publishedProgramPoolUsd: 55_849_990 } : record);
 test("November 11 homepage archives elapsed funding and includes three new calls without inferred pools", () => {
-  const current = getPublicInnovationGrants().filter(record => record.portalAddedDate <= "2026-11-11");
+  const current = historicalRecords.filter(record => record.portalAddedDate <= "2026-11-11");
   const result = getHomepageGrantSummary(current, new Date("2026-11-11T18:00:00Z"));
   assert.equal(current.find(record => record.id === 106).publishedProgramPoolUsd, 52_849_990);
   assert.equal(result.funding.publishedProgramPoolUsd, 84_799_990);
