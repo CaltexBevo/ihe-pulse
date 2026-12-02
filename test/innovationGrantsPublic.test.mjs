@@ -1532,7 +1532,16 @@ test("December 2 discovery and lifecycle corrections use official deadlines and 
   assert.equal(byId(163).finalDeadlineDate, "2026-12-18");
   assert.equal(byId(163).finalDeadlineAt, undefined);
   assert.equal(lifecycle(164), "opening-soon");
+  assert.match(byId(164).costShareRequirement, /exactly \$30,000, confirm the applicable match/);
   assert.equal(lifecycle(165), "recurring-watchlist");
+  const territoryMatches = filterInnovationGrantOpportunities([byId(166), byId(167)], {
+    ...DEFAULT_INNOVATION_GRANT_DIRECTORY_FILTERS, location: "PR", status: "all",
+  }, now);
+  assert.deepEqual(territoryMatches.map((record) => record.id), [166]);
+  assert.match(byId(166).eligibility, /Domestic and foreign.*cannot charge indirect costs/);
+  assert.match(byId(166).geography, /proposed solution must address education in the U.S./);
+  assert.match(byId(167).eligibility, /traditional initial preparation.*alternative certification.*post-baccalaureate/);
+  assert.match(byId(167).applicationAccess, /one proposal per institution.*president or provost.*dean or designated/);
   for (const [id, cutoff] of [
     [166, "2026-12-12T04:59:59Z"],
     [167, "2027-02-01T22:00:00Z"],

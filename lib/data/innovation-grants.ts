@@ -4234,7 +4234,7 @@ innovationGrants.push(
     "locationEligibility": {
       "scope": "institution-only"
     },
-    "costShareRequirement": "The official FAQ specifies cash or in-kind match of 25% for $15,001–$30,000 and 50% for $30,001–$60,000. The 2027 checklist rounds the ranges and overlaps at $30,000.",
+    "costShareRequirement": "The official FAQ specifies a 25% cash or in-kind match for $15,001–$30,000 and 50% for $30,001–$60,000. The 2027 checklist places $30,000 in both bands. If requesting exactly $30,000, confirm the applicable match with your campus grants office before finalizing your budget.",
     "applicationAccess": "SUNY links to its Foundant portal, which requires an account. The application period opens January 1, 2027. The preparation checklist is available now.",
     "deadline": "March 3, 2027",
     "deadlineTimeZone": "Not stated",
@@ -4318,12 +4318,12 @@ innovationGrants.push(
     "fundingType": "cash",
     "announcementWindow": "FY2027 competition posted October 16, 2026",
     "awardAmount": "Up to $500,000 for a project of up to one year.",
-    "eligibility": "Colleges, universities and other organizations with the capacity to conduct scientifically valid research may apply. Projects must address education in the United States.",
+    "eligibility": "Domestic and foreign colleges, universities and other organizations may apply if they can conduct scientifically valid research. Institutions outside the territorial United States cannot charge indirect costs.",
     "whatItFunds": "Development and testing of AI-enabled and other technology-enabled tools that help U.S. pre-K–12 education systems use research evidence in policy and practice.",
-    "geography": "Research relevant to education in the United States",
+    "geography": "Applicants may be based in the U.S., its territories or abroad. The proposed solution must address education in the U.S. and factors its education systems control.",
     "locationEligibility": {
       "scope": "nationwide",
-      "includesTerritories": false
+      "includesTerritories": true
     },
     "costShareRequirement": "No cost sharing or matching required.",
     "applicationAccess": "Use Apply on Grants.gov from the official listing for ED-GRANTS-101526-001. The October 29 letter of intent was optional.",
@@ -4345,7 +4345,7 @@ innovationGrants.push(
     "bestFit": "Higher education research teams with school-system partners that want to develop and test tools for putting research findings into practice.",
     "eligibilityBadge": "Research-capable institutions",
     "inventoryOrigin": "weekly-new",
-    "sourceNotes": "IES RFA and public Simpler.Grants.gov program and application route agree on status, $500,000 cap and December 11 finish. RFA Part I.D.2 makes the letter of intent explicitly optional. Grants.gov public summary says no cost share. Intended awards are up to 12, with possible additional awards if resources permit. There is no current-call pool stated. Projects target pre-K–12, while the RFA expressly names colleges and universities as eligible applicants. Classic Grants.gov responds HTTP 200 through curl, and Simpler.Grants.gov displays the named Apply link and matching RFA.",
+    "sourceNotes": "The RFA lists eligible institutions in Part I.D.3 and separately defines the required U.S. education setting in Part I.C.2. Part III.B.3(a) addresses primary grantees and subawardees outside the territorial United States. The public Grants.gov listing links the RFA and the application.",
     "finalDeadlineAt": "2026-12-12T04:59:59Z"
   }),
   grant({
@@ -4362,7 +4362,7 @@ innovationGrants.push(
     "fundingType": "cash",
     "announcementWindow": "Current call launched November 30, 2026",
     "awardAmount": "$250,000–$400,000 per institution over 12 months, plus dedicated coaching.",
-    "eligibility": "Accredited, degree-granting U.S. colleges and universities that operate an initial elementary teacher preparation program leading to state licensure. Advisory panel affiliates are excluded.",
+    "eligibility": "Accredited, degree-granting U.S. colleges and universities that operate an initial elementary teacher preparation program leading to state licensure. Proposals must focus on traditional initial preparation. Institution-operated alternative certification and post-baccalaureate routes may be included as additional components. Institutions affiliated with advisory panel members are excluded.",
     "whatItFunds": "Redesign of elementary teacher preparation through coursework, clinical experiences, better use of program data or school-district partnerships. Grants include implementation coaching and case study documentation.",
     "geography": "United States",
     "locationEligibility": {
@@ -4370,13 +4370,13 @@ innovationGrants.push(
       "includesTerritories": false
     },
     "costShareRequirement": "Not stated. The application asks applicants to describe other funding or in-kind support committed to the project.",
-    "applicationAccess": "The funder provides the full application questions and submission instructions publicly. Its linked application requires Google sign-in.",
+    "applicationAccess": "Submit one proposal per institution. It may cover multiple programs at that institution. Include a commitment letter signed by the president or provost and by the dean or designated educator-preparation program leader. The funder posts the questions and instructions publicly. The application requires Google sign-in.",
     "deadline": "February 1, 2027 at 5:00 p.m. EST",
     "deadlineTimeZone": "Eastern Standard Time",
     "lastVerified": "Dec 2, 2026",
     "finalDeadlineDate": "2027-02-01",
     "qualifiers": [
-      "Google sign-in required to access the application form."
+      "Applicants agree to the funder’s participation terms, including cooperation with case-study documentation."
     ],
     "recommendationRank": 60,
     "audiences": [
