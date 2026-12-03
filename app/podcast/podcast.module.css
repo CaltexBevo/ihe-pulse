@@ -1,0 +1,122 @@
+.archive {
+  padding-top: clamp(22px, 3vw, 46px);
+}
+
+.archiveHeading h2 { scroll-margin-top: 6rem; }
+
+.pageLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 12px;
+}
+
+.archiveHeading,
+.paging {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.search {
+  display: grid;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding-inline: .7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+.searchField svg {
+  color: var(--text-muted);
+}
+
+.searchField input {
+  width: min(220px, 60vw);
+  height: 42px;
+  background: transparent;
+}
+
+.searchField input::placeholder {
+  color: var(--text-muted);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-block: 15px 10px;
+}
+
+.filter {
+  min-height: 44px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  padding: .35rem .75rem;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: .8rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.filter:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.filter[aria-pressed="true"] {
+  background: var(--brand-grad);
+  color: var(--bg);
+  border-color: transparent;
+}
+
+.resultsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+
+.count {
+  color: var(--text-secondary);
+  font-size: .83rem;
+}
+
+.clear {
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--cyan);
+  font-size: .84rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.filter[aria-disabled="true"] {
+  border-color: var(--border);
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+.paging {
+  justify-content: center;
+  margin-top: 16px;
+}

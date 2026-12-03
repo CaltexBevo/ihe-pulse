@@ -118,7 +118,7 @@ function ArticleParagraph({ text, sourceUrl }: { text: string; sourceUrl?: strin
           rel="noopener noreferrer"
           className={styles.articleLink}
         >
-          {text} <span aria-hidden="true">↗</span>
+          {text}
         </a>
       </p>
     );
@@ -169,7 +169,7 @@ function QuestionsRail({ questions }: { questions: string[] }) {
         ))}
       </ol>
       <a className={styles.allQuestionsLink} href="#questions">
-        View all eight questions <span aria-hidden="true">↓</span>
+        View all eight questions
       </a>
     </aside>
   );
@@ -207,7 +207,7 @@ function SourcesRail({ feature }: { feature: FeaturedCoverage }) {
         {sources.map((source) => (
           <li key={source.url}>
             <a href={source.url} target="_blank" rel="noopener noreferrer" className={styles.articleLink}>
-              {source.label} <span aria-hidden="true">↗</span>
+              {source.label}
             </a>
           </li>
         ))}
@@ -287,12 +287,17 @@ function OfficialFeatureArticle({ feature }: { feature: FeaturedCoverage }) {
           <h1 id="feature-title" className={styles.officialFeatureTitle}>{feature.title}</h1>
           {feature.showPreview && <p className={styles.officialFeaturePreview}>{feature.teaser}</p>}
           <p className={styles.officialFeatureMeta}>
-            <span>{feature.byline}</span>
+            {feature.byline && <span>{feature.byline}</span>}
             <time dateTime={feature.publishedAt}>{feature.publishedLabel}</time>
           </p>
           {feature.audioUrl && (
             <FeatureAudioPlayer audioUrl={feature.audioUrl} audioTitle="the Feature" sourceNote={feature.audioSourceNote} measuredDuration={feature.showPreview ? feature.audioDuration : undefined} />
           )}
+          <nav className={styles.officialReadingLinks} aria-label="In this feature">
+            <a href="#feature-reading">Read the Feature</a>
+            {feature.videoLink && <a href="#watch-video">Teaching video</a>}
+            <a href="#official-feature-sources">Sources</a>
+          </nav>
         </div>
         {feature.imagePath && (
           <figure className={`${styles.officialFeatureArt} ${feature.intactHomepageImage ? styles.naturalFeatureArt : ''}`}>
@@ -310,7 +315,7 @@ function OfficialFeatureArticle({ feature }: { feature: FeaturedCoverage }) {
         )}
       </header>
 
-      <div className={styles.officialArticle}>
+      <div className={styles.officialArticle} id="feature-reading" tabIndex={-1}>
         {feature.sections.map((section, sectionIndex) => (
           <ArticleSection
             key={section.heading ?? `intro-${sectionIndex}`}
@@ -324,7 +329,7 @@ function OfficialFeatureArticle({ feature }: { feature: FeaturedCoverage }) {
           {feature.videoLink && (
             <div className={styles.teachingVideo} id="watch-video">
               <h2>Watch the teaching video</h2>
-              <a href={feature.videoLink.url} target="_blank" rel="noopener noreferrer" className={styles.articleLink}>{feature.videoLink.label} <span aria-hidden="true">↗</span></a>
+              <a href={feature.videoLink.url} target="_blank" rel="noopener noreferrer" className={styles.articleLink}>{feature.videoLink.label}</a>
             </div>
           )}
           <h2 id="official-feature-sources">{feature.sourcesHeading || "Sources"}</h2>
@@ -332,7 +337,7 @@ function OfficialFeatureArticle({ feature }: { feature: FeaturedCoverage }) {
             {(feature.sources ?? [{ label: feature.sourceLabel, url: feature.sourceUrl }]).map((source) => (
               <li key={source.url}>
                 <a href={source.url} target="_blank" rel="noopener noreferrer" className={styles.articleLink}>
-                  {source.label} <span aria-hidden="true">↗</span>
+                  {source.label}
                 </a>
               </li>
             ))}
@@ -340,12 +345,22 @@ function OfficialFeatureArticle({ feature }: { feature: FeaturedCoverage }) {
         </aside>
 
         <div className={styles.articleFooter}>
-          <Link href="/" className={styles.backLink}>
-            <span aria-hidden="true">←</span> Return to the Innovation Pulse
+          <Link href="/innovation-pulse/stories?tab=features" className={styles.backLink}>
+            Browse Original Features
           </Link>
         </div>
       </div>
     </article>
+  );
+}
+
+function FeatureBreadcrumb() {
+  return (
+    <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
+      <Link href="/innovation-pulse/stories">Library</Link>
+      <span aria-hidden="true">/</span>
+      <Link href="/innovation-pulse/stories?tab=features">Original Features</Link>
+    </nav>
   );
 }
 
@@ -361,14 +376,14 @@ export default async function FeaturedCoveragePage({
     notFound();
   }
 
-  if (feature.slug === "the-measure-of-a-man") return <PicardFeatureArticle />;
+  if (feature.slug === "the-measure-of-a-man") return <><FeatureBreadcrumb /><PicardFeatureArticle /></>;
 
   if (feature.presentation === "launch") {
-    return <FeatureLaunchArticle feature={feature} />;
+    return <><FeatureBreadcrumb /><FeatureLaunchArticle feature={feature} /></>;
   }
 
   if (feature.presentation === "official" || (!feature.presentation && feature.eyebrow === "Original Feature")) {
-    return <OfficialFeatureArticle feature={feature} />;
+    return <><FeatureBreadcrumb /><OfficialFeatureArticle feature={feature} /></>;
   }
 
   const questionSection = feature.sections.find((section) => section.heading === QUESTIONS_HEADING);
@@ -377,6 +392,7 @@ export default async function FeaturedCoveragePage({
 
   return (
     <article className={styles.page}>
+      <FeatureBreadcrumb />
       <section
         className={styles.hero}
         aria-labelledby="feature-title"
@@ -392,26 +408,26 @@ export default async function FeaturedCoveragePage({
           <h1 id="feature-title" className={styles.heroTitle}>
             <FeatureTitle title={feature.title} />
           </h1>
+          <div className={styles.heroMeta}>
+            {feature.byline && <span>{feature.byline}</span>}
+            <time dateTime={feature.publishedAt}>{feature.publishedLabel}</time>
+          </div>
+          <a className={styles.heroJump} href="#feature-reading">Read the Feature</a>
         </div>
 
-        <div className={styles.heroArt}>
-          {feature.imagePath && (
+        {feature.imagePath && (
+          <div className={styles.heroArt}>
             <Image
               src={feature.imagePath}
               alt={feature.imageAlt || feature.title}
-              fill
+              width={feature.imageWidth ?? 1671}
+              height={feature.imageHeight ?? 941}
               priority
-              sizes="(max-width: 767px) 100vw, 55vw"
+              sizes="(max-width: 767px) calc(100vw - clamp(2rem, 8vw, 4rem)), (max-width: 1200px) 49vw, 560px"
               className={styles.heroImage}
             />
-          )}
-        </div>
-
-        <div className={styles.heroMeta}>
-          <span>{feature.byline}</span>
-          <span aria-hidden="true" className={styles.metaDot}>•</span>
-          <time dateTime={feature.publishedAt}>{feature.publishedLabel}</time>
-        </div>
+          </div>
+        )}
       </section>
 
       <section className={styles.editorialGrid} aria-label="Feature Coverage article">
@@ -424,7 +440,7 @@ export default async function FeaturedCoveragePage({
           />
         )}
 
-        <div className={styles.articleBody}>
+        <div className={styles.articleBody} id="feature-reading" tabIndex={-1}>
           {feature.sections.map((section, sectionIndex) => (
             <div key={section.heading ?? `intro-${sectionIndex}`}>
               <ArticleSection
@@ -439,7 +455,7 @@ export default async function FeaturedCoveragePage({
                     {(feature.sources ?? [{ label: feature.sourceLabel, url: feature.sourceUrl }]).map((source) => (
                       <li key={source.url}>
                         <a href={source.url} target="_blank" rel="noopener noreferrer" className={styles.articleLink}>
-                          {source.label} <span aria-hidden="true">↗</span>
+                          {source.label}
                         </a>
                       </li>
                     ))}
@@ -450,8 +466,8 @@ export default async function FeaturedCoveragePage({
           ))}
 
           <div className={styles.articleFooter}>
-            <Link href="/" className={styles.backLink}>
-              <span aria-hidden="true">←</span> Return to the Innovation Pulse
+            <Link href="/innovation-pulse/stories?tab=features" className={styles.backLink}>
+              Browse Original Features
             </Link>
           </div>
         </div>

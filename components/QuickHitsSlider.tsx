@@ -111,9 +111,9 @@ export default function QuickHitsSlider({ stories, header, headerAction }: { sto
     <div className={header ? styles.header : undefined}>
     {header}
     <div className={styles.controls} aria-label="Innovation Pulse story navigation">
-      <button type="button" className={styles.arrow} onClick={() => move(true)} disabled={!state.history.length || !!state.pending} data-analytics-action="story_previous" aria-label="Restore previous story" aria-controls="innovation-pulse-stories-track"><span aria-hidden="true">←</span></button>
+      <button type="button" className={styles.arrow} onClick={() => move(true)} disabled={!state.history.length || !!state.pending} data-analytics-action="story_previous" aria-label="Restore previous story" aria-controls="innovation-pulse-stories-track">Previous</button>
       <button type="button" className={styles.pauseButton} disabled={reducedMotion || !canAdvance} onClick={() => { if (!manualPaused) dispatch({ type: 'settle' }); setManualPaused(value => !value); }} data-analytics-action={manualPaused ? 'story_rotation_resume' : 'story_rotation_pause'} aria-pressed={manualPaused || reducedMotion} aria-label={reducedMotion ? 'Automatic rotation disabled for reduced motion' : manualPaused ? 'Resume automatic story rotation' : 'Pause automatic story rotation'} aria-controls="innovation-pulse-stories-track"><span aria-hidden="true">{manualPaused || reducedMotion ? '▶' : 'Ⅱ'}</span><span className={styles.controlText}>{reducedMotion ? 'Manual' : manualPaused ? 'Resume' : 'Pause'}</span></button>
-      <button type="button" className={styles.arrow} onClick={() => move(false)} disabled={!canAdvance || !!state.pending} data-analytics-action="story_next" aria-label="Show next story" aria-controls="innovation-pulse-stories-track"><span aria-hidden="true">→</span></button>
+      <button type="button" className={styles.arrow} onClick={() => move(false)} disabled={!canAdvance || !!state.pending} data-analytics-action="story_next" aria-label="Show next story" aria-controls="innovation-pulse-stories-track">Next</button>
       <span className={styles.range} aria-live={automaticPaused ? 'polite' : 'off'}>Stories {state.visible.map(index => index + 1).join(', ')} of {stories.length}</span>
     </div>
     {headerAction}

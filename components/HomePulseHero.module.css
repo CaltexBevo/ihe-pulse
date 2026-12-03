@@ -691,3 +691,198 @@
   .compact .shareButton { flex:0 0 auto; min-width:70px; margin-left:auto; }
   .compact .platformIcon { flex-shrink:0; }
 }
+
+.studioCover {
+  --studio-audio: #112742;
+  --studio-audio-text: #fcf8ef;
+  --studio-audio-muted: #d1dfef;
+  --studio-wave: #9ccfff;
+  --studio-audio-border: #58718a;
+  margin: 0;
+  border: 0;
+  border-radius: var(--image-radius, 12px);
+  background: var(--studio-audio);
+  box-shadow: none;
+  color: var(--studio-audio-text);
+}
+
+.cornellFrame { position: relative; }
+.cornellCover {
+  position: relative;
+  display: block;
+  min-height: clamp(310px, 26.4vw, 442px);
+  isolation: isolate;
+  overflow: hidden;
+  color: #282421;
+  background: #f1e7d4;
+}
+.cornellCover:hover { color: #282421; }
+.cornellCover:hover h2, .cornellCover:hover h1 { text-decoration: underline; text-underline-offset: .12em; }
+.cornellArtwork { position: absolute; inset: 0; }
+.cornellArtwork img { object-fit: cover; object-position: 61% 46%; }
+.cornellArtwork::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(90deg, #f5ecd7f7 0%, #f5ecd7f0 35%, #f5ecd7e3 49%, #f5ecd7b8 57%, #f5ecd724 67%, transparent 74%);
+}
+.cornellTitle {
+  position: relative;
+  z-index: 1;
+  padding: clamp(22px, 2.35vw, 40px);
+  max-width: 58%;
+}
+.cornellTitle h1, .cornellTitle h2 {
+  margin: clamp(12px, 1.5vw, 24px) 0 12px;
+  color: #282421;
+  font-size: clamp(30px, 4.7cqw, 68px);
+  font-weight: 720;
+  letter-spacing: -.045em;
+  line-height: 1.02;
+}
+.cornellTitle p { color: #37322e; font-size: clamp(.875rem, 1.5cqw, 1.0625rem); line-height: 1.4; }
+.cornellTitle .cornellMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+  font-size: .6875rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+}
+.cornellMeta::before { content: ""; width: 14px; height: 2px; align-self: center; background: #a73c10; }
+.cornellMeta span { font-weight: 600; }
+.cornellSource {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 11px;
+  padding: 6px 8px;
+  border: 1px solid #b3a998;
+  border-radius: 4px;
+  background: #f9f3e6;
+  color: #282421;
+  font-size: .72rem;
+}
+.studioCover .playerPanel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  color: var(--studio-audio-text);
+  background: var(--studio-audio);
+  gap: 0;
+  padding: 10px 15px;
+}
+.studioCover .playerSection { flex: 1 1 100%; padding: 0 0 7px; gap: 12px; }
+.studioCover .playerLabel, .studioCover .timeReadout, .studioCover .showName,
+.studioCover .episodeMeta, .studioCover .readEdition { color: var(--studio-audio-muted); }
+.studioCover .readEdition { min-height: 33px; padding: 0 10px 0 0; border-top: 0; }
+.studioCover .playerLabel { color: var(--studio-audio-text); }
+.studioCover .waveBar { background: var(--studio-wave); opacity: .68; }
+.studioCover .waveBarPlayed, .studioCover .playhead { background: #f2a667; opacity: 1; }
+.studioCover .playButton {
+  width: 44px;
+  height: 44px;
+  color: #20160f;
+  background: #ed6c23;
+  border: 0;
+  box-shadow: none;
+}
+.studioCover .playButton:hover { background: #ff985d; }
+.studioCover .actionPanel {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.studioCover .actionHeading { display: none; }
+.studioCover .platformGrid { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px 9px; }
+.studioCover .platformLink, .studioCover .shareButton {
+  padding: 4px;
+  min-height: 34px;
+  min-width: 34px;
+  border: 0;
+  background: none;
+  color: var(--studio-audio-text);
+}
+.studioCover .platformLink .platformIcon, .studioCover .shareButton .platformIcon { color: inherit; }
+.skipControls { display: flex; gap: 6px; }
+.skipControls button {
+  min-height: 32px;
+  min-width: 40px;
+  border: 1px solid var(--studio-audio-border);
+  border-radius: 5px;
+  color: var(--studio-audio-text);
+  font-size: .73rem;
+}
+.skipControls button:hover, .studioCover .platformLink:hover, .studioCover .shareButton:hover { background: #1d3859; }
+.skipControls button:disabled { opacity: .58; }
+
+@media (max-width: 680px) {
+  .studioCover .readEdition { width: auto; }
+  .studioCover .actionPanel { flex-basis: 100%; justify-content: start; border-top: 1px solid var(--studio-audio-border); }
+  .studioCover .platformGrid { justify-content: start; }
+}
+
+.studioCover .playerSection {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--studio-audio-border);
+}
+.studioCover .playerContent { display: grid; align-items: center; gap: 5px 12px; grid-template-columns: auto minmax(0, 1fr) auto; }
+.studioCover .playerLabel {
+  margin: 0;
+  font: 750 .8rem/1.3 var(--font-sans);
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+.studioCover .playerLabel span { display: block; color: var(--studio-audio-muted); font-weight: 400; font-size: .72rem; }
+.studioCover .waveShell { height: 34px; }
+.studioCover .waveform { inset: 3px 0; }
+.studioCover .timeReadout { font: 400 .72rem/1.3 var(--font-sans); white-space: nowrap; }
+.studioCover .timeReadout span:first-child { color: var(--studio-audio-text); }
+.studioCover .audioMessage { grid-column: 1 / -1; margin: 0; }
+.compact.studioCover .readEdition {
+  margin: 0;
+  min-height: 37px;
+  padding: 0 6px 0 2px;
+  background: transparent;
+  color: var(--studio-audio-text);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.compact.studioCover .readEdition:hover { color: var(--studio-wave); }
+.studioCover .shareButton > span:last-child { color: var(--studio-audio-text); font-size: .75rem; }
+@media (min-width: 681px) {
+  .cornellCover { aspect-ratio: auto; min-height: clamp(310px, 32vw, 500px); }
+}
+@container (max-width: 570px) {
+  .cornellCover { min-height: 0; padding-top: clamp(120px, 37cqw, 205px); }
+  .cornellArtwork { inset: 0 0 auto; height: clamp(168px, 49cqw, 265px); }
+  .cornellArtwork img { object-position: 99% 50%; }
+  .cornellArtwork::after { background: linear-gradient(to bottom, transparent 48%, #f1e7d4 100%); }
+  .cornellSource { top: 8px; right: auto; bottom: auto; left: 8px; }
+  .cornellTitle { max-width: 100%; padding: 14px 17px 19px; }
+  .cornellTitle h1, .cornellTitle h2 { font-size: clamp(26px, 7.65cqw, 39px); margin: 8px 0; }
+  .studioCover .playerSection { grid-template-columns: 44px minmax(0, 1fr); }
+  .studioCover .playerContent { grid-template-columns: minmax(0, 1fr) auto; }
+  .studioCover .playerLabel { grid-column: 1 / -1; }
+  .studioCover .playerLabel span { display: inline; margin-left: 7px; }
+  .studioCover .skipControls { grid-column: 2; }
+}
+@media (max-width: 680px) {
+  .studioCover .playerPanel { padding: 10px 12px 5px; }
+  .studioCover .actionPanel { margin-top: 0; }
+  .studioCover .platformGrid { justify-content: space-between; gap: 2px; }
+  .studioCover .platformLink { flex: 0 0 32px; min-width: 32px; width: 32px; }
+  .studioCover .shareButton { min-width: 58px; }
+}

@@ -87,7 +87,7 @@ export default function EditionListeningHub({ tracks, readHref }: { tracks: [Edi
           id={'listen-tab-'+t.id} aria-selected={i===index} aria-controls="edition-track-panel" tabIndex={i===index?0:-1}
           onClick={()=>select(i)} onKeyDown={keys}>{t.label}<span> · {t.clock}</span></button>)}
       </div>
-      <Link className={styles.read} href={readHref}>Read The Measure of a Man <span aria-hidden="true">→</span></Link>
+      <Link className={styles.read} href={readHref}>Read The Measure of a Man</Link>
     </div>
     <div id="edition-track-panel" role="tabpanel" aria-labelledby={'listen-tab-'+track.id} className={styles.panel}>
       <TrackControls key={track.id} track={track} bindStop={bindStop} playButton={playButton}/>

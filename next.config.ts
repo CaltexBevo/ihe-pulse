@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { posts } from "./lib/data/posts";
 
 const staticTools = [
   { name: 'Does-It-Fit', alias: true, library: 'pdf' },
@@ -120,6 +121,9 @@ const nextConfig: NextConfig = {
   },
   poweredByHeader: false,
   async redirects() {
+    const tinkerLabDetailSlugs = ["wonka-lantern", "chatgpt-pro", ...posts.map(({ slug }) => slug)]
+      .map((slug) => slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("|");
     return [
       {
         source: '/innovation-pulse/story/make-it-so-how-we-made-the-my-voice-at-scale-video',
@@ -163,8 +167,8 @@ const nextConfig: NextConfig = {
       // Require one or more segments — NEVER :slug* here: zero-segment match
       // makes /tinker-lab redirect to itself (infinite 308 loop, site-wide
       // ERR_TOO_MANY_REDIRECTS via footer link prefetch). Fixed 2026-07-15.
-      // The two retired articles must reach their normal route 404 instead.
-      { source: '/tinker-lab/:slug((?!(?:wonka-lantern|chatgpt-pro)/?$).+)', destination: '/tinker-lab', permanent: true },
+      // Published posts reach their detail page. The retired slugs still return 404.
+      { source: `/tinker-lab/:slug((?!(?:${tinkerLabDetailSlugs})/?$).+)`, destination: '/tinker-lab', permanent: true },
     ];
   },
 };

@@ -3,7 +3,10 @@
 import StoryPreviewCard, { GRID_IMAGE_SIZES } from '@/components/StoryPreviewCard';
 import EditionLink from '@/components/EditionLink';
 import Image from 'next/image';
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLibraryBrowsing } from '../stories/useLibraryBrowsing';
+import { librarySearchTerms, matchesLibrarySearch } from '../stories/librarySearch';
+import libraryStyles from '../stories/AllStories.module.css';
 import styles from './archive.module.css';
 import { APPROVED_SEPTEMBER_11_HERO } from '@/components/ApprovedSeptember11HeroArtwork';
 import approvedArtworkStyles from '@/components/ApprovedSeptember11HeroArtwork.module.css';
@@ -12,6 +15,7 @@ import { getCardArtwork } from '@/lib/cardArtwork';
 
 export interface ArchiveEpisodeData {
   date: string;
+  editionNumber?: number;
   audioUrl: string;
   audioDuration: string;
   headline: string;
@@ -28,6 +32,13 @@ interface ArchiveListClientProps {
   episodes: ArchiveEpisodeData[];
 }
 
+function filterEditions(episodes: ArchiveEpisodeData[], query: string) {
+  const issue = /^(?:weekly\s+)?edition\s*#?\s*(\d+)$/i.exec(query.trim());
+  if (issue) return episodes.filter(episode => episode.editionNumber === Number(issue[1]));
+  const terms = librarySearchTerms(query);
+  return episodes.filter(episode => matchesLibrarySearch(terms, episode.searchText));
+}
+
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
   const minutes = Math.floor(seconds / 60);
@@ -35,20 +46,23 @@ function formatTime(seconds: number): string {
   return `${minutes}:${String(remainder).padStart(2, '0')}`;
 }
 
-function Artwork({ episode, priority = false }: { episode: ArchiveEpisodeData; priority?: boolean }) {
+function Artwork({ episode, lead = false }: { episode: ArchiveEpisodeData; lead?: boolean }) {
   const imageUrl = episode.thumbnailUrl || episode.fallbackImage;
   const cardImage = imageUrl ? getCardArtwork(imageUrl) : null;
+  const sizes = lead
+    ? '(max-width: 767px) calc(100vw - clamp(2rem, 8vw, 4rem) - 2px), (max-width: 1200px) calc((100vw - 4rem) * .46), 522px'
+    : GRID_IMAGE_SIZES;
   if (cardImage && cardImage.src !== imageUrl) {
-    return <Image src={cardImage.src} alt={`Edition artwork for ${episode.headline}`} fill sizes={GRID_IMAGE_SIZES} style={{ objectFit: cardImage.fit }} priority={priority} />;
+    return <Image src={cardImage.src} alt={`Edition artwork for ${episode.headline}`} fill sizes={sizes} style={{ objectFit: cardImage.fit }} priority={lead} />;
   }
   if (imageUrl === APPROVED_SEPTEMBER_11_HERO) {
     return <div className={styles.weeklyMaster}><div className={approvedArtworkStyles.artwork}>
-      <Image src={imageUrl} alt={`Edition artwork for ${episode.headline}`} width={1681} height={936} sizes={GRID_IMAGE_SIZES} className={approvedArtworkStyles.image} />
+      <Image src={imageUrl} alt={`Edition artwork for ${episode.headline}`} width={1681} height={936} sizes={sizes} className={approvedArtworkStyles.image} />
     </div></div>;
   }
   if (episode.date === '2026-09-04' && imageUrl?.includes('approved-hero-v4-a-blue')) {
     return <div className={styles.weeklyMaster}><div className={september04Styles.artwork}>
-      <Image src={imageUrl} alt={`Edition artwork for ${episode.headline}`} width={1671} height={941} sizes={GRID_IMAGE_SIZES} className={september04Styles.image} />
+      <Image src={imageUrl} alt={`Edition artwork for ${episode.headline}`} width={1671} height={941} sizes={sizes} className={september04Styles.image} />
     </div></div>;
   }
   if (imageUrl) {
@@ -57,9 +71,9 @@ function Artwork({ episode, priority = false }: { episode: ArchiveEpisodeData; p
         src={imageUrl}
         alt={`Edition artwork for ${episode.headline}`}
         fill
-        sizes={GRID_IMAGE_SIZES}
-        style={{objectFit:cardImage!.fit}}
-        priority={priority}
+        sizes={sizes}
+        style={{ objectFit: cardImage!.fit }}
+        priority={lead}
       />
     );
   }
@@ -74,20 +88,16 @@ function Artwork({ episode, priority = false }: { episode: ArchiveEpisodeData; p
 }
 
 export default function ArchiveListClient({ episodes }: ArchiveListClientProps) {
+  const searchInput = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const activeEpisodeRef = useRef<ArchiveEpisodeData | null>(null);
-  const [query, setQuery] = useState('');
+  const [{ query }, setBrowsing] = useLibraryBrowsing({ query: '' }, 'editions');
   const [activeDate, setActiveDate] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [audioErrorDate, setAudioErrorDate] = useState<string | null>(null);
 
-  const filteredEpisodes = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    if (!normalizedQuery) return episodes;
-    return episodes.filter((episode) => episode.searchText.includes(normalizedQuery));
-  }, [episodes, query]);
+  const filteredEpisodes = useMemo(() => filterEditions(episodes, query), [episodes, query]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -135,21 +145,17 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
-    activeEpisodeRef.current = null;
+    delete audio.dataset.episodeDate;
     setActiveDate(null);
     setCurrentTime(0);
     setDuration(0);
   };
 
   const handleSearchChange = (nextQuery: string) => {
-    const normalizedQuery = nextQuery.trim().toLowerCase();
-    if (normalizedQuery && activeDate) {
-      const activeEpisode = episodes.find((episode) => episode.date === activeDate);
-      if (activeEpisode && !activeEpisode.searchText.includes(normalizedQuery)) {
-        stopActiveAudio();
-      }
+    if (activeDate && !filterEditions(episodes, nextQuery).some(episode => episode.date === activeDate)) {
+      stopActiveAudio();
     }
-    setQuery(nextQuery);
+    setBrowsing({ query: nextQuery });
   };
 
   const toggleEpisode = (episode: ArchiveEpisodeData) => {
@@ -161,17 +167,12 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
         audio.pause();
       } else {
         setAudioErrorDate(null);
-        audio.play().catch((error: DOMException) => {
-          if (error?.name !== 'AbortError' && error?.name !== 'NotAllowedError') {
-            setAudioErrorDate(episode.date);
-          }
-        });
+        playEpisodeAudio(audio, episode.date);
       }
       return;
     }
 
     audio.pause();
-    activeEpisodeRef.current = episode;
     audio.dataset.episodeDate = episode.date;
     audio.src = episode.audioUrl;
     audio.load();
@@ -179,12 +180,16 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
     setCurrentTime(0);
     setDuration(0);
     setAudioErrorDate(null);
+    playEpisodeAudio(audio, episode.date);
+  };
+
+  function playEpisodeAudio(audio: HTMLAudioElement, date: string) {
     audio.play().catch((error: DOMException) => {
-      if (error?.name !== 'AbortError' && error?.name !== 'NotAllowedError') {
-        setAudioErrorDate(episode.date);
+      if (audio.dataset.episodeDate === date && error?.name !== 'AbortError' && error?.name !== 'NotAllowedError') {
+        setAudioErrorDate(date);
       }
     });
-  };
+  }
 
   const seekActiveEpisode = (value: number) => {
     const audio = audioRef.current;
@@ -224,6 +229,7 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
               <path d="m16.5 16.5 4 4" />
             </svg>
             <input
+              ref={searchInput}
               type="search"
               value={query}
               onChange={(event) => handleSearchChange(event.currentTarget.value)}
@@ -232,17 +238,33 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
           </label>
         </div>
 
-        {query.trim() && (
-          <p className={styles.matchCount} aria-live="polite">
-            {matchCount} {matchCount === 1 ? 'edition matches' : 'editions match'} “{query.trim()}”
+        <div className={libraryStyles.resultTools}>
+          <p className={libraryStyles.count} role="status">
+            {matchCount} {matchCount === 1 ? 'edition' : 'editions'}
+            {query.trim() && ` ${matchCount === 1 ? 'matches' : 'match'} “${query.trim()}”`}
           </p>
-        )}
+          {query && (
+            <button type="button" className={libraryStyles.reset} onClick={() => {
+              handleSearchChange('');
+              searchInput.current?.focus();
+            }}>Clear search</button>
+          )}
+        </div>
 
         <div className={styles.cardGrid}>
-          {filteredEpisodes.map((episode) => (
-            <StoryPreviewCard key={episode.date} title={episode.headline} intro={episode.summary}
-              category={'Weekly edition · '+episode.storyCount+' stories'} dateLabel={episode.weekLabel}
-              href={'/innovation-pulse/'+episode.date} artwork={<Artwork episode={episode} />}>
+          {filteredEpisodes.map((episode, index) => {
+            const lead = !query.trim() && index === 0;
+            const edition = episode.editionNumber ? `Weekly Edition ${episode.editionNumber}` : 'Edition';
+            const stories = `${episode.storyCount} ${episode.storyCount === 1 ? 'story' : 'stories'}`;
+            return (
+              <div key={episode.date} className={lead ? styles.leadEdition : undefined}>
+                <StoryPreviewCard
+                  title={episode.headline}
+                  intro={episode.summary}
+                  category={`${edition} · ${stories}`}
+                  href={`/innovation-pulse/${episode.date}`}
+                  artwork={<Artwork episode={episode} lead={lead} />}
+                >
                 <div className={styles.cardActions}>
                   <button
                     type="button"
@@ -269,17 +291,18 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
                       onChange={(event) => seekActiveEpisode(Number(event.currentTarget.value))}
                       aria-label={`Seek through ${episode.headline}`}
                       aria-valuetext={`${formatTime(currentTime)} of ${formatTime(episode.date === '2026-10-02' ? Math.ceil(duration) : duration)}`}
-                      style={{ '--progress': `${(currentTime / duration) * 100}%` } as CSSProperties}
                     />
                     <span>{formatTime(currentTime)} / {formatTime(episode.date === '2026-10-02' ? Math.ceil(duration) : duration)}</span>
                   </div>
                 )}
-            </StoryPreviewCard>
-          ))}
+                </StoryPreviewCard>
+              </div>
+            );
+          })}
         </div>
 
         {matchCount === 0 && (
-          <div className={styles.emptyState}>No editions match “{query.trim()}”.</div>
+          <div className={styles.emptyState}>{query.trim() ? `No editions match “${query.trim()}”.` : 'No editions are available yet.'}</div>
         )}
       </section>
     </>

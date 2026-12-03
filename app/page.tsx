@@ -1,45 +1,48 @@
-import PicardFeatureHero from "@/components/PicardFeatureHero";
-import styles from './homepage/HomepageShell.module.css';
-import HomepageWelcome from "./homepage/HomepageWelcome";
-import MoreStoriesToExplore, { ArchiveStoriesSidebar } from "./homepage/MoreStoriesToExplore";
 import { Suspense } from 'react';
-import HomeEpisodePlayer from "@/components/HomeEpisodePlayer";
-import HomeGrantSpotlight from "@/components/HomeGrantSpotlight";
-import HomepagePulse from "@/app/homepage/HomepagePulse";
-import { getLatestEpisode } from "@/lib/data/innovation-pulse";
-import { formatWeekCovered } from "@/lib/data/innovation-pulse-types";
-import { getHomepageQuickHits } from "@/lib/homepagePulse";
+import HomeEpisodePlayer from '@/components/HomeEpisodePlayer';
+import HomeGrantSpotlight, { HomeGrantTeaser } from '@/components/HomeGrantSpotlight';
+import HomepagePulse from './homepage/HomepagePulse';
+import HomepageWelcome from './homepage/HomepageWelcome';
+import HomepageFeature from './homepage/HomepageFeature';
+import MoreStoriesToExplore, { ArchiveStoriesSidebar } from './homepage/MoreStoriesToExplore';
+import { getLatestEpisode } from '@/lib/data/innovation-pulse';
+import { getHomepageQuickHits } from '@/lib/homepagePulse';
+import styles from './homepage/HomepageShell.module.css';
 
 // Keep Pacific lifecycle labels fresh, matching the grant portal route.
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
 export default function Home() {
-  const pulseEpisode = getLatestEpisode();
-  const heroEpisode = pulseEpisode
-    ? {
-        date: pulseEpisode.date,
-        weeklyHeroImageUrl: pulseEpisode.weeklyHeroImageUrl,
-        audioUrl: pulseEpisode.audioUrl,
-        audioDuration: pulseEpisode.audioDuration,
-        headline: pulseEpisode.deepDive?.title || 'The Innovation Pulse',
-        fallbackArtwork:
-          pulseEpisode.deepDive?.heroImage || pulseEpisode.deepDive?.image || '',
-        storyCount: 1 + getHomepageQuickHits(pulseEpisode).length,
-        weekLabel: formatWeekCovered(pulseEpisode),
-      }
-    : null;
+  const episode = getLatestEpisode();
+  const hero = episode && {
+    date: episode.date,
+    weeklyHeroImageUrl: episode.weeklyHeroImageUrl,
+    audioUrl: episode.audioUrl,
+    audioDuration: episode.audioDuration,
+    headline: episode.deepDive.title,
+    preview: episode.deepDive.preview,
+    fallbackArtwork: episode.deepDive.heroImage || episode.deepDive.image || '',
+    storyCount: 1 + getHomepageQuickHits(episode).length,
+    editionNumber: episode.editionNumber,
+  };
 
   return (
     <div className={styles.homepage} data-homepage>
       <HomepageWelcome />
-      <PicardFeatureHero home />
-      <HomeGrantSpotlight compact />
+      <nav className={styles.sectionLinks} aria-label="On this page">
+        <a href="#latest">Latest stories</a>
+        <a href="#feature">Original Feature</a>
+        <a href="#funding">Find grants</a>
+        <a href="#resources">Tools</a>
+      </nav>
       <div className={styles.leadRow}>
-        {heroEpisode && <HomeEpisodePlayer latestEpisode={heroEpisode} compact />}
-        <Suspense fallback={<ArchiveStoriesSidebar />}><MoreStoriesToExplore /></Suspense>
+        {hero && <div className={styles.leadPlayer}><HomeEpisodePlayer latestEpisode={hero} compact /></div>}
+        <HomepageFeature />
+        <Suspense fallback={<ArchiveStoriesSidebar funding={<HomeGrantTeaser />} />}>
+          <MoreStoriesToExplore funding={<HomeGrantTeaser />} />
+        </Suspense>
       </div>
-
-      <HomepagePulse episode={pulseEpisode} />
+      <HomepagePulse episode={episode} funding={<HomeGrantSpotlight />} />
     </div>
   );
 }

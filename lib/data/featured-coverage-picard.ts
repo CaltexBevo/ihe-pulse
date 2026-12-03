@@ -1,5 +1,7 @@
 import type { FeaturedCoverage } from "./featured-coverage";
 
+export const PICARD_AUDIO_DURATION_SECONDS = 1300.172744;
+
 export const PICARD_FEATURED_COVERAGE: FeaturedCoverage = {
   "slug": "the-measure-of-a-man",
   "eyebrow": "Special Feature",

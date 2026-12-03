@@ -18,7 +18,6 @@ import {
   type KeyboardEvent,
 } from 'react';
 import type { InnovationPulseEpisode } from '@/lib/data/innovation-pulse-types';
-import { formatWeekCovered } from '@/lib/data/innovation-pulse-types';
 import {
   getHomePulseArtwork,
   getPulseEpisodeThumbnail,
@@ -37,10 +36,11 @@ export interface HomePulseHeroViewModel {
   audioUrl: string;
   audioDuration: string;
   headline: string;
+  preview?: string;
   fallbackArtwork: string;
   weeklyHeroImageUrl?: string;
   storyCount: number;
-  weekLabel: string;
+  editionNumber?: number;
 }
 
 export type HomePulseHeroEpisode =
@@ -86,10 +86,11 @@ export default function HomePulseHero({
   const [audioError, setAudioError] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const usesPreparedViewModel = 'weekLabel' in episode;
+  const usesPreparedViewModel = 'headline' in episode;
   const headline = usesPreparedViewModel
     ? episode.headline
     : episode.deepDive?.title || 'The Innovation Pulse';
+  const preview = usesPreparedViewModel ? episode.preview : episode.deepDive?.preview;
   const styledArtwork = getHomePulseArtwork(episode.date);
   const fallbackArtwork = usesPreparedViewModel
     ? episode.fallbackArtwork
@@ -103,9 +104,7 @@ export default function HomePulseHero({
   const storyCount = usesPreparedViewModel
     ? episode.storyCount
     : 1 + getHomepageQuickHits(episode).length;
-  const weekLabel = usesPreparedViewModel
-    ? episode.weekLabel
-    : formatWeekCovered(episode);
+  const editionLabel = episode.editionNumber ? `Edition ${episode.editionNumber}` : '';
   const roundedMinutes = Math.max(1, Math.round(fallbackDuration / 60));
   const supportCopy = getHomePulseSupportCopy(episode.date);
   const usesApprovedCollage = episode.date === '2026-08-28';
@@ -117,6 +116,8 @@ export default function HomePulseHero({
   const usesEdition20Hero = episode.date === '2026-10-09' && Boolean(episode.weeklyHeroImageUrl);
   const edition22ArtworkAlt = "Innovation Pulse Weekly Edition 22. Six stories, one weekly listen. The Measure of a Man, with Picard and Data.";
   const usesEdition22Hero = episode.date === '2026-10-23' && Boolean(episode.weeklyHeroImageUrl);
+  const studioCover = compact && usesEdition22Hero;
+  const Heading = studioCover ? (editionLayout ? 'h1' : 'h2') : 'h2';
   const usesEdition21Hero = episode.date === '2026-10-16' && Boolean(episode.weeklyHeroImageUrl);
   const usesApprovedFullHero = usesEdition22Hero || usesEdition21Hero || usesEdition20Hero || usesEdition19Hero || usesSeptember04Hero || usesSeptember11Hero || usesSeptember18Hero || usesSeptember25Hero;
 
@@ -268,12 +269,26 @@ export default function HomePulseHero({
   };
 
   return (
-    <section className={`${styles.hero} ${compact ? styles.compact : ""}`} aria-labelledby="home-pulse-title">
+    <section className={`${styles.hero} ${compact ? styles.compact : ""} ${studioCover ? styles.studioCover : ""}`} aria-labelledby="home-pulse-title">
       {hasAudio && (
         <audio ref={audioRef} src={episode.audioUrl} preload="metadata" />
       )}
 
-      {compact ? (
+      {studioCover ? (
+        <div className={styles.cornellFrame}>
+          <Link href="/innovation-pulse/story/cornell-puts-students-in-charge-of-questioning-classroom-ai" className={styles.cornellCover} aria-labelledby="home-pulse-title">
+            <div className={styles.cornellArtwork}>
+              <Image src="/images/wavelength/home/cornell-hero.webp" alt="" fill sizes="(max-width: 680px) 96vw, 66vw" priority />
+            </div>
+            <div className={styles.cornellTitle}>
+              <p className={styles.cornellMeta}>Innovation Pulse <span>Edition 22</span></p>
+              <Heading id="home-pulse-title">{headline}</Heading>
+              {preview && <p>{preview}</p>}
+            </div>
+          </Link>
+          <a className={styles.cornellSource} href="https://news.cornell.edu/stories/2026/10/cute-robots-historical-chatbots-ai-classroom-grows-more-sophisticated" target="_blank" rel="noopener noreferrer">Source · Cornell Chronicle</a>
+        </div>
+      ) : compact ? (
         <div className={styles.editionArtwork}>
           <h2 id="home-pulse-title" className="sr-only">This week’s Innovation Pulse</h2>
           <Image src={episode.weeklyHeroImageUrl || styledArtwork || fallbackArtwork} alt={usesEdition22Hero ? edition22ArtworkAlt : "Innovation Pulse weekly artwork, with Dr. Norma Jones."} width={1920} height={863} sizes={artworkSizes} className={styles.completeArtwork} priority />
@@ -375,9 +390,10 @@ export default function HomePulseHero({
 
           <div className={styles.playerContent}>
             <p className={styles.playerLabel}>
-              {!hasAudio ? 'Audio in production' : editionLayout ? 'Play this edition' : usesApprovedFullHero
+              {!hasAudio ? 'Audio in production' : studioCover ? 'Play the edition' : editionLayout ? 'Play this edition' : usesApprovedFullHero
                 ? 'Play this week’s edition'
                 : `Play the ${roundedMinutes}-minute briefing`}
+              {studioCover && <span>Dr. Norma Jones</span>}
             </p>
             <div
               className={styles.waveShell}
@@ -448,18 +464,24 @@ export default function HomePulseHero({
               </p>
             )}
           </div>
+          {studioCover && <div className={styles.skipControls}>
+            <button type="button" disabled={!hasAudio || !totalDuration} onClick={() => seekTo(Math.max(0, currentTime - 15))} aria-label="Go back 15 seconds">−15 s</button>
+            <button type="button" disabled={!hasAudio || !totalDuration} onClick={() => seekTo(Math.min(totalDuration, currentTime + 15))} aria-label="Go forward 15 seconds">+15 s</button>
+          </div>}
         </div>
 
-        {compact && <Link href={`/innovation-pulse/${episode.date}`} className={styles.readEdition}>Read this week&apos;s stories <span aria-hidden="true">→</span></Link>}
+        {compact && <Link href={`/innovation-pulse/${episode.date}`} className={styles.readEdition}>{studioCover ? 'Read Edition 22' : 'Read this week’s stories'}</Link>}
         <aside
           className={styles.actionPanel}
           aria-label="Innovation Pulse listening options"
         >
           <div className={styles.actionHeading}>
-            <p className={styles.showName}>Innovation Pulse{compact ? ` · ${weekLabel}` : ""}</p>
+            <p className={styles.showName}>Innovation Pulse{compact && editionLabel && ` · ${editionLabel}`}</p>
             <p className={styles.episodeMeta}>
-              <span>{compact ? "With Dr. Norma Jones" : weekLabel}</span>
-              <span className={styles.metaDivider} aria-hidden="true" />
+              {(compact || editionLabel) && <>
+                <span>{compact ? "With Dr. Norma Jones" : editionLabel}</span>
+                {episode.audioDuration && <span className={styles.metaDivider} aria-hidden="true" />}
+              </>}
               <span>{episode.audioDuration}</span>
             </p>
           </div>

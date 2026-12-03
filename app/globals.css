@@ -3328,3 +3328,76 @@ summary:focus:not(:focus-visible) {
     background: Canvas;
   }
 }
+
+/* Wavelength preview: common editorial surfaces for the redesigned routes. */
+body:has([data-wavelength]) {
+  --bg: #0c1b2d;
+  --bg-elevated: #102238;
+  --bg-card: #142a43;
+  --bg-card-hover: #1c3755;
+  --surface: #142a43;
+  --surface-1: var(--surface);
+  --surface-2: #223f60;
+  --raised: #19344f;
+  --text: #f5f2ea;
+  --text-secondary: #beccda;
+  --text-muted: #b3c4d3;
+  --text-dim: #99afc3;
+  --border: #364b61;
+  --border-strong: #637a90;
+  --cyan: #91cdf8;
+  --magenta: #e5a070;
+  --purple: #9dbddd;
+  --brand-grad: linear-gradient(110deg,#bae1fb,#83bde8);
+  --wavelength-band: #142a43;
+}
+[data-theme="light"] body:has([data-site-light-background][data-wavelength]) {
+  --bg: #f6f7f7;
+  --bg-elevated: #eef2f5;
+  --bg-card: #fff;
+  --bg-card-hover: #e6eff7;
+  --surface: #edf2f7;
+  --surface-1: var(--surface);
+  --surface-2: #dce7f0;
+  --raised: #fff;
+  --text: #132940;
+  --text-secondary: #43586d;
+  --text-muted: #4f6173;
+  --text-dim: #56677a;
+  --border: #b7c6d3;
+  --border-strong: #8195a6;
+  --cyan: #185681;
+  --magenta: #945022;
+  --purple: #385c82;
+  --brand-grad: linear-gradient(110deg,#123957,#246693);
+  --wavelength-band: #e2edf5;
+}
+
+body:has([data-wavelength]),
+[data-theme="light"] body:has([data-site-light-background][data-wavelength]) {
+  background: var(--bg);
+  color: var(--text);
+  --cyan-soft: color-mix(in srgb, var(--cyan) 12%, transparent);
+  --cyan-dim: color-mix(in srgb, var(--cyan) 18%, transparent);
+  --cyan-strong: color-mix(in srgb, var(--cyan) 35%, transparent);
+}
+body:has([data-wavelength]) nav.glass,
+body:has([data-wavelength]) nav .glass {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+body:has([data-wavelength]) .btn-primary {
+  background: #f29555;
+  color: #152333;
+}
+body:has([data-wavelength]) .btn-primary:hover {
+  background: #ffc293;
+  color: #152333;
+}
+@media (forced-colors: active) {
+  body:has([data-wavelength]),
+  [data-theme="light"] body:has([data-site-light-background][data-wavelength]) {
+    background: Canvas;
+    color: CanvasText;
+  }
+}

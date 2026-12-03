@@ -78,3 +78,42 @@
 @media(min-width:1200px) { .homeNav .homeDesktop { display:flex; } .homeNav .homeMobile,.homeNav .homeDropdown { display:none; } }
 
 @media(max-width:359px) { .homeDropdown .homePlatforms { gap:2px; } }
+
+.menuTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 10px;
+  font-size: .85rem;
+  font-weight: 650;
+  color: var(--text);
+}
+.mobilePanel {
+  max-height: calc(100dvh - 56px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.libraryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 8px 12px 0;
+  padding: 13px 0 4px;
+  border-top: 1px solid var(--border);
+}
+.libraryLinks p {
+  width: 100%;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.libraryLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cyan);
+  font-size: .85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

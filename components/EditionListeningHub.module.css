@@ -31,3 +31,10 @@
 .follow a,.follow button {width:38px;min-height:44px;display:grid;place-items:center;color:var(--text);}
 .follow svg {width:21px;height:21px;}
 @media(max-width:760px){.selection,.panel{padding-left:8px;padding-right:8px;gap:8px;flex-wrap:wrap}.selection{padding-bottom:8px}.tabs{width:100%;gap:0}.tabs button{padding-inline:5px;flex:1}.read{font-size:.84rem}.controls{flex-basis:100%;gap:10px}.play{width:46px;height:46px}.follow{border-left:0;border-top:1px solid var(--border);padding:5px 0 0;width:100%}.follow a,.follow button{width:36px}}
+
+.heading { font: 400 clamp(2.6rem, 5vw, 5.45rem)/.98 var(--font-serif); letter-spacing: -.025em; }
+.hub { border-radius: var(--image-radius, 12px); box-shadow: none; }
+.art { border-radius: var(--image-radius, 12px); }
+.play { background: #ed6c23; color: #20160f; border: 0; cursor: pointer; }
+.play:hover { background: #ff985d; }
+.read { text-decoration: underline; text-underline-offset: .22em; }
