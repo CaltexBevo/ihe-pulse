@@ -14,6 +14,7 @@ export function getLibraryEditions(): ArchiveEpisodeData[] {
   const allEpisodes = getAllEpisodes();
   return allEpisodes.map((episode) => ({
     date: episode.date,
+    editionNumber: episode.editionNumber,
     audioUrl: episode.audioUrl,
     audioDuration: episode.audioDuration,
     headline: episode.deepDive.title,

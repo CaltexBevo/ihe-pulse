@@ -26,6 +26,9 @@ function loadModule(filename, overrides = {}) {
   const loadedModule = { exports: {} };
   const localRequire = (specifier) => {
     if (specifier in overrides) return overrides[specifier];
+    if (specifier.endsWith(".module.css")) {
+      return { __esModule: true, default: new Proxy({}, { get: (_target, key) => String(key) }) };
+    }
     if (specifier.startsWith(".") || specifier.startsWith("@/")) {
       const base = specifier.startsWith("@/")
         ? resolve(root, specifier.slice(2))
@@ -51,7 +54,10 @@ async function renderStory(story) {
     "./StoryPageClient": { __esModule: true, default: () => null },
     "next/image": { __esModule: true, default: ({ src, alt }) => React.createElement("img", { src, alt }) },
     "next/link": { __esModule: true, default: ({ children, ...props }) => React.createElement("a", props, children) },
-    "next/navigation": { notFound: () => { throw new Error("not found"); } },
+    "next/navigation": {
+      notFound: () => { throw new Error("not found"); },
+      redirect: (location) => { throw new Error(`Redirect to ${location}`); },
+    },
   });
   const tree = await page.default({ params: Promise.resolve({ slug: story.slug }) });
   const html = renderToStaticMarkup(tree);
@@ -64,6 +70,10 @@ test("every published story starts with its complete article, without a preview"
   assert.ok(slugs.length > 200, "exercise the full published inventory");
   for (const slug of slugs) {
     const story = data.getStoryBySlug(slug);
+    if (slug === "mark-cuban-puts-learning-at-the-center-of-ais-career-promise") {
+      await assert.rejects(renderStory(story), { message: "Redirect to /feature-coverage/mark-cuban-ai-learning-judgment" });
+      continue;
+    }
     const { paragraphs } = await renderStory(story);
     const body = story.summary.split(/\n\n+/).filter((paragraph) => paragraph.trim());
     const expected = body.map((text) => renderToStaticMarkup(React.createElement("p", null, text)).slice(3, -4));

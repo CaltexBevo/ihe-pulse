@@ -1,20 +1,24 @@
 import Link from 'next/link';
+import styles from './preferences.module.css';
 
 export const metadata = { title: 'Email preferences | Innovating Higher Ed', robots: { index: false, follow: false } };
 
 export default function EmailPreferencesPage() {
-  return <section className="section" style={{ maxWidth: '48rem', margin: '0 auto', padding: '4rem 1.5rem' }}>
-    <h1>Email preferences</h1>
-    <p>Already subscribed? Open an email from Innovating Higher Ed and choose “Update your preferences” in its footer. Mailchimp will email you a secure link to your profile.</p>
-    <p>Choose Innovation Pulse, weekly grant alerts, or both. You can also change your name and grant criteria, or unsubscribe using the link in any email.</p>
-    <p>New subscribers receive a confirmation email first. Confirm your email address to start receiving your selections. Check your spam folder if it has not arrived.</p>
-    <p>Submitting the signup form again does not change an existing subscription. Your secure profile link protects your choices.</p>
+  return <section className={styles.page}>
+    <h1>Email <em>preferences</em></h1>
+    <div className={styles.instructions}>
+      <p>Already subscribed? Open an email from Innovating Higher Ed and choose “Update your preferences” in its footer. Mailchimp will email you a secure link to your profile.</p>
+      <p>Choose Innovation Pulse, weekly grant alerts, or both. You can also change your name and grant criteria, or unsubscribe using the link in any email.</p>
+      <p>New subscribers receive a confirmation email first. Confirm your email address to start receiving your selections. Check your spam folder if it has not arrived.</p>
+      <p>Submitting the signup form again does not change an existing subscription. Your secure profile link protects your choices.</p>
+
+    </div>
 
     <details
       id="grant-filter-guide"
-      className="mt-6 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-4 sm:p-5"
+      className={styles.guide}
     >
-      <summary className="cursor-pointer font-semibold text-[var(--cyan)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cyan)]">
+      <summary className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cyan)]">
         Help updating grant filters
       </summary>
       <div className="mt-4 space-y-4 text-sm leading-6">

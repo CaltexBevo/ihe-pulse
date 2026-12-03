@@ -10,7 +10,7 @@ export default function LibraryView({ stories, editions, tab }: { stories: Libra
     { id: "features", label: "Original Features", href: "/innovation-pulse/stories?tab=features" },
     { id: "editions", label: "Weekly Editions", href: "/innovation-pulse/stories?tab=editions" },
   ];
-  return <div className={styles.page}>
+  return <div className={`${styles.page} ${styles.libraryCardTheme}`}>
     <nav aria-label="Breadcrumb" className={styles.breadcrumb}><Link href="/">Home</Link><span aria-hidden="true">/</span><span>Library</span></nav>
     <header className={styles.intro}><h1>Explore the Library</h1><p>Find ideas, research, and practical examples for higher education.</p></header>
     <nav className={styles.tabs} aria-label="Library collections">
@@ -18,6 +18,6 @@ export default function LibraryView({ stories, editions, tab }: { stories: Libra
     </nav>
     {active === "editions"
       ? <ArchiveListClient episodes={editions} />
-      : <AllStoriesClient key={active} stories={active === "features" ? stories.filter(story => story.href.startsWith("/feature-coverage/")) : stories} embedded />}
+      : <AllStoriesClient key={active} collection={active} stories={active === "features" ? stories.filter(story => story.href.startsWith("/feature-coverage/")) : stories} embedded />}
   </div>;
 }

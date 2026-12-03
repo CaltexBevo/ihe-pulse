@@ -234,15 +234,21 @@ test('negative fixtures fail closed for every required blocker', () => {
 
 test('directory pages use canonical JSON, expose all task filters, and remove misleading labels', () => {
   const listing = fs.readFileSync(path.join(process.cwd(), 'app/ai-directory/page.tsx'), 'utf8');
+  const catalog = fs.readFileSync(path.join(process.cwd(), 'app/ai-directory/DirectoryCatalog.tsx'), 'utf8');
+  const query = fs.readFileSync(path.join(process.cwd(), 'app/ai-directory/directory-query.ts'), 'utf8');
+  const loader = fs.readFileSync(path.join(process.cwd(), 'app/ai-directory/directory-data.ts'), 'utf8');
   const detail = fs.readFileSync(path.join(process.cwd(), 'app/ai-directory/[slug]/page.tsx'), 'utf8');
-  assert.match(listing, /fetch\('\/data\/ai-apps\.json'(?:\)|,\s*\{)/);
-  assert.match(listing, /AI_DIRECTORY_TASKS\.map/);
+  assert.match(loader, /readFileSync\(join\(process\.cwd\(\), 'public\/data\/ai-apps\.json'\)/);
+  assert.match(loader, /assertValidAiDirectoryData\(data\)/);
+  assert.match(listing, /getDirectoryData\(\)/);
+  assert.match(detail, /getDirectoryData\(\)/);
+  assert.match(catalog, /AI_DIRECTORY_TASKS\.map/);
   assert.ok(AI_DIRECTORY_TASKS.includes('Assessment'));
   assert.ok(AI_DIRECTORY_TASKS.includes('Note-Taking'));
-  assert.match(listing, /Recently Reviewed/i);
-  assert.doesNotMatch(listing, /Recently Added/);
-  assert.doesNotMatch(listing, /trending/);
-  assert.doesNotMatch(listing, /\bVerified\b/);
+  assert.match(query, /Recently Reviewed/i);
+  assert.doesNotMatch(query, /Recently Added/);
+  assert.doesNotMatch(catalog, /trending/);
+  assert.doesNotMatch(catalog, /\bVerified\b/);
   assert.doesNotMatch(detail, /\bVerified\b/);
   assert.doesNotMatch(detail, /lastUpdated/);
 });

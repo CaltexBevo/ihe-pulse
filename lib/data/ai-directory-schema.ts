@@ -733,7 +733,9 @@ export function getAiDirectoryReviewLabel(review: Pick<AiDirectoryReview, 'statu
   return 'Review pending';
 }
 
-export function compareAiDirectoryReviewDates(a: AiDirectoryTool, b: AiDirectoryTool): number {
+type ToolDateSortFields = { name: string; review: Pick<AiDirectoryReview, 'reviewedAt' | 'contentUpdatedAt'> };
+
+export function compareAiDirectoryReviewDates(a: ToolDateSortFields, b: ToolDateSortFields): number {
   const aDate = a.review.reviewedAt;
   const bDate = b.review.reviewedAt;
   if (aDate === bDate) return a.name.localeCompare(b.name);
@@ -742,7 +744,7 @@ export function compareAiDirectoryReviewDates(a: AiDirectoryTool, b: AiDirectory
   return bDate.localeCompare(aDate);
 }
 
-export function compareAiDirectoryContentDates(a: AiDirectoryTool, b: AiDirectoryTool): number {
+export function compareAiDirectoryContentDates(a: ToolDateSortFields, b: ToolDateSortFields): number {
   const dateComparison = b.review.contentUpdatedAt.localeCompare(a.review.contentUpdatedAt);
   return dateComparison || a.name.localeCompare(b.name);
 }

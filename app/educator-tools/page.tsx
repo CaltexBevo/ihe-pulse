@@ -1,12 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import PageTransition from '@/components/PageTransition';
+import styles from './educator-tools.module.css';
 import { paletteFor } from '@/lib/palette';
 import {
-  BookOpen,
-  ExternalLink,
-  ArrowRight,
   Sparkles,
   FileText,
   CheckCircle,
@@ -22,6 +19,7 @@ import {
    ============================================ */
 
 interface EducatorTool {
+  id: string;
   title: string;
   description: string;
   features: string[];
@@ -35,6 +33,7 @@ interface EducatorTool {
 const educatorTools: EducatorTool[] = [
   // Innovating Higher Ed / Cyber Doctor tools first
   {
+    id: 'canvas-quiz-builder',
     title: 'Canvas Quiz Builder (QTI Export)',
     description:
       'Build quiz question packages that import directly into Canvas New Quizzes. Paste your questions, choose from five question types — Multiple Choice, True/False, Multiple Answer, Fill in the Blank, and Essay — then export a single QTI 2.1 ZIP file ready for Canvas import. No software to install, no account needed. Everything runs in your browser.',
@@ -45,12 +44,13 @@ const educatorTools: EducatorTool[] = [
       'Set custom point values per question type',
       'No login or install required',
     ],
-    platformUrl: 'https://innovatinghighered.com/QTI-quiz-builder.html',
+    platformUrl: '/QTI-quiz-builder.html',
     cta: 'Launch Quiz Builder',
     icon: ListChecks,
     attribution: 'A Cyber Doctor · Norma Jones Build',
   },
   {
+    id: 'cor-checker',
     title: 'COR Checker',
     description:
       'Analyze your Course Outline of Record against California Title 5 §55001.5(b) IDEAA compliance requirements. Upload your COR as a PDF and get an instant analysis of 8 sections with keyword detection and discipline-specific suggestions.',
@@ -60,13 +60,14 @@ const educatorTools: EducatorTool[] = [
       'Discipline-specific suggestions',
       'No data uploaded (processed locally)',
     ],
-    platformUrl: 'https://innovatinghighered.com/cor-checker.html',
+    platformUrl: '/cor-checker.html',
     cta: 'Launch COR Checker',
     icon: FileText,
     attribution: 'A Cyber Doctor · Norma Jones Build',
   },
   // PlayLab tools
   {
+    id: 'syllabot',
     title: 'Syllabot',
     description:
       'Writing a clear and fair AI policy for your syllabus can be stressful. Syllabot is a guided tool that helps you generate course-ready language in minutes. By answering a short set of questions, you can create a practical, student-friendly policy tailored to your specific course and teaching style.',
@@ -82,6 +83,7 @@ const educatorTools: EducatorTool[] = [
     icon: Shield,
   },
   {
+    id: 'ai-redesign',
     title: 'AI Redesign',
     description:
       'Struggling to create meaningful, AI-resistant assignments? Assessment Design Assistant is a guided tool that helps transform your existing assessments into authentic learning experiences. The tool guides you through a collaborative redesign process, offering research-backed suggestions tailored to your course and learning objectives.',
@@ -97,6 +99,7 @@ const educatorTools: EducatorTool[] = [
     icon: ClipboardCheck,
   },
   {
+    id: 'equigrade-mentor',
     title: 'EquiGrade Mentor',
     description:
       'Grading first-generation students fairly can feel overwhelming. EquiGrade Mentor is your personalized guide to equitable grading. It helps you transform grading practices to empower diverse learners.',
@@ -120,16 +123,17 @@ function ToolCard({ tool, accent }: { tool: EducatorTool; accent: string }) {
   const Icon = tool.icon;
 
   return (
-    <div
-      className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[16px] overflow-hidden transition-all duration-300 hover:border-[var(--border-hover)] hover:-translate-y-[2px] hover:shadow-[0_12px_40px_rgba(0,0,0,0.35)] flex flex-col"
+    <article
+      className={styles.tool}
       style={{ '--tool-accent': accent } as React.CSSProperties}
+      aria-labelledby={tool.id}
     >
       {/* Accent strip at top */}
       <div className="h-[3px]" style={{ background: accent }} />
 
-      <div className="p-6 flex flex-col flex-1">
+      <div className={styles.toolBody}>
         {/* Header: icon + title + platform */}
-        <div className="flex items-start gap-4 mb-4">
+        <div className={styles.toolHeader}>
           <div
             className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
             style={{ background: `color-mix(in srgb, ${accent} 12%, transparent)` }}
@@ -137,9 +141,9 @@ function ToolCard({ tool, accent }: { tool: EducatorTool; accent: string }) {
             <Icon size={24} style={{ color: accent }} />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-[1.2rem] font-bold text-[var(--text)] mb-1">
+            <h2 id={tool.id} className={styles.toolTitle} tabIndex={-1}>
               {tool.title}
-            </h3>
+            </h2>
             {tool.platform && (
               <span className="text-[0.72rem] font-mono text-[var(--text-muted)] uppercase tracking-wider">
                 Built on {tool.platform}
@@ -154,12 +158,12 @@ function ToolCard({ tool, accent }: { tool: EducatorTool; accent: string }) {
         </div>
 
         {/* Description */}
-        <p className="text-[0.88rem] text-[var(--text-secondary)] leading-[1.65] mb-5">
+        <p className={styles.description}>
           {tool.description}
         </p>
 
         {/* Features */}
-        <div className="mb-5 flex-1">
+        <div className={styles.specifications}>
           <div className="text-[0.68rem] font-mono text-[var(--text-muted)] uppercase tracking-wider mb-2">
             Features
           </div>
@@ -182,13 +186,12 @@ function ToolCard({ tool, accent }: { tool: EducatorTool; accent: string }) {
           href={tool.platformUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 w-full py-3 px-5 rounded-[10px] font-semibold text-[0.88rem] text-white transition-all duration-200 hover:opacity-90 bg-gradient-to-r from-[var(--cyan)] to-[var(--magenta)]"
+          className={styles.cta}
         >
           {tool.cta}
-          <ExternalLink size={16} />
         </a>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -198,38 +201,46 @@ function ToolCard({ tool, accent }: { tool: EducatorTool; accent: string }) {
 export default function EducatorToolsPage() {
   return (
     <PageTransition>
-      <div className="px-4 sm:px-6 lg:px-8 py-12">
-        <div className="mx-auto max-w-7xl">
+      <div className={styles.page}>
+        <div className={styles.container}>
 
           {/* ==========================================
               Header
               ========================================== */}
-          <div className="mb-12 text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[var(--cyan)]/20 bg-[var(--cyan)]/[0.04] mb-5">
+          <div className={styles.intro}>
+            <div className={styles.kicker}>
               <GraduationCap size={14} className="text-[var(--cyan)]" />
               <span className="text-[0.78rem] font-semibold text-[var(--cyan)] uppercase tracking-[1.8px]">
                 Educator Tools
               </span>
             </div>
-            <h1 className="text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.1] mb-4 tracking-tight">
+            <h1 className={styles.title}>
               Practical Tools Built by{' '}
-              <span className="bg-gradient-to-r from-[var(--cyan)] to-[var(--magenta)] bg-clip-text text-transparent">
+              <span className={styles.titleAccent}>
                 Educators
               </span>
               , for Educators
             </h1>
-            <p className="text-[1.08rem] text-[var(--text-muted)] max-w-[620px] mx-auto">
+            <p className={styles.deck}>
               These are not just AI tools — they are classroom-tested solutions from your peers. Free, accessible, and built to solve real problems.
             </p>
           </div>
 
+          <nav className={styles.toolLinks} aria-label="Jump to an educator tool">
+            <ul>
+              {educatorTools.map(tool => (
+                <li key={tool.id}><a href={`#${tool.id}`}>{tool.title}</a></li>
+              ))}
+            </ul>
+          </nav>
+
           {/* ==========================================
               Tool Cards Grid (2x2)
               ========================================== */}
-          <section className="mb-16">
-            <div className="grid md:grid-cols-2 gap-6">
+          <section className={styles.toolsSection}>
+            <div className={styles.tools}>
               {educatorTools.map((tool, i) => (
-                <ToolCard key={i} tool={tool} accent={paletteFor(i)} />
+                <ToolCard key={tool.id} tool={tool} accent={paletteFor(i)} />
               ))}
             </div>
           </section>
@@ -238,30 +249,29 @@ export default function EducatorToolsPage() {
               CTA Section
               ========================================== */}
           <section className="mb-4">
-            <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[20px] p-8 sm:p-10 text-center relative overflow-hidden">
+            <div className={styles.contribute}>
               {/* Gradient accent line */}
               <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[var(--cyan)] to-[var(--magenta)]" />
 
               <div className="relative">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-[var(--cyan)] to-[var(--magenta)] mb-5">
-                  <Sparkles size={24} className="text-white" />
+                <div className={styles.contributeIcon}>
+                  <Sparkles size={24} />
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text)] mb-3">
+                <h2 className={styles.contributeTitle}>
                   Built a tool your peers should know about?
                 </h2>
 
-                <p className="text-[var(--text-muted)] max-w-xl mx-auto mb-6 leading-relaxed">
+                <p className={styles.contributeDeck}>
                   Innovating Higher Ed features tools created by the higher education community. If you have built something that helps faculty or students navigate AI, we want to hear from you.
                 </p>
 
-                <Link
-                  href="/be-our-guest"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-[var(--cyan)] to-[var(--magenta)] text-white font-semibold hover:opacity-90 transition-opacity"
+                <a
+                  href="mailto:info@innovatinghighered.com"
+                  className={styles.cta}
                 >
-                  Share Your Tool
-                  <ArrowRight size={18} />
-                </Link>
+                  Email Us About Your Tool
+                </a>
               </div>
             </div>
           </section>

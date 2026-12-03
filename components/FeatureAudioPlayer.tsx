@@ -13,12 +13,14 @@ export default function FeatureAudioPlayer({
   audioTitle,
   sourceNote,
   measuredDuration,
+  initialDurationSeconds = 0,
   compact = false,
 }: {
   audioUrl: string;
   audioTitle: string;
   sourceNote?: { text: string; url?: string };
   measuredDuration?: string;
+  initialDurationSeconds?: number;
   compact?: boolean;
 }) {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -26,7 +28,7 @@ export default function FeatureAudioPlayer({
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
+  const [duration, setDuration] = useState(initialDurationSeconds);
 
   useEffect(() => installExclusiveAudioPlayback(document), []);
 
@@ -77,7 +79,7 @@ export default function FeatureAudioPlayer({
       <audio
         ref={audioRef}
         src={audioUrl}
-        preload="none"
+        preload={initialDurationSeconds > 0 ? 'metadata' : 'none'}
         onTimeUpdate={syncTime}
         onLoadedMetadata={syncDuration}
         onDurationChange={syncDuration}

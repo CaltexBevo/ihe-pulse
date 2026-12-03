@@ -9,16 +9,17 @@ import { PICARD_PEAKS } from '@/lib/picard-waveform';
 import { getHomePulseWaveform } from '@/lib/home-pulse-waveforms';
 import EditionLink from './EditionLink';
 import AllStoriesClient from '@/app/innovation-pulse/stories/AllStoriesClient';
-import { cleanBroadcastScript, formatPulseDate, formatWeekCovered } from '@/lib/data/innovation-pulse';
+import { cleanBroadcastScript } from '@/lib/data/innovation-pulse';
 import type { InnovationPulseEpisode } from '@/lib/data/innovation-pulse-types';
 import { getWeeklyEditionContent } from '@/lib/weeklyEdition';
 import pageStyles from '@/app/innovation-pulse/stories/AllStories.module.css';
 import styles from './WeeklyEditionView.module.css';
 
-export default function WeeklyEditionView({ episode, current = false, previousDate, nextDate }: {
-  episode: InnovationPulseEpisode; current?: boolean; previousDate?: string; nextDate?: string;
+export default function WeeklyEditionView({ episode, current = false, previousEdition, nextEdition }: {
+  episode: InnovationPulseEpisode; current?: boolean; previousEdition?: InnovationPulseEpisode; nextEdition?: InnovationPulseEpisode;
 }) {
   const { lead, feature, promotedFeature, stories, storyCount } = getWeeklyEditionContent(episode);
+  const currentStudio = current && episode.date === '2026-10-23';
   const listeningHub = !current && episode.date === '2026-10-23' && promotedFeature === 'the-measure-of-a-man';
   const picardHref = '/feature-coverage/' + picard.slug;
   const gridStories = listeningHub ? [{
@@ -28,15 +29,30 @@ export default function WeeklyEditionView({ episode, current = false, previousDa
   }, ...stories] : stories;
   const paragraphs = lead.summary.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
   const introduction = feature?.sections[0]?.paragraphs[0] || paragraphs[0];
+  const editionLabel = episode.editionNumber ? `Weekly Edition ${episode.editionNumber}` : 'Edition';
   const image = feature?.imagePath || lead.heroImage || lead.image;
   const sources = feature?.sources ?? (feature ? [{ label: feature.sourceLabel, url: feature.sourceUrl }] : lead.sourceLinks?.length ? lead.sourceLinks : [{ label: lead.source, url: lead.sourceUrl }]);
   const navigation = (<nav className={styles.navigation} aria-label="Edition navigation">
       {current && <EditionLink date={episode.date} />}
-      <Link href="/innovation-pulse/stories">Explore the Library →</Link>
-      <Link href="/innovation-pulse/stories?tab=editions">Weekly Editions →</Link>
+      <Link href="/innovation-pulse/stories">Explore the Library</Link>
+      <Link href="/innovation-pulse/stories?tab=editions">Weekly Editions</Link>
     </nav>);
-  return <div className={listeningHub ? pageStyles.page + " " + hubStyles.conceptPage : pageStyles.page}>
-    {!current && <nav className={pageStyles.breadcrumb} aria-label="Breadcrumb"><Link href="/innovation-pulse">Innovation Pulse</Link><span aria-hidden="true">/</span><time dateTime={episode.date}>{episode.editionNumber ? formatWeekCovered(episode) : formatPulseDate(episode.date)}</time></nav>}
+  const contents = (gridStories.length > 0 || episode.broadcastScript) && (
+    <nav className={styles.contents} aria-label="In this edition">
+      {gridStories.length > 0 && <a href="#edition-stories">Stories in this edition</a>}
+      {episode.broadcastScript && <a href="#edition-transcript">Broadcast transcript</a>}
+    </nav>
+  );
+  return <div className={`${pageStyles.page} ${styles.editionPage} ${listeningHub ? hubStyles.conceptPage : ""}`}>
+    {!current && <nav className={pageStyles.breadcrumb} aria-label="Breadcrumb"><Link href="/innovation-pulse">Innovation Pulse</Link><span aria-hidden="true">/</span><span aria-current="page">{editionLabel}</span></nav>}
+    {currentStudio && <header className={styles.currentIntro}>
+      <div><p className={styles.label}>Innovation Pulse</p><h1>Innovation Pulse <em>Weekly Edition {episode.editionNumber}.</em></h1></div>
+      <nav className={styles.currentLinks} aria-label="Explore Innovation Pulse">
+        <Link href="/innovation-pulse/stories">All stories</Link>
+        <Link href="/innovation-pulse/stories?tab=features">Original Features</Link>
+        <Link href="/innovation-pulse/archive">Weekly editions</Link>
+      </nav>
+    </header>}
     {listeningHub ? <div className={hubStyles.shell}>
       <h1 className={hubStyles.heading}>Innovation Pulse Weekly Edition 22</h1>
       <EditionListeningHub readHref={picardHref} tracks={[
@@ -49,15 +65,16 @@ export default function WeeklyEditionView({ episode, current = false, previousDa
       ]}/>
     </div> : <HomeEpisodePlayer latestEpisode={{
       date: episode.date, audioUrl: episode.audioUrl, audioDuration: episode.audioDuration,
-      headline: lead.title, fallbackArtwork: lead.heroImage || lead.image || '',
-      weeklyHeroImageUrl: episode.weeklyHeroImageUrl, storyCount, weekLabel: formatWeekCovered(episode),
-    }} editionLayout />}
+      headline: lead.title, preview: lead.preview, fallbackArtwork: lead.heroImage || lead.image || '',
+      weeklyHeroImageUrl: episode.weeklyHeroImageUrl, storyCount, editionNumber: episode.editionNumber,
+    }} editionLayout={!currentStudio} compact={currentStudio} />}
     {!listeningHub && promotedFeature === 'the-measure-of-a-man' && <PicardFeatureHero home />}
+    {contents}
     {!listeningHub && navigation}
     {!promotedFeature && <article className={styles.article} aria-labelledby="edition-lead-title">
       <p className={styles.label}>{feature ? feature.eyebrow : 'Lead Story'}</p>
       <h2 id="edition-lead-title">{feature?.title || lead.title}</h2>
-      <p className={styles.meta}>{feature?.byline || lead.source} · <time dateTime={episode.date}>{episode.editionNumber ? formatWeekCovered(episode) : formatPulseDate(episode.date)}</time></p>
+      <p className={styles.meta}>{feature?.byline || lead.source}</p>
       <p>{introduction}</p>
       <details className={styles.disclosure}>
         <summary>{feature ? 'Read Full Feature' : 'Read Full Story'}</summary>
@@ -77,24 +94,33 @@ export default function WeeklyEditionView({ episode, current = false, previousDa
           </>}
           <h3>{feature ? 'Sources and further reading' : 'Original reporting'}</h3>
           <ul>{sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul>
-          {feature && <p><Link href={'/feature-coverage/' + feature.slug}>Open the Feature page →</Link></p>}
+          {feature && <p><Link href={'/feature-coverage/' + feature.slug}>Open the Feature page</Link></p>}
         </div>
       </details>
     </article>}
-    {gridStories.length > 0 && <section className={pageStyles.currentStories} aria-labelledby="edition-stories-title">
+    {gridStories.length > 0 && <section id="edition-stories" className={`${pageStyles.currentStories} ${styles.stories}`} aria-labelledby="edition-stories-title">
       <h2 id="edition-stories-title">Stories in this edition</h2>
       <p className={styles.meta}>{listeningHub ? `${storyCount} edition stories + 1 Special Feature` : <>{storyCount} stories in this edition{!promotedFeature && `, including the ${feature ? 'Feature' : 'lead story'} above`}.</>}</p>
       <AllStoriesClient headingLevel={3} stories={gridStories} embedded editionOrder={listeningHub} />
     </section>}
     {listeningHub && navigation}
-    {episode.broadcastScript && <section className={styles.transcript} aria-label="Edition transcript"><details className={styles.disclosure}>
+    {episode.broadcastScript && <section id="edition-transcript" className={styles.transcript} aria-label="Edition transcript"><details className={styles.disclosure}>
       <summary>Read the full broadcast transcript</summary>
       <div className={styles.body}>{cleanBroadcastScript(episode.broadcastScript).map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div>
     </details></section>}
-    <nav className={styles.previous} aria-label="Adjacent editions">
-      {previousDate && <Link href={'/innovation-pulse/' + previousDate}>← Previous edition · {formatPulseDate(previousDate)}</Link>}
-      {nextDate && <Link href={'/innovation-pulse/' + nextDate}>Next edition · {formatPulseDate(nextDate)} →</Link>}
-    </nav>
+    {(previousEdition || nextEdition) && <nav className={styles.adjacentEditions} aria-label="Adjacent editions">
+      {[previousEdition, nextEdition].map((adjacent, index) => adjacent && (
+        <Link key={adjacent.date} href={'/innovation-pulse/' + adjacent.date}>
+          {adjacent.weeklyHeroImageUrl && <span className={styles.adjacentCover}>
+            <Image src={adjacent.weeklyHeroImageUrl} alt="" fill sizes="96px" />
+          </span>}
+          <span>
+            <small>{index === 0 ? 'Previous edition' : 'Next edition'}{adjacent.editionNumber && ` · ${adjacent.editionNumber}`}</small>
+            <strong>{adjacent.deepDive.title}</strong>
+          </span>
+        </Link>
+      ))}
+    </nav>}
     <p className={styles.meta}>The Innovation Pulse is produced using A.I. voice technology with editorial oversight by the Innovating Higher Ed team.</p>
   </div>;
 }

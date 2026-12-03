@@ -115,7 +115,7 @@ async function mount({ readiness = false, hostname = 'www.innovatinghighered.com
   await new Promise((resolve) => setImmediate(resolve));
   render();
   return { all, find, render, change, choice, submit, analytics, payloads,
-    open() { find((node) => node.type === 'button' && node.props.children?.[0] === 'Sign me up ').props.onClick({ currentTarget: { focus() {} } }); render(); },
+    open() { find((node) => node.type === 'button' && node.props['data-analytics-action'] === 'newsletter_open').props.onClick({ currentTarget: { focus() {} } }); render(); },
     identity() { change('firstName', 'Test'); change('lastName', 'Reader'); change('email', 'reader@example.invalid'); },
     token() {
       find((node) => node.type === 'challenge-fixture').props.onTokenChange('offline-token'); render();
@@ -134,12 +134,12 @@ for (const readiness of [false, 'unavailable', true]) {
     assert.equal(fields.length, 4);
     fields[0].props.onChange(['faculty-researcher']); view.render();
     assert.deepEqual(view.find((node) => node.type?.name === 'Checklist' && node.props.field.key === 'roles').props.value, ['faculty-researcher']);
-    const final = view.find((node) => node.type === 'button' && node.props.children?.[0] === 'Start my weekly matches');
+    const final = view.find((node) => node.type === 'button' && node.props.children === 'Start my weekly matches');
     assert.equal(final.props.disabled, true);
     assert.equal(final.props.onClick, undefined);
     assert.deepEqual(view.counts(), { posts: 0, consumed: 0 });
     assert.deepEqual(view.analytics, []);
-    view.find((node) => node.type === 'button' && node.props.children?.[1] === ' Back').props.onClick(); view.render();
+    view.find((node) => node.type === 'button' && node.props.children === 'Back').props.onClick(); view.render();
     assert.equal(view.find((node) => node.props.name === 'firstName').props.value, 'Test');
     await view.submit();
     assert.deepEqual(view.find((node) => node.type?.name === 'Checklist' && node.props.field.key === 'roles').props.value, ['faculty-researcher']);

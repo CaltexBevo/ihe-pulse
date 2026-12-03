@@ -1,0 +1,87 @@
+.page {
+  width: min(100% - clamp(32px, 7vw, 100px), 1140px);
+  margin-inline: auto;
+  padding-block: clamp(35px, 6vw, 92px) clamp(60px, 8vw, 118px);
+}
+
+.header {
+  margin-bottom: clamp(30px, 5vw, 72px);
+  max-width: 780px;
+}
+
+.header h1 {
+  font-size: clamp(44px, 7vw, 98px);
+  font-weight: 640;
+  line-height: .94;
+  letter-spacing: -.065em;
+}
+
+.header em {
+  color: var(--cyan);
+  font: italic 400 1em/1 var(--font-serif);
+  letter-spacing: -.035em;
+}
+
+.header p {
+  max-width: 55ch;
+  margin-top: 17px;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.inquiries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 26px clamp(24px, 5vw, 75px);
+}
+
+.inquiries section {
+  border-top: 3px solid var(--cyan);
+  padding-top: 19px;
+}
+
+.inquiries h2 {
+  margin-bottom: 13px;
+  font: 400 clamp(28px, 4vw, 44px)/1.05 var(--font-serif);
+}
+
+.inquiries p,
+.note {
+  max-width: 63ch;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.inquiries p + p {
+  margin-top: 9px;
+}
+
+.inquiries a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--cyan);
+  font-weight: 680;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.note {
+  margin-top: clamp(28px, 5vw, 64px);
+  padding: 17px 21px;
+  background: var(--wavelength-band, var(--surface));
+  overflow-wrap: anywhere;
+}
+
+.note p + p {
+  margin-top: 9px;
+}
+
+@media (max-width: 660px) {
+  .inquiries {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

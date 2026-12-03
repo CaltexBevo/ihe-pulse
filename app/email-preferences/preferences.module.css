@@ -1,0 +1,82 @@
+.page {
+  width: min(100% - clamp(32px, 7vw, 100px), 1020px);
+  margin-inline: auto;
+  padding-block: clamp(36px, 6vw, 85px) clamp(58px, 8vw, 110px);
+}
+
+.page h1 {
+  margin-bottom: clamp(23px, 4vw, 45px);
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(43px, 7vw, 90px);
+  font-weight: 640;
+  line-height: .95;
+  letter-spacing: -.06em;
+}
+
+.page h1 em {
+  color: var(--cyan);
+  font: italic 400 1em/.95 var(--font-serif);
+  letter-spacing: -.035em;
+}
+
+.instructions {
+  max-width: 70ch;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.instructions p + p {
+  margin-top: 12px;
+}
+
+.guide {
+  max-width: 760px;
+  margin-top: 26px;
+  scroll-margin-top: 88px;
+  padding-inline: clamp(13px, 4vw, 25px);
+  border-top: 2px solid var(--cyan);
+  background: var(--wavelength-band, var(--surface));
+}
+
+.guide summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 680;
+  list-style: none;
+}
+
+.guide summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide summary::after {
+  content: "Show" / "";
+  color: var(--cyan);
+  font-size: .8em;
+}
+
+.guide[open] summary::after {
+  content: "Hide" / "";
+}
+
+.guide > div {
+  padding-bottom: 20px;
+  margin-top: 1px;
+  color: var(--text-secondary);
+}
+
+.page a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
