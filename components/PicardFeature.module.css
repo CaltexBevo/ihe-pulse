@@ -37,7 +37,7 @@
 .page .art { border-radius: var(--image-radius); box-shadow: none; }
 .page .subtitle { margin-bottom: 14px; font-size: clamp(1rem, 1.9vw, 1.35rem); }
 .page .listen, .page .read { border-radius: 999px; }
-.page .readingProgress { top: 0; }
+.page .readingProgress { top: var(--site-header-offset, 0px); }
 .page .readingProgress span { background: var(--cyan); }
 
 .page .mission > div {

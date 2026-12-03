@@ -1,6 +1,6 @@
 .page {
   --prompt-gutter: clamp(16px, 4.5vw, 64px);
-  --prompt-primary-nav-edge: 0px;
+  --prompt-primary-nav-edge: var(--site-header-offset, 0px);
   --prompt-outline-height: 57px;
   --prompt-outline-offset: calc(var(--prompt-primary-nav-edge) + var(--prompt-outline-height) + 18px);
   width: min(calc(100% - 2 * var(--prompt-gutter)), 1180px);
