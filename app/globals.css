@@ -596,7 +596,7 @@ summary:focus:not(:focus-visible) {
     inset-block-start: 0;
   }
 
-  :where(#main-content, main [id], main :focus, footer :focus) {
+  :where(#main-content, #main-content > *, main [id], main :focus, footer :focus) {
     scroll-margin-block-start: var(--site-header-offset);
   }
 }
