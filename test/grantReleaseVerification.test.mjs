@@ -4,13 +4,24 @@ import { verifyGrantHtml, verifyGrantRelease } from "../scripts/verify-grant-rel
 
 const expected = { date: "2026-09-28", verification: "2026-09-28", discovery: "2026-09-28", funding: 125124990, total: 56, open: 40 };
 const html = '<p>Last updated <time data-grant-updated="true" dateTime="2026-09-28">Sep 28, 2026</time></p><b>$125,124,990</b><p>56<!-- --> grants &amp; support programs</p><p>40 currently open</p><p>Latest inventory check Sep 28, 2026 · Full discovery search Sep 28, 2026</p>';
-const page = (url, status = 200) => Object.defineProperty(new Response(html, { status }), "url", { value: String(url) });
+const homepage = html.replace("<p>40 currently open</p>", '<aside aria-label="Grant Portal availability"><a href="/innovation-grants/directory?status=active"><b>40</b> open opportunities</a></aside>');
+const markupFor = route => route === "/" ? homepage : html;
+const page = (url, status = 200) => Object.defineProperty(new Response(markupFor(new URL(url).pathname), { status }), "url", { value: String(url) });
 
 test("release verification accepts published expected content on all three surfaces", async () => {
   const seen = [];
   const result = await verifyGrantRelease(expected, async url => { seen.push(url.pathname); return page(url); });
   assert.equal(result.success, true);
   assert.deepEqual(seen, ["/", "/innovation-grants", "/innovation-grants/directory"]);
+});
+test("homepage open count must exactly match the Grant Portal availability aside", () => {
+  assert.deepEqual(verifyGrantHtml(homepage, expected, "/"), []);
+  const staleAside = homepage.replace("<b>40</b>", "<b>140</b>");
+  assert.ok(verifyGrantHtml(staleAside, expected, "/").includes("Open count mismatch"));
+  assert.ok(verifyGrantHtml(html + "<p>40 open opportunities</p>", expected, "/").includes("Open count mismatch"));
+  assert.ok(verifyGrantHtml(staleAside + "<p>40 open opportunities</p>", expected, "/").includes("Open count mismatch"));
+  assert.ok(verifyGrantHtml(homepage, expected, "/innovation-grants").includes("Open count mismatch"));
+  assert.ok(verifyGrantHtml(html.replace("40 currently open", "140 currently open"), expected, "/innovation-grants").includes("Open count mismatch"));
 });
 test("stale production and correct data hidden in scripts cannot pass", () => {
   const stale = html.replaceAll("2026-09-28", "2026-09-27").replace("$125,124,990", "$94,224,990");
@@ -42,7 +53,7 @@ test("a redirect to the wrong page fails even when its content matches", async (
   assert.ok(result.results[2].failures.includes("Unexpected final destination after redirect"));
 });
 test("recent rendered browser evidence verifies client-rendered pages, with live HTTP checks", async () => {
-  const receipt = { pages: ["/", "/innovation-grants", "/innovation-grants/directory"].map(route => ({ route, url: new URL(route, "https://www.innovatinghighered.com").href, capturedAt: new Date().toISOString(), visible: true, html })) };
+  const receipt = { pages: ["/", "/innovation-grants", "/innovation-grants/directory"].map(route => ({ route, url: new URL(route, "https://www.innovatinghighered.com").href, capturedAt: new Date().toISOString(), visible: true, html: markupFor(route) })) };
   const shell = url => Object.defineProperty(new Response("<html><body></body></html>"), "url", { value: String(url) });
   assert.equal((await verifyGrantRelease(expected, shell, receipt)).success, true);
   receipt.pages[1].capturedAt = "2026-01-01T00:00:00Z";
