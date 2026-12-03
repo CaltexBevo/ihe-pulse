@@ -10,6 +10,7 @@ const { filterInnovationGrantOpportunities, DEFAULT_INNOVATION_GRANT_DIRECTORY_F
 const records = getPublicInnovationGrants().filter((record) => record.id < 125);
 const rit = records.find(({ id }) => id === 123);
 const triC = records.find(({ id }) => id === 105);
+const hsi = records.find(({ id }) => id === 108);
 
 test("verified Eastern cutoff closes RIT at the actual instant throughout public caller paths", () => {
   assert.equal(rit.finalDeadlineAt, "2026-10-13T03:59:00Z");
@@ -24,10 +25,10 @@ test("verified Eastern cutoff closes RIT at the actual instant throughout public
     assert.equal(getInnovationGrantFundingSnapshot(records, asOf).openOpportunityCount, closed ? 44 : 45);
     const active = filterInnovationGrantOpportunities(records, DEFAULT_INNOVATION_GRANT_DIRECTORY_FILTERS, asOf);
     assert.equal(active.some(({ id }) => id === 123), !closed);
-    assert.equal(getInnovationGrantNextDeadlineAt(records, now), closed ? undefined : rit.finalDeadlineAt);
+    assert.equal(getInnovationGrantNextDeadlineAt(records, now), closed ? hsi.finalDeadlineAt : rit.finalDeadlineAt);
   }
   assert.equal(getInnovationGrantLifecycle(triC, getInnovationGrantPacificAsOfDate(new Date("2026-10-13T07:00:00Z"))), "closed");
-  assert.deepEqual(records.filter(record => record.finalDeadlineAt).map(record => record.id), [123]);
+  assert.deepEqual(records.filter(record => record.finalDeadlineAt).map(record => record.id), [108, 123]);
 });
 
 test("renderers preserve real instant and schedule exact-cutoff refresh on all three surfaces", () => {

@@ -3,10 +3,14 @@ import { readFileSync } from "node:fs";
 
 const routes = ["/", "/innovation-grants", "/innovation-grants/directory"];
 
+function visibleText(markup) {
+  return markup.replace(/<!--.*?-->/gs, "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+}
+
 export function verifyGrantHtml(html, expected, route) {
   // Ignore scripts so serialized future data cannot masquerade as visible publication.
-  const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
-  const text = markup.replace(/<!--.*?-->/gs, "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  const markup = html.replace(/<!--.*?-->/gs, "").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
+  const text = visibleText(markup);
   const times = [...markup.matchAll(/<time\b([^>]*)>([\s\S]*?)<\/time>/gi)];
   const updated = times.find(([, attrs]) => /\bdata-grant-updated(?:\s|=|$)/.test(attrs));
   const failures = [];
@@ -17,7 +21,13 @@ export function verifyGrantHtml(html, expected, route) {
   if (route !== "/innovation-grants/directory") {
     if (!text.includes(`$${Number(expected.funding).toLocaleString("en-US")}`)) failures.push("Funding total mismatch");
     if (!text.includes(`${expected.total} grants & support programs`)) failures.push("Inventory count mismatch");
-    if (!text.includes(`${expected.open} currently open`)) failures.push("Open count mismatch");
+    if (route === "/") {
+      const availability = markup.match(/<aside\b[^>]*\saria-label=(["'])Grant Portal availability\1[^>]*>([\s\S]*?)<\/aside>/i);
+      const availabilityText = availability ? visibleText(availability[2]) : "";
+      if (!` ${availabilityText} `.includes(` ${expected.open} open opportunities `)) failures.push("Open count mismatch");
+    } else if (!` ${text} `.includes(` ${expected.open} currently open `)) {
+      failures.push("Open count mismatch");
+    }
   }
   if (route !== "/") {
     for (const [key, label] of [["verification", "Latest inventory check"], ["discovery", "Full discovery search"]]) {
