@@ -25,13 +25,13 @@ type Draft = Record<number, string>;
 export function CopyPromptButton({
   text,
   label,
-  ariaLabel,
+  labelContext,
   className,
   disabled = false,
 }: {
   text: string;
   label: string;
-  ariaLabel: string;
+  labelContext?: string;
   className: string;
   disabled?: boolean;
 }) {
@@ -64,7 +64,7 @@ export function CopyPromptButton({
         data-analytics-action="prompt_copy"
         type="button"
         onClick={handleCopy}
-        aria-label={ariaLabel}
+        aria-label={status !== "copied" && labelContext ? `${label} ${labelContext}` : undefined}
         className={className}
         disabled={disabled}
       >
@@ -291,7 +291,7 @@ function PromptSheet({ prompt, featured, draft, onDraftChange, onShowCatalogue }
         ))}
       </dl>
       <div className={styles.copyRow}>
-        <CopyPromptButton text={prompt.prompt} label="Copy prompt" ariaLabel={`Copy ${prompt.title} prompt`} className={styles.primaryButton} />
+        <CopyPromptButton text={prompt.prompt} label="Copy prompt" labelContext={`for ${prompt.title}`} className={styles.primaryButton} />
         <button type="button" className={styles.backToList} onClick={onShowCatalogue}>Back to prompt list</button>
       </div>
       <details className={styles.disclosure}>
@@ -360,7 +360,6 @@ function PromptEditor({ prompt, draft, onDraftChange }: {
         <CopyPromptButton
           text={customizedPrompt}
           label="Copy customized prompt"
-          ariaLabel="Copy customized prompt"
           className={styles.primaryButton}
           disabled={!hasDraft}
         />

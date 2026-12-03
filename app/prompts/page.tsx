@@ -41,7 +41,7 @@ export default function PromptsPage() {
           <CopyPromptButton
             text={featuredPrompt.prompt}
             label="Copy prompt"
-            ariaLabel="Copy featured prompt to clipboard"
+            labelContext="from the featured template"
             className={styles.primaryButton}
           />
         </div>

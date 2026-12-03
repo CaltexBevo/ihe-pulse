@@ -264,7 +264,7 @@ function TechniqueCard({ technique }: { technique: (typeof coreTechniques)[numbe
               <CopyPromptButton
                 text={visiblePrompt}
                 label="Copy"
-                ariaLabel={`Copy ${technique.name} example ${index + 1}`}
+                labelContext={`example ${index + 1} for ${technique.name}`}
                 className={styles.secondaryButton}
               />
             </div>

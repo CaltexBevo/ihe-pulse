@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Search } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { EditorialArtwork } from "@/components/EditorialAudio";
 import type { Episode } from "@/lib/data/episodes";
 import editorial from "@/components/editorial-audio.module.css";
@@ -46,6 +46,8 @@ function searchWords(value: string) {
 
 export default function PodcastArchive({ episodes }: { episodes: ArchiveEpisode[] }) {
   const searchInput = useRef<HTMLInputElement>(null);
+  const results = useRef<HTMLDivElement>(null);
+  const firstNewIndex = useRef<number | null>(null);
   const [state, setState] = useLibraryBrowsing(defaults, "podcast");
   const { query, visibleCount } = state;
   const selectedFilter = filters.includes(state.selectedFilter) ? state.selectedFilter : defaults.selectedFilter;
@@ -62,6 +64,13 @@ export default function PodcastArchive({ episodes }: { episodes: ArchiveEpisode[
   const visibleEpisodes = matches.slice(0, visibleCount);
   const finished = visibleEpisodes.length === matches.length;
   const loadMoreLabel = finished ? "All matching editions shown" : "Load more editions";
+
+  useEffect(() => {
+    const index = firstNewIndex.current;
+    if (index === null) return;
+    firstNewIndex.current = null;
+    results.current?.querySelectorAll<HTMLAnchorElement>(":scope > a")[index]?.focus();
+  }, [visibleCount]);
 
   return (
     <section className={styles.archive} aria-labelledby="podcast-archive-heading">
@@ -113,7 +122,7 @@ export default function PodcastArchive({ episodes }: { episodes: ArchiveEpisode[
         )}
       </div>
       {visibleEpisodes.length > 0 && (
-        <div className={editorial.grid} id="podcast-results">
+        <div ref={results} className={editorial.grid} id="podcast-results">
           {visibleEpisodes.map((episode) => (
             <Link
               href={`/podcast/${episode.slug}`}
@@ -147,7 +156,9 @@ export default function PodcastArchive({ episodes }: { episodes: ArchiveEpisode[
             aria-controls="podcast-results"
             aria-disabled={finished}
             onClick={() => {
-              if (!finished) setState({ ...state, visibleCount: Math.min(visibleCount + PAGE_SIZE, matches.length) });
+              if (finished) return;
+              firstNewIndex.current = visibleEpisodes.length;
+              setState({ ...state, visibleCount: Math.min(visibleCount + PAGE_SIZE, matches.length) });
             }}
           >
             {loadMoreLabel}
