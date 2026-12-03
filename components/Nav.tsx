@@ -43,13 +43,18 @@ export default function Nav() {
   return (
     <nav
       aria-label="Primary navigation"
+      onBlur={event => {
+        if (mobileMenuOpen && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          setMobileMenuOpen(false);
+        }
+      }}
       onKeyDown={event => {
         if (event.key === "Escape" && mobileMenuOpen) {
           setMobileMenuOpen(false);
           menuButton.current?.focus();
         }
       }}
-      className={`sticky top-0 z-[100] border-b border-[var(--border)] glass ${isHomepage ? styles.homeNav : ""}`}
+      className={`border-b border-[var(--border)] glass ${isHomepage ? styles.homeNav : ""}`}
     >
       <div className="flex items-center h-14 px-[var(--px)] max-w-[var(--max-w)] mx-auto">
         {/* Brand Logo with hover glow */}

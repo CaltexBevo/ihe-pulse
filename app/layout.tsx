@@ -96,7 +96,7 @@ export default function RootLayout({
           <a href="#main-content" className="skip-nav">
             Skip to main content
           </a>
-          <header>
+          <header className="site-header">
             <Nav />
           </header>
           <main id="main-content" className="min-h-screen">{children}</main>
