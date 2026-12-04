@@ -152,6 +152,11 @@ const LOCATION_ELIGIBILITY_BY_ID: Readonly<Record<number, InnovationGrantLocatio
   166: nationwide(true),
   167: nationwide(),
   168: { scope: "institution-only" },
+  169: { scope: "regional", jurisdictions: ["CA", "IL", "MN", "OR", "TX", "WA"] },
+  170: nationwide(),
+  171: { scope: "institution-only" },
+  172: { scope: "institution-only" },
+  173: { scope: "state-or-territory", jurisdictions: ["CT"] },
 };
 
 export function getPublicInnovationGrants(): InnovationGrantOpportunity[] {
