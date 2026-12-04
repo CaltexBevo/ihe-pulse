@@ -4517,7 +4517,7 @@ innovationGrants.push(
       "scope": "nationwide",
       "includesTerritories": false
     },
-    "applicationAccess": "Register or sign in to the foundation’s SmartSimple system to submit a letter of inquiry. For an Officers’ grant, obtain your institution’s signature before submission and include a budget, budget justification and the institution’s IRS tax-exempt determination letter. Major grant applicants can submit their initial letter of inquiry without those items or institutional sign-off.",
+    "applicationAccess": "Register or sign in to the foundation’s SmartSimple system to submit a letter of inquiry. Follow the guide’s application checklist for both tracks. For an Officers’ grant, obtain your institution’s signature before submission and include a full budget, budget justification, the organization’s most recent audited financial statement and its IRS tax-exempt determination letter. Major grant applicants can submit their initial letter of inquiry without those items or institutional sign-off.",
     "deadline": "January 6, 2027 at 3:00 p.m. EST",
     "deadlineTimeZone": "Eastern Standard Time",
     "finalDeadlineDate": "2027-01-06",
@@ -4621,7 +4621,7 @@ innovationGrants.push(
   grant({
     "portalAddedDate": "2026-12-04",
     "fundingType": "cash",
-    "costShareRequirement": "No matching funds required. Applicants must attest that they are receiving no compensation for the proposed work, including a grant, release time or sabbatical. Related funding may support complementary work.",
+    "costShareRequirement": "Required match not stated. Providing information about institutional commitments or matches is optional. Applicants must attest that they are receiving no compensation for the proposed work, including a grant, release time or sabbatical. Related funding may support complementary work.",
     "lastVerified": "Dec 4, 2026",
     "qualifiers": [],
     "scopeDisposition": "included",
