@@ -1608,6 +1608,12 @@ test("December 4 discovery projects current inventory, scoped geography and veri
   }
 
   const byId = (id) => records.find((record) => record.id === id);
+  assert.equal(byId(169).eligibilityBadge, "Organizations serving an eligible state or California segment");
+  assert.match(byId(170).applicationAccess, /Officers’ grant, obtain your institution’s signature before submission/);
+  assert.match(byId(170).applicationAccess, /Major grant applicants.*initial letter of inquiry without those items or institutional sign-off/);
+  assert.match(byId(173).eligibility, /permission from their institution.*teach.*calendar year 2027.*Review grants are exempt/);
+  assert.match(byId(173).costShareRequirement, /no compensation for the proposed work.*release time or sabbatical.*complementary work/);
+  assert.equal(classifyInnovationGrantCostShare(byId(173)), "not-required");
   for (const [id, deadline] of [
     [169, "2027-01-16T01:00:00Z"],
     [170, "2027-01-06T20:00:00Z"],

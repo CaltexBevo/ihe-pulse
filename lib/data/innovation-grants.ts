@@ -4489,7 +4489,7 @@ innovationGrants.push(
       "community-college-innovation"
     ],
     "bestFit": "College systems, public agencies and nonprofit conveners looking for support to keep student resource navigators connected across campuses.",
-    "eligibilityBadge": "Organizations serving six eligible states",
+    "eligibilityBadge": "Organizations serving an eligible state or California segment",
     "sourceNotes": "Urban Institute administers the grant, which is funded in part by the Annie E. Casey Foundation. Both current requests specify fixed-amount grant awards through subaward agreements, a 15% indirect-cost cap, and a February 2027 through September 2028 expected grant period. The aggregate award pool is not stated. California and five-state RFA links are listed separately on the project page."
   }),
   grant({
@@ -4517,7 +4517,7 @@ innovationGrants.push(
       "scope": "nationwide",
       "includesTerritories": false
     },
-    "applicationAccess": "Register or sign in to the foundation’s SmartSimple system to submit a letter of inquiry. The public application guide lists what to include.",
+    "applicationAccess": "Register or sign in to the foundation’s SmartSimple system to submit a letter of inquiry. For an Officers’ grant, obtain your institution’s signature before submission and include a budget, budget justification and the institution’s IRS tax-exempt determination letter. Major grant applicants can submit their initial letter of inquiry without those items or institutional sign-off.",
     "deadline": "January 6, 2027 at 3:00 p.m. EST",
     "deadlineTimeZone": "Eastern Standard Time",
     "finalDeadlineDate": "2027-01-06",
@@ -4621,7 +4621,7 @@ innovationGrants.push(
   grant({
     "portalAddedDate": "2026-12-04",
     "fundingType": "cash",
-    "costShareRequirement": "Not stated. Related funding must complement the proposed work without duplicating payment for it.",
+    "costShareRequirement": "No matching funds required. Applicants must attest that they are receiving no compensation for the proposed work, including a grant, release time or sabbatical. Related funding may support complementary work.",
     "lastVerified": "Dec 4, 2026",
     "qualifiers": [],
     "scopeDisposition": "included",
@@ -4635,7 +4635,7 @@ innovationGrants.push(
     "announcementWindow": "The 2027 call is open. The funder does not state an opening date.",
     "announcedDate": "2027 call",
     "awardAmount": "$500 for review, $1,500 for adoption, and $2,000 for supplemental materials. Impact awards vary by scope and budget.",
-    "eligibility": "Faculty from Connecticut higher education institutions. Librarians and academic support staff may join as co-applicants. Projects target high-impact courses and must demonstrate potential direct materials savings for students.",
+    "eligibility": "Faculty from Connecticut higher education institutions. Librarians and academic support staff may join as co-applicants. Applicants must have permission from their institution and teach the course with open educational resources during calendar year 2027. Review grants are exempt from the teaching requirement. Projects target high-impact courses and must show potential materials savings for students.",
     "whatItFunds": "Review or adoption of open educational resources, development of supplemental materials, and larger collaborative OER projects.",
     "geography": "Connecticut higher education institutions",
     "locationEligibility": {
@@ -4662,7 +4662,7 @@ innovationGrants.push(
     ],
     "bestFit": "Connecticut faculty assessing an open replacement for a costly course resource or developing materials that make an existing open resource easier to teach with.",
     "eligibilityBadge": "Connecticut higher education faculty",
-    "sourceNotes": "The official overview and current named SmarterSelect application agree on the December 11 date. The portal specifies 11:59 p.m. EST, requires an applicant account to start, and publicly previews questions. The application exempts review grants from teaching the course during the award period. Award sizes and variable Impact budgets are separate from past cumulative state funding. No official current-call cash pool is stated.",
+    "sourceNotes": "The official overview and current named SmarterSelect application agree on the December 11 date. The portal specifies 11:59 p.m. EST, requires an applicant account to start, and publicly previews questions. Award sizes and variable Impact budgets are separate from past cumulative state funding. No official current-call cash pool is stated.",
     "finalDeadlineAt": "2026-12-12T04:59:00Z"
   }),
 );
