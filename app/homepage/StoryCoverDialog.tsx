@@ -75,7 +75,7 @@ export default function StoryCoverDialog({ covers }: { covers: StoryCover[] }) {
   return (
     <>
       <button ref={triggerRef} type="button" className={styles.trigger} aria-haspopup="dialog" aria-controls={dialogId} onClick={openReader}>
-        Browse by cover <Eye size={13} aria-hidden="true" />
+        Browse stories <Eye size={13} aria-hidden="true" />
       </button>
       <dialog
         ref={dialogRef}
@@ -96,8 +96,8 @@ export default function StoryCoverDialog({ covers }: { covers: StoryCover[] }) {
         }}
       >
         <div className={styles.heading}>
-          <h2 id={headingId}>Browse by cover</h2>
-          <button type="button" className={styles.close} aria-label="Close covers" onClick={closeReader}>
+          <h2 id={headingId}>Browse stories</h2>
+          <button type="button" className={styles.close} aria-label="Close story browser" onClick={closeReader}>
             <X size={18} aria-hidden="true" />
           </button>
         </div>
@@ -115,11 +115,11 @@ export default function StoryCoverDialog({ covers }: { covers: StoryCover[] }) {
           </div>
         </div>
         <div className={styles.pager}>
-          <button type="button" aria-label="Previous cover" onClick={() => changeCover(-1)}>Previous</button>
+          <button type="button" aria-label="Previous story" onClick={() => changeCover(-1)}>Previous</button>
           <span role="status">
-            Cover {index + 1} of {covers.length}<span className="sr-only">. {cover.title}</span>
+            Story {index + 1} of {covers.length}<span className="sr-only">. {cover.title}</span>
           </span>
-          <button type="button" aria-label="Next cover" onClick={() => changeCover(1)}>Next</button>
+          <button type="button" aria-label="Next story" onClick={() => changeCover(1)}>Next</button>
         </div>
       </dialog>
     </>

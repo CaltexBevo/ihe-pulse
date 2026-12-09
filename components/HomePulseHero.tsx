@@ -481,7 +481,7 @@ export default function HomePulseHero({
         </div>
 
         {compact && <Link href={`/innovation-pulse/${episode.date}`} className={styles.readEdition}>{usesEdition23Hero ? 'Read Edition 23' : studioCover ? 'Read Edition 22' : 'Read this week’s stories'}</Link>}
-        {compact && usesEdition23Hero && <a href="#story-covers" className={styles.readEdition}>View all 14 story images</a>}
+        {compact && usesEdition23Hero && <a href="#story-covers" className={styles.readEdition}>View all 14 stories</a>}
         <aside
           className={styles.actionPanel}
           aria-label="Innovation Pulse listening options"

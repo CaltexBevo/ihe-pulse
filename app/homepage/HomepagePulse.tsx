@@ -99,7 +99,7 @@ export default function HomepagePulse({ episode, funding }: HomepagePulseProps) 
           </div>
           <div className={styles.sectionLinks}>
             <Link href={`/innovation-pulse/${episode.date}`}>{episode.broadcastStoryCount ? `Read all ${previews.length} stories` : 'Read the full edition'}</Link>
-            {episode.broadcastStoryCount && <a href="#story-covers">See all {previews.length} covers</a>}
+            {episode.broadcastStoryCount && <a href="#story-covers">View all {previews.length} stories</a>}
             <Link href="/innovation-pulse/stories?tab=editions">Weekly editions</Link>
           </div>
         </header>
