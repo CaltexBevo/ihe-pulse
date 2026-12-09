@@ -159,7 +159,7 @@ const LOCATION_ELIGIBILITY_BY_ID: Readonly<Record<number, InnovationGrantLocatio
   173: { scope: "state-or-territory", jurisdictions: ["CT"] },
   174: { scope: "institution-only" },
   175: { scope: "institution-only" },
-  176: { scope: "regional", jurisdictions: ["TN"] },
+  176: { scope: "institution-only" },
   177: { scope: "institution-only" },
   178: { scope: "institution-only" },
   179: { scope: "institution-only" },

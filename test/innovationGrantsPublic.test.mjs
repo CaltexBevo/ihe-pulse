@@ -1693,7 +1693,7 @@ test("December 9 discovery binds new listings, funder cutoffs and the current fu
   assert.match(tulane.awardAmount, /\$500.*reimbursement/);
   for (const [id, deadline] of [
     [175, "2027-01-29T23:00:00Z"],
-    [176, "2027-03-02T05:59:00Z"],
+    [176, "2027-03-02T06:00:00Z"],
     [179, "2027-01-23T05:59:00Z"],
     [181, "2027-01-06T20:00:00Z"],
   ]) {
@@ -1713,5 +1713,5 @@ test("December 9 discovery binds new listings, funder cutoffs and the current fu
   const tennesseeResults = filterInnovationGrantOpportunities(additions, {
     ...DEFAULT_INNOVATION_GRANT_DIRECTORY_FILTERS, location: "TN", status: "all",
   }, asOf);
-  assert.deepEqual(tennesseeResults.map(({ id }) => id), [176, 181]);
+  assert.deepEqual(tennesseeResults.map(({ id }) => id), [181]);
 });

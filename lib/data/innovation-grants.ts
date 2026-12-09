@@ -4776,17 +4776,14 @@ innovationGrants.push(
     "whatItFunds": "Reimbursement for approved costs to plan, pilot or expand approaches that advance student success and workforce development, including evidence building and shared learning across the system.",
     "geography": "Tennessee Board of Regents colleges, Tennessee, United States",
     "locationEligibility": {
-      "scope": "regional",
-      "jurisdictions": [
-        "TN"
-      ]
+      "scope": "institution-only"
     },
     "costShareRequirement": "Not stated.",
     "applicationAccess": "Open the FY 2027–28 opportunity in the funder’s Submittable portal. Applicants sign in or create an account to submit.",
     "deadline": "March 1, 2027 at 11:59 p.m. Central Time",
     "deadlineTimeZone": "Central Time",
     "finalDeadlineDate": "2027-03-01",
-    "finalDeadlineAt": "2027-03-02T05:59:00Z",
+    "finalDeadlineAt": "2027-03-02T06:00:00Z",
     "recommendationRank": 69,
     "audiences": [
       "community-colleges"
@@ -4960,7 +4957,7 @@ innovationGrants.push(
     "announcedDate": "Not stated",
     "announcementWindow": "The 2027 RFP and linked submission form are available.",
     "awardAmount": "$5,000–$15,000 per award.",
-    "eligibility": "Duke regular-rank faculty in eligible schools or academic units. School of Medicine principal investigators must hold a basic-science or other eligible academic-unit appointment. Eligible clinical faculty may partner as co-investigators. Unit-leader support is required.",
+    "eligibility": "Duke regular-rank faculty in eligible schools or academic units. School of Medicine principal investigators must hold a basic-science or other eligible academic-unit appointment. Clinical faculty may partner as co-investigators. Faculty must be in good standing when they apply and throughout the project. A letter from the unit leader is required. School of Medicine clinical faculty with an eligible secondary affiliation must also provide a letter from that unit.",
     "whatItFunds": "Faculty-led workshops, resources, events and other approaches to strengthen academic community, engagement and the faculty experience across or within academic units.",
     "geography": "Duke University, North Carolina, United States",
     "applicationAccess": "Use the Office for Faculty Advancement’s Kuali submission form. Duke NetID sign-in is required.",
