@@ -663,8 +663,8 @@
 :global([data-homepage]) .compact { margin-top:0; }
 
 :global([data-homepage]) .compact { border-color:var(--home-outline); }
-.compact .readEdition { background:var(--home-button); color:var(--home-ink); }
-.compact .readEdition:hover { background:var(--home-button-hover); }
+.compact .readEdition { background:var(--home-button); color:var(--home-button-ink, var(--home-ink)); }
+.compact .readEdition:hover { background:var(--home-button-hover, var(--home-button)); }
 .compact .readEdition:focus-visible { outline-color:var(--home-link); }
 .compact .playButton { border-color:var(--home-accent); }
 .compact .playerLabel,.compact .showName,.compact .episodeMeta span:last-child { color:var(--home-link); }
