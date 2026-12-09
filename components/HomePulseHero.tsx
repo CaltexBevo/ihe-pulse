@@ -296,7 +296,7 @@ export default function HomePulseHero({
         <div className={styles.editionArtwork}>
           {editionLayout ? <h1 id="home-pulse-title" className="sr-only">Innovation Pulse Weekly Edition 23</h1> :
             <h2 id="home-pulse-title" className="sr-only">Innovation Pulse Weekly Edition 23</h2>}
-          <Image src={episode.weeklyHeroImageUrl!} alt="What educators are trying, what researchers are finding, and where AI fits. Seven stories, one weekly listen with Dr. Norma Jones." width={1600} height={960} sizes={artworkSizes} className={styles.completeArtwork} priority />
+          <Image src={episode.weeklyHeroImageUrl!} alt="What educators are trying, what researchers are finding, and where AI fits. 7 stories with Dr. Norma Jones" width={1600} height={960} sizes={artworkSizes} className={styles.completeArtwork} priority />
         </div>
       ) : compact ? (
         <div className={styles.editionArtwork}>
