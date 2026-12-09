@@ -1,7 +1,6 @@
 "use client";
 
-// Working share bar: copy link, X, LinkedIn, email.
-// Replaces the four dead <button> placeholders on story pages (UX audit, item c2).
+// Story sharing via copy link, X and email.
 
 import { useState } from "react";
 
@@ -68,22 +67,6 @@ export default function ShareBar({ url, title }: ShareBarProps) {
       >
         <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
           <path d="M4 4l6.5 8L4 20h2l5.5-6.5L16 20h4l-6.8-8.5L19.5 4H18l-5 6L9 4H4z" />
-        </svg>
-      </a>
-
-      {/* LinkedIn */}
-      <a
-        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Share on LinkedIn"
-        title="Share on LinkedIn"
-        className={buttonClass}
-      >
-        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
-          <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
-          <rect x="2" y="9" width="4" height="12" />
-          <circle cx="4" cy="4" r="2" />
         </svg>
       </a>
 
