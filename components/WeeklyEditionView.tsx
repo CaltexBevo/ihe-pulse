@@ -9,7 +9,7 @@ import { PICARD_PEAKS } from '@/lib/picard-waveform';
 import { getHomePulseWaveform } from '@/lib/home-pulse-waveforms';
 import EditionLink from './EditionLink';
 import AllStoriesClient from '@/app/innovation-pulse/stories/AllStoriesClient';
-import { cleanBroadcastScript } from '@/lib/data/innovation-pulse';
+import { cleanBroadcastScript, getStorySlug } from '@/lib/data/innovation-pulse';
 import type { InnovationPulseEpisode } from '@/lib/data/innovation-pulse-types';
 import { getWeeklyEditionContent } from '@/lib/weeklyEdition';
 import pageStyles from '@/app/innovation-pulse/stories/AllStories.module.css';
@@ -65,8 +65,8 @@ export default function WeeklyEditionView({ episode, current = false, previousEd
       ]}/>
     </div> : <HomeEpisodePlayer latestEpisode={{
       date: episode.date, audioUrl: episode.audioUrl, audioDuration: episode.audioDuration,
-      headline: lead.title, preview: lead.preview, fallbackArtwork: lead.heroImage || lead.image || '',
-      weeklyHeroImageUrl: episode.weeklyHeroImageUrl, storyCount, editionNumber: episode.editionNumber,
+      headline: episode.broadcastStoryCount ? episode.editorialHook : lead.title, preview: lead.preview, fallbackArtwork: lead.heroImage || lead.image || '',
+      weeklyHeroImageUrl: episode.weeklyHeroImageUrl, storyCount: episode.broadcastStoryCount ?? storyCount, editionNumber: episode.editionNumber,
     }} editionLayout={!currentStudio} compact={currentStudio} />}
     {!listeningHub && promotedFeature === 'the-measure-of-a-man' && <PicardFeatureHero home />}
     {contents}
@@ -79,7 +79,7 @@ export default function WeeklyEditionView({ episode, current = false, previousEd
       <details className={styles.disclosure}>
         <summary>{feature ? 'Read Full Feature' : 'Read Full Story'}</summary>
         <div className={styles.body}>
-          {image && <Image src={image} alt={feature?.imageAlt || lead.title} width={feature?.imageWidth || 1672} height={feature?.imageHeight || 941} sizes="(max-width: 900px) 100vw, 900px" className={styles.art} />}
+          {image && <Image src={image} alt={feature?.imageAlt || lead.imageAlt || lead.title} width={feature?.imageWidth || (episode.broadcastStoryCount ? 1200 : 1672)} height={feature?.imageHeight || (episode.broadcastStoryCount ? 800 : 941)} sizes="(max-width: 900px) 100vw, 900px" className={styles.art} />}
           {feature ? feature.sections.map((section, index) => <section key={index}>
             {section.heading && <h3>{section.heading}</h3>}
             {(index === 0 ? section.paragraphs.slice(1) : section.paragraphs).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
@@ -95,13 +95,14 @@ export default function WeeklyEditionView({ episode, current = false, previousEd
           <h3>{feature ? 'Sources and further reading' : 'Original reporting'}</h3>
           <ul>{sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul>
           {feature && <p><Link href={'/feature-coverage/' + feature.slug}>Open the Feature page</Link></p>}
+          {episode.broadcastStoryCount && <p><Link href={'/innovation-pulse/story/' + getStorySlug(lead)}>Open the article page</Link></p>}
         </div>
       </details>
     </article>}
     {gridStories.length > 0 && <section id="edition-stories" className={`${pageStyles.currentStories} ${styles.stories}`} aria-labelledby="edition-stories-title">
       <h2 id="edition-stories-title">Stories in this edition</h2>
-      <p className={styles.meta}>{listeningHub ? `${storyCount} edition stories + 1 Special Feature` : <>{storyCount} stories in this edition{!promotedFeature && `, including the ${feature ? 'Feature' : 'lead story'} above`}.</>}</p>
-      <AllStoriesClient headingLevel={3} stories={gridStories} embedded editionOrder={listeningHub} />
+      <p className={styles.meta}>{episode.broadcastStoryCount ? `${episode.broadcastStoryCount} broadcast stories · ${storyCount - episode.broadcastStoryCount} web-only stories` : listeningHub ? `${storyCount} edition stories + 1 Special Feature` : <>{storyCount} stories in this edition{!promotedFeature && `, including the ${feature ? 'Feature' : 'lead story'} above`}.</>}</p>
+      <AllStoriesClient headingLevel={3} stories={gridStories} embedded editionOrder={listeningHub || Boolean(episode.broadcastStoryCount)} />
     </section>}
     {listeningHub && navigation}
     {episode.broadcastScript && <section id="edition-transcript" className={styles.transcript} aria-label="Edition transcript"><details className={styles.disclosure}>

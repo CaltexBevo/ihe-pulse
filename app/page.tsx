@@ -19,10 +19,10 @@ export default function Home() {
     weeklyHeroImageUrl: episode.weeklyHeroImageUrl,
     audioUrl: episode.audioUrl,
     audioDuration: episode.audioDuration,
-    headline: episode.deepDive.title,
+    headline: episode.broadcastStoryCount ? episode.editorialHook : episode.deepDive.title,
     preview: episode.deepDive.preview,
     fallbackArtwork: episode.deepDive.heroImage || episode.deepDive.image || '',
-    storyCount: 1 + getHomepageQuickHits(episode).length,
+    storyCount: episode.broadcastStoryCount ?? (1 + getHomepageQuickHits(episode).length),
     editionNumber: episode.editionNumber,
   };
 
@@ -38,8 +38,8 @@ export default function Home() {
       <div className={styles.leadRow}>
         {hero && <div className={styles.leadPlayer}><HomeEpisodePlayer latestEpisode={hero} compact /></div>}
         <HomepageFeature />
-        <Suspense fallback={<ArchiveStoriesSidebar funding={<HomeGrantTeaser />} />}>
-          <MoreStoriesToExplore funding={<HomeGrantTeaser />} />
+        <Suspense fallback={<ArchiveStoriesSidebar episode={episode} funding={<HomeGrantTeaser />} />}>
+          <MoreStoriesToExplore episode={episode} funding={<HomeGrantTeaser />} />
         </Suspense>
       </div>
       <HomepagePulse episode={episode} funding={<HomeGrantSpotlight />} />

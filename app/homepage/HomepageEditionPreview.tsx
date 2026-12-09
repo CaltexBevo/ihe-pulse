@@ -16,7 +16,10 @@ export type EditionPreview = {
   source?: { label: string; href: string };
 };
 
-export default function HomepageEditionPreview({ stories }: { stories: EditionPreview[] }) {
+export default function HomepageEditionPreview({ stories, positionByControls = false }: {
+  stories: EditionPreview[];
+  positionByControls?: boolean;
+}) {
   const [index, setIndex] = useState(0);
   const [rotate, setRotate] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -79,7 +82,7 @@ export default function HomepageEditionPreview({ stories }: { stories: EditionPr
         <article id="homepage-edition-preview" className={styles.preview} aria-live={rotate && !reduceMotion ? 'off' : 'polite'} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
           {story.image && <Image src={story.image} alt={story.imageAlt || ""} width={1000} height={666} sizes="(max-width: 680px) 96vw, (max-width: 1600px) 49vw, 725px" />}
           <div className={styles.previewCopy}>
-            <p className={styles.previewMeta}><b>{story.category}</b><span>{index + 1} / {count}</span></p>
+            <p className={styles.previewMeta}><b>{story.category}</b>{!positionByControls && <span>{index + 1} / {count}</span>}</p>
             <h3 ref={previewHeading} tabIndex={-1}><Link href={story.href}>{story.title}</Link></h3>
             <p>{story.summary}</p>
             {story.byline && <p>{story.byline}</p>}
@@ -93,6 +96,7 @@ export default function HomepageEditionPreview({ stories }: { stories: EditionPr
           <button type="button" aria-controls="homepage-edition-preview" data-analytics-action="story_previous" onClick={() => select(index - 1)}>Previous</button>
           <button type="button" aria-controls="homepage-edition-preview" data-analytics-action="story_next" onClick={() => select(index + 1)}>Next</button>
           {!reduceMotion && <button ref={rotationControl} type="button" aria-pressed={rotate} aria-controls="homepage-edition-preview" data-analytics-action={rotate ? 'story_rotation_pause' : 'story_rotation_resume'} onClick={() => setRotate(value => !value)}>{rotate ? 'Stop rotating previews' : 'Rotate previews'}</button>}
+          {positionByControls && <span className={styles.previewPosition}>{index + 1} of {count}</span>}
         </div>}
       </div>
       <div className={styles.index}>

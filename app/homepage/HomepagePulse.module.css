@@ -29,6 +29,7 @@
 .previewCopy h3 { font-family: var(--font-editorial); font-size: clamp(2rem, 3vw, 3.4rem); line-height: 1.02; }
 .previewLinks { display: flex; flex-wrap: wrap; gap: 10px 18px; }
 .previewControls { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.previewPosition { align-self: center; margin-inline-start: 9px; color: var(--home-muted); font-size: .77rem; }
 .previewControls button {
   min-height: 43px;
   border: 1px solid var(--home-rule);

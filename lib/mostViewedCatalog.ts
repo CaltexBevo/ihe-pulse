@@ -1,5 +1,5 @@
 import 'server-only';
-import { generateSlug, getAllEpisodes } from './data/innovation-pulse';
+import { getStorySlug, getAllEpisodes } from './data/innovation-pulse';
 import { FEATURED_COVERAGE } from './data/featured-coverage';
 import type { RankedArticle } from './mostViewedRanking';
 
@@ -9,7 +9,7 @@ export function getRankingArticleCatalog(): RankedArticle[] {
   const stories = new Map<string, RankedArticle>();
   for (const episode of getAllEpisodes()) {
     for (const story of [episode.deepDive, ...episode.quickHits]) {
-      const href = `/innovation-pulse/story/${generateSlug(story.title)}`;
+      const href = `/innovation-pulse/story/${getStorySlug(story)}`;
       if (!stories.has(href)) stories.set(href, { href, title: story.title });
     }
   }

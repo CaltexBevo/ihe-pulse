@@ -7,7 +7,7 @@ import path from 'path';
 // Re-export all types and client-safe utilities
 export * from './innovation-pulse-types';
 
-import type { InnovationPulseEpisode } from './innovation-pulse-types';
+import { getStorySlug, type InnovationPulseEpisode } from './innovation-pulse-types';
 import standaloneStoriesData from '@/data/pulse-standalone-stories.json';
 import { StoryImageAssigner } from '@/lib/utils/story-images';
 
@@ -98,7 +98,7 @@ function mapCategory(
   cat: string,
   editionDate?: string,
 ): import('./innovation-pulse-types').StoryCategory {
-  if (editionDate === '2026-09-04' && cat === 'Tool Spotlight') {
+  if (cat === 'Tool Spotlight' && (editionDate === '2026-09-04' || editionDate === '2026-10-30')) {
     return 'Tool Spotlight';
   }
   const v4Category = mapCategoryToV4(cat);
@@ -157,6 +157,8 @@ function normalizeEpisode(raw: Record<string, unknown>): InnovationPulseEpisode 
     title: ((rawDeepDive as Record<string, unknown>).headline || rawDeepDive.title) as string || '',
     summary: (leadStory?.editorialTake || rawDeepDive.summary || hook || broadcastScript.slice(0, 500)) as string || 'Read the full story for details.',
     preview: typeof rawDeepDive.preview === 'string' ? rawDeepDive.preview : undefined,
+    canonicalSlug: typeof rawDeepDive.canonicalSlug === 'string' ? rawDeepDive.canonicalSlug : undefined,
+    imageAlt: typeof rawDeepDive.imageAlt === 'string' ? rawDeepDive.imageAlt : undefined,
     source: (rawDeepDive.source) as string || '',
     sourceUrl: (rawDeepDive.sourceUrl) as string || '',
     sourceLinks: (rawDeepDive.sourceLinks) as InnovationPulseEpisode['deepDive']['sourceLinks'],
@@ -175,6 +177,8 @@ function normalizeEpisode(raw: Record<string, unknown>): InnovationPulseEpisode 
     title: (hit.headline || hit.title) as string || '',
     summary: (hit.summary) as string || 'Read the full story for details.',
     preview: typeof hit.preview === 'string' ? hit.preview : undefined,
+    canonicalSlug: typeof hit.canonicalSlug === 'string' ? hit.canonicalSlug : undefined,
+    imageAlt: typeof hit.imageAlt === 'string' ? hit.imageAlt : undefined,
     source: (hit.source) as string || '',
     sourceUrl: (hit.sourceUrl) as string || '',
     sourceLinks: (hit.sourceLinks) as InnovationPulseEpisode['quickHits'][number]['sourceLinks'],
@@ -234,6 +238,7 @@ function normalizeEpisode(raw: Record<string, unknown>): InnovationPulseEpisode 
     // Cadence fields for weekly episodes
     cadence,
     podcastFeedEnabled: episode?.podcastFeedEnabled !== false,
+    broadcastStoryCount: typeof episode?.broadcastStoryCount === 'number' ? episode.broadcastStoryCount : undefined,
     editionNumber: typeof episode?.editionNumber === 'number' ? episode.editionNumber : undefined,
     weekCovered,
     // Full script for on-page transcript (cleaned at render time)
@@ -362,6 +367,8 @@ export function getEpisodeDates(): string[] {
 export interface AggregatedStory {
   storyId?: string;
   publishedAt?: string;
+  canonicalSlug?: string;
+  imageAlt?: string;
   title: string;
   summary: string;
   preview?: string;
@@ -386,7 +393,7 @@ const standaloneStories: StandaloneStory[] = standaloneStoriesData.map((story) =
   type: 'quickHit',
 }));
 
-const standaloneStorySlugs = new Set(standaloneStories.map((story) => generateSlug(story.title)));
+const standaloneStorySlugs = new Set(standaloneStories.map((story) => getStorySlug(story)));
 
 // ── Story Aggregation Utilities ─────────────────────────────────────────────
 
@@ -398,6 +405,8 @@ export function getAllStoriesAggregated(): AggregatedStory[] {
     // Add deep dive
     stories.push({
       title: episode.deepDive.title,
+      canonicalSlug: episode.deepDive.canonicalSlug,
+      imageAlt: episode.deepDive.imageAlt,
       summary: episode.deepDive.summary,
         preview: episode.deepDive.preview,
       source: episode.deepDive.source,
@@ -417,6 +426,8 @@ export function getAllStoriesAggregated(): AggregatedStory[] {
     for (const hit of episode.quickHits) {
       stories.push({
         title: hit.title,
+        canonicalSlug: hit.canonicalSlug,
+        imageAlt: hit.imageAlt,
         summary: hit.summary,
           preview: hit.preview,
         source: hit.source,
@@ -435,7 +446,7 @@ export function getAllStoriesAggregated(): AggregatedStory[] {
 
   // Sort by date (newest first)
   return stories
-    .filter((story) => story.storyId || !standaloneStorySlugs.has(generateSlug(story.title)))
+    .filter((story) => story.storyId || !standaloneStorySlugs.has(getStorySlug(story)))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -470,17 +481,6 @@ export function getStoriesByCategory(): Record<
   return grouped;
 }
 
-// ── Slug Utilities ─────────────────────────────────────────────────────────
-
-export function generateSlug(title: string): string {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .slice(0, 60);
-}
-
 // Extended story type with episode context
 export interface StoryWithContext extends AggregatedStory {
   slug: string;
@@ -499,9 +499,9 @@ function withStandaloneContext(
   story: AggregatedStory,
   episodes: InnovationPulseEpisode[],
 ): StoryWithContext {
-  const slug = generateSlug(story.title);
+  const slug = getStorySlug(story);
   const episode = episodes.find((item) =>
-    [item.deepDive, ...item.quickHits].some((entry) => generateSlug(entry.title) === slug),
+    [item.deepDive, ...item.quickHits].some((entry) => getStorySlug(entry) === slug),
   );
 
   return {
@@ -516,15 +516,17 @@ function withStandaloneContext(
 
 export function getStoryBySlug(slug: string): StoryWithContext | null {
   const episodes = getAllEpisodes();
-  const standalone = standaloneStories.find((story) => generateSlug(story.title) === slug);
+  const standalone = standaloneStories.find((story) => getStorySlug(story) === slug);
   if (standalone) return withStandaloneContext(standalone, episodes);
 
   for (const episode of episodes) {
     // Check deep dive
-    const deepDiveSlug = generateSlug(episode.deepDive.title);
+    const deepDiveSlug = getStorySlug(episode.deepDive);
     if (deepDiveSlug === slug) {
       return {
         title: episode.deepDive.title,
+        canonicalSlug: episode.deepDive.canonicalSlug,
+        imageAlt: episode.deepDive.imageAlt,
         summary: episode.deepDive.summary,
         preview: episode.deepDive.preview,
         source: episode.deepDive.source,
@@ -551,10 +553,12 @@ export function getStoryBySlug(slug: string): StoryWithContext | null {
 
     // Check quick hits
     for (const hit of episode.quickHits) {
-      const hitSlug = generateSlug(hit.title);
+      const hitSlug = getStorySlug(hit);
       if (hitSlug === slug) {
         return {
           title: hit.title,
+          canonicalSlug: hit.canonicalSlug,
+          imageAlt: hit.imageAlt,
           summary: hit.summary,
           preview: hit.preview,
           source: hit.source,
@@ -586,9 +590,9 @@ export function getAllStorySlugs(): string[] {
   const slugs = new Set(standaloneStorySlugs);
 
   for (const episode of episodes) {
-    slugs.add(generateSlug(episode.deepDive.title));
+    slugs.add(getStorySlug(episode.deepDive));
     for (const hit of episode.quickHits) {
-      slugs.add(generateSlug(hit.title));
+      slugs.add(getStorySlug(hit));
     }
   }
 
@@ -709,7 +713,7 @@ export function getStoriesByV4Category(v4Category: V4Category): StoryWithContext
 
     stories.push({
       ...story,
-      slug: generateSlug(story.title),
+      slug: getStorySlug(story),
       episodeDate: story.date,
       editorialLens: episode.editorialLens,
       audioUrl: episode.audioUrl,
@@ -729,7 +733,7 @@ export function getRelatedStories(currentSlug: string, category: string, limit: 
   const related: StoryWithContext[] = [];
 
   for (const story of allStories) {
-    const slug = generateSlug(story.title);
+    const slug = getStorySlug(story);
     if (slug === currentSlug) continue;
     if (story.category !== category && related.length >= limit) continue;
 

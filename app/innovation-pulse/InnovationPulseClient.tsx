@@ -9,20 +9,11 @@ import TopStoriesSlider from "@/components/TopStoriesSlider";
 import SectionHeader from "@/components/SectionHeader";
 import {
   formatPulseDate,
+  getStorySlug,
   formatShortDate,
   isWeeklyEpisode,
   type InnovationPulseEpisode,
 } from "@/lib/data/innovation-pulse-types";
-
-// Helper to generate slug from title
-function generateSlug(title: string): string {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .slice(0, 60);
-}
 
 // Helper to render text with paragraph breaks
 function renderParagraphs(text: string, className: string): React.ReactNode {
@@ -614,7 +605,7 @@ export default function InnovationPulseClient({
                       </div>
                       <div className="flex items-center justify-between pt-2 border-t border-[var(--border)]">
                         <Link
-                          href={`/innovation-pulse/story/${generateSlug(story.title)}`}
+                          href={`/innovation-pulse/story/${getStorySlug(story)}`}
                           onClick={(e) => e.stopPropagation()}
                           className="font-mono text-[0.65rem] text-[var(--cyan)] hover:text-[var(--text)] transition-colors"
                         >

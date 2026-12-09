@@ -1,6 +1,7 @@
 import { getFeaturedCoverageBySlug } from '@/lib/data/featured-coverage';
-import { generateSlug, type AggregatedStory } from '@/lib/data/innovation-pulse';
-import { mapToV4Category } from '@/lib/data/innovation-pulse-types';
+import { getStorySlug, type AggregatedStory } from '@/lib/data/innovation-pulse';
+import { mapToV4Category, type InnovationPulseEpisode } from '@/lib/data/innovation-pulse-types';
+import { getHomepageEpisodeStories, getHomepageStoryHref } from '@/lib/homepagePulse';
 
 export type StoryCover = {
   title: string;
@@ -72,9 +73,19 @@ const selectedCovers: {
   },
 ];
 
-export function getHomepageStoryCovers(stories: AggregatedStory[]): StoryCover[] {
+export function getHomepageStoryCovers(stories: AggregatedStory[], episode?: InnovationPulseEpisode | null): StoryCover[] {
+  if (episode?.broadcastStoryCount) {
+    return getHomepageEpisodeStories(episode).flatMap(story => story.image && !story.omitImage ? [{
+      title: story.title,
+      category: story.category === 'Tool Spotlight' ? story.category : mapToV4Category(story.category),
+      summary: story.preview || story.summary.split(/\n\n+/)[0],
+      href: getHomepageStoryHref(story),
+      image: story.image,
+      alt: story.imageAlt || story.title,
+    }] : []);
+  }
   return selectedCovers.flatMap(({ artwork, slug, alt, featureSlug }) => {
-    const story = stories.find(({ title }) => generateSlug(title) === slug);
+    const story = stories.find(story => getStorySlug(story) === slug);
     const feature = featureSlug ? getFeaturedCoverageBySlug(featureSlug) : undefined;
     if (!story || (featureSlug && !feature)) return [];
 
