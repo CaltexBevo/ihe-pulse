@@ -27,9 +27,22 @@ export default function StoryCoverDialog({ covers }: { covers: StoryCover[] }) {
     const openFromHash = () => {
       if (window.location.hash === '#story-covers') openReader();
     };
+    // A link to the current fragment does not trigger hashchange.
+    const reopenFromLink = (event: MouseEvent) => {
+      if (window.location.hash !== '#story-covers' || event.defaultPrevented ||
+          event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.target instanceof Element && event.target.closest('a[href="#story-covers"]')) {
+        event.preventDefault();
+        openReader();
+      }
+    };
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
-    return () => window.removeEventListener('hashchange', openFromHash);
+    document.addEventListener('click', reopenFromLink);
+    return () => {
+      window.removeEventListener('hashchange', openFromHash);
+      document.removeEventListener('click', reopenFromLink);
+    };
   }, [openReader]);
 
   function changeCover(step: number) {
@@ -90,7 +103,7 @@ export default function StoryCoverDialog({ covers }: { covers: StoryCover[] }) {
         </div>
         <div className={styles.content}>
           <Link href={cover.href} className={styles.cover} prefetch={false} onNavigate={closeReader}>
-            <Image src={cover.image} alt={cover.alt} width={1200} height={800} unoptimized />
+            <Image src={cover.image} alt={cover.alt} width={1200} height={800} sizes="(max-width: 680px) calc(100vw - 62px), (max-width: 1028px) 55vw, 550px" />
           </Link>
           <div className={styles.article}>
             <p className={styles.category}>{cover.category}</p>

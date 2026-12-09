@@ -103,7 +103,7 @@ export default function HomePulseHero({
   const hasAudio = Boolean(episode.audioUrl);
   const storyCount = usesPreparedViewModel
     ? episode.storyCount
-    : 1 + getHomepageQuickHits(episode).length;
+    : episode.broadcastStoryCount ?? (1 + getHomepageQuickHits(episode).length);
   const editionLabel = episode.editionNumber ? `Edition ${episode.editionNumber}` : '';
   const roundedMinutes = Math.max(1, Math.round(fallbackDuration / 60));
   const supportCopy = getHomePulseSupportCopy(episode.date);
@@ -116,10 +116,14 @@ export default function HomePulseHero({
   const usesEdition20Hero = episode.date === '2026-10-09' && Boolean(episode.weeklyHeroImageUrl);
   const edition22ArtworkAlt = "Innovation Pulse Weekly Edition 22. Six stories, one weekly listen. The Measure of a Man, with Picard and Data.";
   const usesEdition22Hero = episode.date === '2026-10-23' && Boolean(episode.weeklyHeroImageUrl);
+  const usesEdition23Hero = episode.date === '2026-10-30' && Boolean(episode.weeklyHeroImageUrl);
   const studioCover = compact && usesEdition22Hero;
   const Heading = studioCover ? (editionLayout ? 'h1' : 'h2') : 'h2';
   const usesEdition21Hero = episode.date === '2026-10-16' && Boolean(episode.weeklyHeroImageUrl);
-  const usesApprovedFullHero = usesEdition22Hero || usesEdition21Hero || usesEdition20Hero || usesEdition19Hero || usesSeptember04Hero || usesSeptember11Hero || usesSeptember18Hero || usesSeptember25Hero;
+  const usesApprovedFullHero = usesEdition23Hero || usesEdition22Hero || usesEdition21Hero || usesEdition20Hero || usesEdition19Hero || usesSeptember04Hero || usesSeptember11Hero || usesSeptember18Hero || usesSeptember25Hero;
+
+  const durationReadout = formatTime(usesEdition23Hero ? Math.round(totalDuration) :
+    episode.date === '2026-10-02' ? Math.ceil(totalDuration) : totalDuration);
 
   // Homepage and dated editions have different bounds, with the same gutters and border.
   const artworkSizes = compact ? "(max-width: 899px) calc(100vw - clamp(2rem, 8vw, 4rem) - 2px), calc((min(100vw, 1200px) - clamp(2rem, 8vw, 4rem) - 16px) * .65 - 2px)" : `calc(min(100vw, ${editionLayout ? 1440 : 1200}px) - clamp(2rem, 8vw, 4rem) - 2px)`;
@@ -288,6 +292,12 @@ export default function HomePulseHero({
           </Link>
           <a className={styles.cornellSource} href="https://news.cornell.edu/stories/2026/10/cute-robots-historical-chatbots-ai-classroom-grows-more-sophisticated" target="_blank" rel="noopener noreferrer">Source · Cornell Chronicle</a>
         </div>
+      ) : usesEdition23Hero ? (
+        <div className={styles.editionArtwork}>
+          {editionLayout ? <h1 id="home-pulse-title" className="sr-only">Innovation Pulse Weekly Edition 23</h1> :
+            <h2 id="home-pulse-title" className="sr-only">Innovation Pulse Weekly Edition 23</h2>}
+          <Image src={episode.weeklyHeroImageUrl!} alt="What educators are trying, what researchers are finding, and where AI fits. Seven stories, one weekly listen with Dr. Norma Jones." width={1600} height={960} sizes={artworkSizes} className={styles.completeArtwork} priority />
+        </div>
       ) : compact ? (
         <div className={styles.editionArtwork}>
           <h2 id="home-pulse-title" className="sr-only">This week’s Innovation Pulse</h2>
@@ -449,14 +459,14 @@ export default function HomePulseHero({
                 disabled={!hasAudio || !totalDuration}
                 aria-label="Seek through edition"
                 aria-valuetext={
-                  formatTime(currentTime) + ' of ' + formatTime(episode.date === '2026-10-02' ? Math.ceil(totalDuration) : totalDuration)
+                  formatTime(currentTime) + ' of ' + durationReadout
                 }
               />
             </div>
             <p className={styles.timeReadout}>
               <span>{formatTime(currentTime)}</span>
               <span aria-hidden="true"> / </span>
-              <span>{formatTime(episode.date === '2026-10-02' ? Math.ceil(totalDuration) : totalDuration)}</span>
+              <span>{durationReadout}</span>
             </p>
             {audioError && (
               <p className={styles.audioMessage} role="status">
@@ -470,7 +480,8 @@ export default function HomePulseHero({
           </div>}
         </div>
 
-        {compact && <Link href={`/innovation-pulse/${episode.date}`} className={styles.readEdition}>{studioCover ? 'Read Edition 22' : 'Read this week’s stories'}</Link>}
+        {compact && <Link href={`/innovation-pulse/${episode.date}`} className={styles.readEdition}>{usesEdition23Hero ? 'Read Edition 23' : studioCover ? 'Read Edition 22' : 'Read this week’s stories'}</Link>}
+        {compact && usesEdition23Hero && <a href="#story-covers" className={styles.readEdition}>View all 14 story images</a>}
         <aside
           className={styles.actionPanel}
           aria-label="Innovation Pulse listening options"

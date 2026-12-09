@@ -2,11 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { generateSlug, mapToV4Category, formatPulseDate } from '@/lib/data/innovation-pulse-types';
+import { getStorySlug, mapToV4Category, formatPulseDate } from '@/lib/data/innovation-pulse-types';
 import { pillColorsFor } from '@/lib/categoryPalette';
 
 interface Story {
   title: string;
+  canonicalSlug?: string;
   summary: string;
   category: string;
   source?: string;
@@ -33,7 +34,7 @@ export default function TopStoriesSlider({ stories }: TopStoriesSliderProps) {
         // Use palette-locked colors instead of data-driven V4_CATEGORY_COLORS
         const pill = pillColorsFor(v4Category);
         const isLead = story.type === 'deepDive' || story.isLead;
-        const slug = generateSlug(story.title);
+        const slug = getStorySlug(story);
 
         return (
           <Link

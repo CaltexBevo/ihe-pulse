@@ -4,7 +4,7 @@ import type {
   QuickHit,
   StoryCategory,
 } from './data/innovation-pulse-types';
-import { generateSlug } from './data/innovation-pulse-types';
+import { getStorySlug } from './data/innovation-pulse-types';
 
 export type HomepageStory = (DeepDive | QuickHit) & {
   date: string;
@@ -81,7 +81,7 @@ export function getHomepageStoryImage(story: HomepageStory): string | null {
 export function getHomepageStoryHref(story: HomepageStory): string {
   return story.feature
     ? `/feature-coverage/${story.feature.slug}`
-    : `/innovation-pulse/story/${generateSlug(story.title)}`;
+    : `/innovation-pulse/story/${getStorySlug(story)}`;
 }
 
 export function selectPriorEpisodes(

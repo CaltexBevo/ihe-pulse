@@ -82,7 +82,7 @@ export default function HomepagePulse({ episode, funding }: HomepagePulseProps) 
       href: getHomepageStoryHref(story),
       category: story.feature ? 'Original Feature' : category,
       image: story.omitImage ? undefined : art ? `/images/wavelength/home/${art.file}.webp` : getHomepageStoryImage(story) || undefined,
-      imageAlt: art?.alt,
+      imageAlt: art?.alt ?? story.imageAlt,
       summary: story.preview || story.summary.split(/\n\n+/)[0],
       byline: story.feature?.byline,
       source: source ? { label: source.label, href: source.url } : story.sourceUrl ? { label: story.source, href: story.sourceUrl } : undefined,
@@ -98,11 +98,12 @@ export default function HomepagePulse({ episode, funding }: HomepagePulseProps) 
             <p>{previews.length} {previews.length === 1 ? 'story' : 'stories'}</p>
           </div>
           <div className={styles.sectionLinks}>
-            <Link href={`/innovation-pulse/${episode.date}`}>Read the full edition</Link>
+            <Link href={`/innovation-pulse/${episode.date}`}>{episode.broadcastStoryCount ? `Read all ${previews.length} stories` : 'Read the full edition'}</Link>
+            {episode.broadcastStoryCount && <a href="#story-covers">See all {previews.length} covers</a>}
             <Link href="/innovation-pulse/stories?tab=editions">Weekly editions</Link>
           </div>
         </header>
-        <HomepageEditionPreview stories={previews} />
+        <HomepageEditionPreview stories={previews} positionByControls={Boolean(episode.broadcastStoryCount)} />
       </section>}
 
       {funding}

@@ -1,6 +1,6 @@
 import { getWavelengthFeatureCover, getWavelengthStoryCover } from './wavelengthLibraryArtwork';
 import type { InnovationPulseEpisode } from './data/innovation-pulse-types';
-import { generateSlug, mapToV4Category } from './data/innovation-pulse';
+import { getStorySlug, mapToV4Category } from './data/innovation-pulse';
 import { FEATURED_COVERAGE, featureCardSource } from './data/featured-coverage';
 import { getHomepageEpisodeStories, type HomepageStory } from './homepagePulse';
 
@@ -36,11 +36,12 @@ export function getWeeklyEditionContent(episode: InnovationPulseEpisode) {
     stories: (promotedFeature ? stories : stories.filter(story => story !== lead)).map(story => {
       const original = getEditionFeature(story, episode.date);
       const source = original ? featureCardSource(original) : undefined;
-      const slug = generateSlug(story.title);
+      const slug = getStorySlug(story);
       const href = original ? '/feature-coverage/' + original.slug : '/innovation-pulse/story/' + slug;
       const featureCover = original && getWavelengthFeatureCover(original.slug);
-      const image = featureCover?.image || getWavelengthStoryCover(slug) || original?.imagePath || story.heroImage || story.image || '';
-      return { id: href, href, title: original?.title || story.title, summary: story.summary, preview: original?.teaser || story.preview, source: source?.label || story.source, sourceUrl: source?.url || story.sourceUrl, byline: original?.byline, category: mapToV4Category(story.category), date: publishedAt, dateLabel, image, imageAspectRatio: featureCover?.imageAspectRatio };
+      const image = featureCover?.image || (episode.broadcastStoryCount ? story.image : getWavelengthStoryCover(slug)) ||
+        original?.imagePath || story.heroImage || story.image || '';
+      return { id: href, href, title: original?.title || story.title, summary: story.summary, preview: original?.teaser || story.preview, source: source?.label || story.source, sourceUrl: source?.url || story.sourceUrl, byline: original?.byline, category: episode.broadcastStoryCount && story.category === 'Tool Spotlight' ? story.category : mapToV4Category(story.category), date: publishedAt, dateLabel, image, imageAspectRatio: featureCover?.imageAspectRatio };
     }),
   };
 }

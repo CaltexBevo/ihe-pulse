@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { getAllStoriesAggregated, generateSlug, mapToV4Category } from "@/lib/data/innovation-pulse";
+import { getAllStoriesAggregated, getStorySlug, mapToV4Category } from "@/lib/data/innovation-pulse";
 import { FEATURED_COVERAGE, featureCardSource } from "@/lib/data/featured-coverage";
 import { pageMetadata } from "@/lib/og";
 import LibraryView from "./LibraryView";
@@ -24,11 +24,11 @@ export default async function AllStoriesPage({ searchParams }: { searchParams: P
  // The aggregate is newest first, so repeated story routes retain the newest item.
  for (const story of getAllStoriesAggregated()) {
   const feature = FEATURED_COVERAGE.find(item => item.title === story.title || (story.sourceUrl && item.sourceUrl === story.sourceUrl));
-  const slug = generateSlug(story.title);
+  const slug = getStorySlug(story);
   const href = feature ? "/feature-coverage/" + feature.slug : "/innovation-pulse/story/" + slug;
   if (seen.has(href)) continue;
   seen.add(href);
-  stories.push({ id: href, href, title: story.title, summary: story.summary, preview: story.preview, source: story.source, sourceUrl: story.sourceUrl, category: mapToV4Category(story.category), date: story.publishedAt || story.date, dateLabel: label(story.publishedAt || story.date), image: getWavelengthStoryCover(slug) || story.image || story.heroImage || "" });
+  stories.push({ id: href, href, title: story.title, summary: story.summary, preview: story.preview, source: story.source, sourceUrl: story.sourceUrl, category: mapToV4Category(story.category), date: story.publishedAt || story.date, dateLabel: label(story.publishedAt || story.date), image: (story.canonicalSlug ? story.image : getWavelengthStoryCover(slug)) || story.image || story.heroImage || "" });
  }
  stories.sort((a,b) => b.date.localeCompare(a.date));
  return <LibraryView stories={stories} editions={getLibraryEditions()} tab={tab} />;

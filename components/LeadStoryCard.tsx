@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import type { InnovationPulseEpisode } from '@/lib/data/innovation-pulse-types';
+import { getStorySlug, type InnovationPulseEpisode } from '@/lib/data/innovation-pulse-types';
 import { getContrastTextColor } from '@/lib/utils/color';
 
 interface LeadStoryCardProps {
@@ -26,16 +26,6 @@ function renderParagraphs(text: string): React.ReactNode {
       ))}
     </>
   );
-}
-
-// Generate slug from title
-function generateSlug(title: string): string {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .slice(0, 60);
 }
 
 export default function LeadStoryCard({ episode, imageUrl, v4Category, categoryColor }: LeadStoryCardProps) {
@@ -128,7 +118,7 @@ export default function LeadStoryCard({ episode, imageUrl, v4Category, categoryC
             {/* Source Link */}
             <div className="flex flex-wrap items-center gap-3 mt-auto pt-4 border-t border-[var(--border)]">
               <Link
-                href={`/innovation-pulse/story/${generateSlug(leadStory.title)}`}
+                href={`/innovation-pulse/story/${getStorySlug(leadStory)}`}
                 className="btn-primary text-[0.75rem]"
               >
                 Full story →

@@ -81,7 +81,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
         <div className={styles.storyCopy}>
           <div className={styles.storyMeta}>
             {story.type === "deepDive" && !usesSeptember04Card && <span>Lead story</span>}
-            <Link href={`/innovation-pulse/category/${categorySlug}`} className={styles.category}>{v4Category}</Link>
+            <Link href={`/innovation-pulse/category/${categorySlug}`} className={styles.category}>{story.episodeDate === "2026-10-30" && story.category === "Tool Spotlight" ? story.category : v4Category}</Link>
             {story.editorialLens && <span>{story.editorialLens}</span>}
             <span>{Math.max(1, Math.ceil(story.summary.trim().split(/\s+/).length / 200))} min read</span>
           </div>
@@ -89,7 +89,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
           {story.standalone && <div className={styles.storyByline}>The Innovation Pulse · Innovating Higher Ed</div>}
         </div>
         {!story.omitImage && <figure className={`${styles.storyArt}${usesSeptember04Card ? ' ' + styles.storyArtFixed : ''}`}>
-          <Image src={storyImage} alt={story.title} fill={usesSeptember04Card}
+          <Image src={storyImage} alt={story.imageAlt || story.title} fill={usesSeptember04Card}
             width={usesSeptember04Card ? undefined : story.standalone ? 1536 : 1200}
             height={usesSeptember04Card ? undefined : story.standalone ? 1024 : 800}
             sizes="(max-width: 760px) 96vw, (max-width: 1512px) 48vw, 735px" priority />

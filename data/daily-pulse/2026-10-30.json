@@ -1,0 +1,310 @@
+{
+  "episode": {
+    "date": "2026-10-30",
+    "publishedAt": "2026-12-09",
+    "dayOfWeek": "Friday",
+    "cadence": "weekly",
+    "editionNumber": 23,
+    "weekCovered": "2026-10-24/2026-10-30",
+    "podcastFeedEnabled": false,
+    "broadcastStoryCount": 7,
+    "audioUrl": "/audio/innovation-pulse-weekly-edition-23.mp3",
+    "audioDuration": "7:27",
+    "weeklyHeroImageUrl": "/images/innovation-pulse/2026-10-30/weekly-edition-23.jpg",
+    "broadcastScript": "This is the Innovation Pulse Weekly, Edition twenty-three, and I’m Doctor Norma Jones. And here’s who is innovating in higher ed.\n\nOur first story is in Beyond Ed, at a reef off Mexico’s Yucatán coast. A camera can take a picture every three minutes for weeks. That sounds like a wonderful way to watch a reef, until someone has to go through all those pictures.\n\nEdlin José Guerra-Castro and his colleagues describe what they did about that in Frontiers in Marine Science. They adapted trail cameras to work underwater. At two of the sites, they pointed cameras in opposite directions. Even from the same spot, where you point the lens shapes what you get to see.\n\nThe team ended up with nearly two hundred thousand usable photographs. Experts worked through a sample. A computer vision model processed the larger archive. The two approaches picked up many of the same patterns over the sixty-eight days they had in common, though their fish categories and counts differed. That comparison gave the researchers a way to interpret forty-two more days of pictures they already had. For anyone who collects observations faster than a team can examine them, that’s the part worth sitting with. The cameras were already doing the watching. The comparison helped the team make more of what they’d seen.\n\nIn Practical Tips, a philosophy professor took an exercise he’d taught with dice and turned it into a simulation. Writing in Inside Higher Ed, Matthew Brophy of High Point University describes giving his students three societies to choose from. They have to argue for one before a spin of the wheel tells them where they’d land in it.\n\nOne student liked the idea of taking a chance on becoming very wealthy. He reconsidered when Brophy asked him to think about what that same society would be like for a single mother raising two children in poverty. The wheel makes the range of outcomes visible. The conversation is where students have to decide what they’re willing to live with.\n\nBrophy’s advice for instructors is to begin with an activity they already know well. They know which choice students make too quickly and which consequence makes them reconsider. That’s the part to describe when asking a chatbot to build the simulation. He recommends leaving time afterward for students to say what changed their minds, or to argue with the assumptions the simulation made for them.\n\nOur Tool Spotlight picks up inside a graduate class at Stony Brook. Before giving a presentation, students had to write a brief quiz for their classmates. Usually, it was just three questions. The instructor reviewed the questions, and the class answered them before the talk and again immediately after.\n\nIn their preprint about Edhivo, Moraish Kapoor and Jiawei Zhou describe what that timing did for the instructor. As soon as the answers came in, the dashboard showed how the class split on each question. The instructor could see where answers changed and where students were still divided, while there was time to talk about it. The quizzes carried no course grade. What makes this classroom example useful is that the person trying to explain the idea had to decide what understanding would look like. The dashboard then gave the instructor a chance to do something with the answers while everyone was still in the room.\n\nResearch takes us to a probability course at Stanford. A student can get stuck at the board and still earn the same tutorial score as someone who works through the problem easily. That tells you what the instructors were looking for.\n\nJohn Duchi, Will Hartog and Dennis Sun describe the setup in a research preprint. Students came in having worked on a weekly problem set. At the board, they got a variation they hadn’t seen, and they explained how they’d deal with it. If somebody got stuck, classmates could offer suggestions. The tutorial score reflected preparation and participation. Everyone still took the same written exams.\n\nIn the randomized study, the tutorial group averaged about fourteen percentage points higher on the midterm and about ten higher on the final. The details of that working session matter. The tutors got to hear how a student was thinking when the problem changed, even when the student needed help finding the next step.\n\nAlso in Research, there’s a similar moment in a physics study. Once you’ve followed somebody else’s solution, can you begin a fresh problem on your own?\n\nBilas Paul and colleagues describe a practice routine in a preprint covering introductory physics courses at four colleges. When students hit a difficult problem, they could ask an AI tool to explain it, then ask for one or two similar problems. The important interval came next. They attempted the new problems on their own before pulling up the solutions.\n\nIn the end-of-semester survey, how often students used AI told the researchers very little about how confident they felt solving physics problems independently. The students’ ratings of how clear the explanations were and how helpful the new problems were had a stronger relationship with that confidence. For instructors looking at what students do with AI between classes, the study gives them a more revealing detail to look for. There’s a point in the routine when the explanation ends and the student has to make the first move.\n\nFor Practical Tips, think of a task you’re considering handing to AI. What happens if the work is wrong, and how often do you do it? In her reporting for MIT Sloan, Kara Baskin describes how instructors Robert Pozen and Renee Fry use those two questions to decide how much responsibility to keep with the person doing the work.\n\nThey’d keep a rare decision with serious consequences in that person’s hands. A one-off task with little downside may call for a quick assist. If a low-stakes task comes up regularly, a reusable template with a person checking each result may make more sense. They reserve automation for routine work that can be handed off with little risk. Those two questions help you decide who should make the call before a tool produces anything.\n\nIn AI Workforce and Careers, when a case falls outside the usual rules, who steps in? In an essay for MIT Sloan, Katherine Kellogg and Rama Ramakrishnan suggest asking the people who do the work today. They can tell you about the decisions and informal handoffs that a process diagram might leave out.\n\nThe authors advise leaders to start with a few consequential workflows and compare how reliable the new system would need to be with how the work gets done today. If an employee will spend more time resolving unusual cases, the team also has to work out what authority and training that person will have. That makes the question about exceptions part of designing the work, while there’s still time to decide who can make the call.\n\nYou’ll find all seven stories and their sources at Innovating Higher Ed dot com. On the website, we also look at what one assignment can tell you about a college’s approach to AI, how a Massachusetts technical school proposes having seniors defend a project, and what filmmakers can change while a scene is still playing in Google DeepMind’s Genie Four research preview.\n\nPlease consider subscribing and sharing, innovating higher ed dot com. Join us as we boldly explore new frontiers in educational innovation. I’m Doctor Norma Jones, thank you for listening."
+  },
+  "leadStory": {
+    "headline": "How a reef team analyzed 42 more days with imperfect AI",
+    "summary": "In a test of underwater pictures, an AI detector found 65 percent of the objects that experts had marked. In a separate comparison across 68 dates, the detector and the experts broadly agreed on which days had similar fish communities and which looked different.\n\nEdlin José Guerra-Castro and colleagues were looking at a question that took many images to answer. How does the mix of fish change through time at the reef? The detector grouped fish differently from the experts. Its day-to-day record still tracked enough of the same variation to give researchers more to work with.\n\nFive adapted trail cameras had taken nearly 192,000 usable images at Bajo de Diez reef across two seasonal deployments. The cameras took a picture about every three minutes, producing thousands of frames for people to sort through. Experts annotated more than 27,000 images across the 68 shared dates. Running the detector on the full usable archive gave the researchers a record across 110 dates, with retained detections on 108. Two dates had images and zero retained detections, leaving open what fish were present in the water.\n\nThe extra 42 dates were already in the pictures. What the team gained was a way to use them. For ecologists studying change at this reef, the relevant test was whether many observations could still reveal a pattern from one day to the next, even when some details went missing in individual images.",
+    "preview": "In a test of underwater pictures, an AI detector found 65 percent of the objects that experts had marked. In a separate comparison across 68 dates, the detector and the experts broadly agreed on which days had similar fish communities and which looked different.",
+    "source": "Guerra-Castro and colleagues, original field study",
+    "sourceUrl": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1969343/full",
+    "sourceLinks": [
+      {
+        "label": "Guerra-Castro and colleagues, original field study",
+        "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1969343/full"
+      }
+    ],
+    "category": "Beyond Ed",
+    "imageAlt": "AI helped read 42 more days of reef photos.",
+    "canonicalSlug": "ai-helped-a-reef-survey-see-42-more-days",
+    "imageUrl": "/images/innovation-pulse/2026-10-30/story-96.jpg",
+    "storyId": "IHE-STORY-2026-10-30-096",
+    "selectionId": "96"
+  },
+  "quickHits": [
+    {
+      "headline": "Help students rethink a choice they just defended",
+      "summary": "In Matthew Brophy’s philosophy class, students defend their choice of a society before a wheel reveals what life there might be like for them. The simulation gives them a chance to reconsider once they’ve seen what could happen. Brophy uses that sequence when he revises a simulation. He looks for explanations that give too much away and for places where students could go back and try again.\n\nIn his November 23 account for Inside Higher Ed, the High Point University philosophy professor explains how he built that sequence into an exercise he had taught with dice. The exercise comes from John Rawls, who asked what a fair society would look like if you had to choose it without knowing how you’d fare in it. In Brophy’s AI-built version, students choose among contemporary America, Denmark and an imagined egalitarian society. Each has a wheel that shows their chances of landing in different circumstances. They defend a choice before they spin.\n\nThe wheel’s job is to reveal something students had to leave out of their first decision. Brophy recalls a student who favored a chance at great wealth and reconsidered when asked to picture raising two children in poverty. In his advice to other instructors, Brophy makes room for that second look. Give students a way to revisit an earlier choice and leave class time to discuss what made them change it.\n\nSix colleagues who had never built a learning simulation each made one in about 30 minutes at a workshop Brophy co-led. One built a case about reading instruction. Another asked students to put together a Roman house and revise the layout. The subjects differ. In each case, the instructor decides what the students should think through and when they’ll see the consequence of a choice.",
+      "preview": "In Matthew Brophy’s philosophy class, students defend their choice of a society before a wheel reveals what life there might be like for them. The simulation gives them a chance to reconsider once they’ve seen what could happen. Brophy uses that sequence when he revises a simulation. He looks for explanations that give too much away and for places where students could go back and try again.",
+      "source": "Matthew Brophy, Inside Higher Ed practitioner account, November 23",
+      "sourceUrl": "https://www.insidehighered.com/opinion/career-advice/teaching/2026/11/23/how-use-ai-create-interactive-learning-sims-opinion",
+      "sourceLinks": [
+        {
+          "label": "Matthew Brophy, Inside Higher Ed practitioner account, November 23",
+          "url": "https://www.insidehighered.com/opinion/career-advice/teaching/2026/11/23/how-use-ai-create-interactive-learning-sims-opinion"
+        }
+      ],
+      "category": "Practical Tips",
+      "imageAlt": "Help students rethink a choice they defended.",
+      "imageUrl": "/images/innovation-pulse/2026-10-30/story-high-point.jpg",
+      "storyId": "high-point",
+      "selectionId": "high-point"
+    },
+    {
+      "headline": "See what to reteach before class ends with three questions asked twice",
+      "summary": "In a Stony Brook graduate course, students usually answered three questions both before and after a presentation, using the same questions each time. The instructor could see which questions still divided the class while there was time to discuss them. Presenters wrote the questions, and the instructor reviewed them.\n\nMoraish Kapoor and Jiawei Zhou describe the spring 2026 pilot in an October 27 preprint. It involved 36 students in a course on large language models. A typical 80-minute class included about three of these before-and-after checks. The quizzes were ungraded for course credit, so they could be used to find out what needed more explanation during class.\n\nSeeing the answers by question was part of the design. Edhivo, the tool the researchers built, shows how many people chose each answer, along with individual responses. If a question is still dividing the group after a talk, the instructor can bring it back into the discussion while the students who presented are still there. All 30 survey respondents said the immediate feedback improved their learning experience.\n\nEdhivo uses an answer key for multiple-choice scoring. It can also use one AI model to draft questions from course material and another to evaluate written answers against a reference. Instructors can write or revise questions and review the scores. The authors were still gathering evidence on how written-answer scores compared with instructors’ judgments. The part they used throughout the pilot is easy to picture. A presenter asks a question, the answers come back quickly, and the class has time to do something with them.",
+      "preview": "In a Stony Brook graduate course, students usually answered three questions both before and after a presentation, using the same questions each time. The instructor could see which questions still divided the class while there was time to discuss them. Presenters wrote the questions, and the instructor reviewed them.",
+      "source": "Kapoor and Zhou, full original preprint",
+      "sourceUrl": "https://arxiv.org/pdf/2610.36654",
+      "sourceLinks": [
+        {
+          "label": "Kapoor and Zhou, full original preprint",
+          "url": "https://arxiv.org/pdf/2610.36654"
+        },
+        {
+          "label": "archive and submission history",
+          "url": "https://arxiv.org/abs/2610.36654"
+        }
+      ],
+      "category": "Tool Spotlight",
+      "imageAlt": "Ask the same questions twice. See what to reteach.",
+      "imageUrl": "/images/innovation-pulse/2026-10-30/story-12.jpg",
+      "storyId": "IHE-STORY-2026-10-30-012",
+      "selectionId": "12"
+    },
+    {
+      "headline": "Change the problem to hear how students reason",
+      "summary": "Stanford’s probability tutors gave students a new version of a homework problem at the board and listened to how they reasoned through it. A prepared student who got stuck could receive the same tutorial score as a student who solved the problem. Tutors used a three-point scale to recognize effort, preparation and participation, including how students worked through a problem and paid attention to classmates.\n\nHere’s where the difficulty came in. John Duchi, Will Hartog and Dennis Sun explain in their October preprint that a student could prepare a question about the odds of a flush in poker and face a question about a bridge partnership at the board. The student had to recognize how the counting method carried over. Four students met with an instructor or teaching assistant for 50 minutes each week. They learned their problem when it was time to present, worked without notes and could get suggestions from classmates.\n\nThe researchers randomly assigned students after grouping them by their scores on a short probability test. Both groups submitted written homework and took the same exams. Only the tutorial group had its homework grade replaced by a grade for the work in the room. Students in the comparison group were offered weekly sections of the same length, with attendance optional.\n\nThe tutorial group averaged 72.7 percent on the midterm and 59.5 percent on the final. The comparison group averaged 58.4 percent and 50 percent. That’s a gap of 14.3 percentage points at midterm and 9.5 at the final. The analysis included 66 students at midterm and 64 on the final. These are exam averages. The paper gives no course pass rates. The comparison covers the whole tutorial arrangement, including the possibility of more time practicing. What instructors can see directly is how the grading rule and the unfamiliar problem worked together to make students’ reasoning visible.",
+      "preview": "Stanford’s probability tutors gave students a new version of a homework problem at the board and listened to how they reasoned through it. A prepared student who got stuck could receive the same tutorial score as a student who solved the problem. Tutors used a three-point scale to recognize effort, preparation and participation, including how students worked through a problem and paid attention to classmates.",
+      "source": "Duchi, Hartog and Sun, full original preprint",
+      "sourceUrl": "https://arxiv.org/pdf/2610.39538",
+      "sourceLinks": [
+        {
+          "label": "Duchi, Hartog and Sun, full original preprint",
+          "url": "https://arxiv.org/pdf/2610.39538"
+        },
+        {
+          "label": "archive and submission history",
+          "url": "https://arxiv.org/abs/2610.39538"
+        }
+      ],
+      "category": "Research",
+      "imageAlt": "Change the problem. Hear their reasoning.",
+      "canonicalSlug": "when-the-homework-problem-changes-the-reasoning-has-to-trave",
+      "imageUrl": "/images/innovation-pulse/2026-10-30/story-13.jpg",
+      "storyId": "IHE-STORY-2026-10-30-013",
+      "selectionId": "13"
+    },
+    {
+      "headline": "After an AI explanation, have students try a fresh problem on their own",
+      "summary": "In an introductory physics study across four campuses, students asked AI to work through a difficult problem, then requested one or two similar problems. The students tried the new problems before looking at the solutions, giving them a chance to choose the first step themselves.\n\nBilas Paul and colleagues call the routine Physics AI-Replication, or PAIR, in a November preprint. How often students used AI had almost no connection with how confident they felt about solving a similar problem on their own. Confidence was more closely linked to whether students said the explanations clarified the physics or the new problems helped them practice.\n\nStudents described some of the decisions that go into using the routine. One at Valdosta State University reported asking why and how until the idea made sense. A Penn State Brandywine student described asking for the first step on a difficult assignment, then requesting more problems to try. In both accounts, the student decides what kind of help to ask for. The practice step gives them a chance to use that help while making their own choices.\n\nThe researchers extended a Farmingdale State College study to three more campuses. Of 358 students across 11 introductory physics sections, 235 took the voluntary survey. Nearly 98 percent of the 213 students who rated the generated practice problems found them helpful. Those responses describe students’ experiences and confidence. The study used a survey to gather those judgments, so gains in solving problems remain an open question. An instructor can still see what the students valued in the routine. An explanation gave them a way into the work, and a new problem gave them a reason to try the reasoning for themselves.",
+      "preview": "In an introductory physics study across four campuses, students asked AI to work through a difficult problem, then requested one or two similar problems. The students tried the new problems before looking at the solutions, giving them a chance to choose the first step themselves.",
+      "source": "Paul and colleagues, November original preprint",
+      "sourceUrl": "https://arxiv.org/html/2611.04148v1",
+      "sourceLinks": [
+        {
+          "label": "Paul and colleagues, November original preprint",
+          "url": "https://arxiv.org/html/2611.04148v1"
+        },
+        {
+          "label": "Earlier Farmingdale study",
+          "url": "https://arxiv.org/abs/2607.18587"
+        }
+      ],
+      "category": "Research",
+      "imageAlt": "After AI explains, try a new problem on your own.",
+      "imageUrl": "/images/innovation-pulse/2026-10-30/story-63.jpg",
+      "storyId": "IHE-STORY-2026-10-30-063",
+      "selectionId": "63"
+    },
+    {
+      "headline": "What should you hand to AI? Start with stakes and frequency",
+      "summary": "What’s at stake if the work is wrong, and how often do you do the task? MIT Sloan instructors Robert Pozen and Renee Fry use those two questions to decide how much responsibility to keep with the person doing the work.\n\nKara Baskin describes the approach in a November 3 article for MIT Sloan. In their executive education course, Pozen and Fry lay out four options. They advise keeping a rare, consequential decision with the person responsible. A one-off task with little downside may only need a quick assist. A low-stakes task you do often can justify a reusable template, with someone checking each result. Automation suits routine work that can be handed off with little risk.\n\nPozen also asks people to start near the end when they use AI for research. What question will the finished work need to answer? Participants use AI to gather material for a case, draw an early conclusion and look for evidence they might have missed. Fry’s question about what’s missing makes sense at that point because participants already have an idea they can test or revise.\n\nThe distinction matters when you’re assigning work to someone else, too. A clear question helps that person use AI to find what they need. A clear handoff says who will decide whether the answer is good enough to use. These are decisions about the work itself, and you can make them before a tool produces the first draft.",
+      "preview": "What’s at stake if the work is wrong, and how often do you do the task? MIT Sloan instructors Robert Pozen and Renee Fry use those two questions to decide how much responsibility to keep with the person doing the work.",
+      "source": "Kara Baskin, MIT Sloan reporting, November 3",
+      "sourceUrl": "https://mitsloan.mit.edu/ideas-made-to-matter/increase-your-personal-productivity-ai-enabled-workspace",
+      "sourceLinks": [
+        {
+          "label": "Kara Baskin, MIT Sloan reporting, November 3",
+          "url": "https://mitsloan.mit.edu/ideas-made-to-matter/increase-your-personal-productivity-ai-enabled-workspace"
+        }
+      ],
+      "category": "Practical Tips",
+      "imageAlt": "What should you hand to AI? Check the stakes and frequency.",
+      "imageUrl": "/images/innovation-pulse/2026-10-30/story-ai-delegation.jpg",
+      "storyId": "ai-delegation",
+      "selectionId": "ai-delegation"
+    },
+    {
+      "headline": "Before you approve automation, find out who handles exceptions",
+      "summary": "When you review an AI workflow proposal, ask who steps in when a case falls outside the usual rules. MIT Sloan’s Katherine C. Kellogg and Rama Ramakrishnan point to the people who do the work today for an answer.\n\nThat question matters when the goal is a service the team couldn’t offer before. In their October 27 MIT Sloan essay, the authors imagine a customer issue that could be resolved in minutes instead of days. To see whether that opportunity is real, follow the whole process. Look at how information gets from one person to the next and how decisions are made. The people doing the work today can explain the informal handoffs a diagram might miss. Those details help decide what an AI agent can do on its own and where someone needs authority to step in.\n\nThe authors advise leaders to start with a small number of consequential workflows. They recommend checking how reliable the system would need to be, comparing it with how people do the work today and budgeting for the cost of putting it in place and overseeing it. Readiness, compliance and risks of unequal treatment are also part of that judgment.\n\nThe job may change along with the service. If an employee will spend more time supervising the system or resolving unusual cases, the team needs to know what authority and training that person will have. The faster service only becomes real when someone has worked out what happens to the cases that slow it down now.",
+      "preview": "When you review an AI workflow proposal, ask who steps in when a case falls outside the usual rules. MIT Sloan’s Katherine C. Kellogg and Rama Ramakrishnan point to the people who do the work today for an answer.",
+      "source": "Katherine C. Kellogg and Rama Ramakrishnan, MIT Sloan commentary, October 27",
+      "sourceUrl": "https://mitsloan.mit.edu/ideas-made-to-matter/stop-debating-automation-vs-augmentation",
+      "sourceLinks": [
+        {
+          "label": "Katherine C. Kellogg and Rama Ramakrishnan, MIT Sloan commentary, October 27",
+          "url": "https://mitsloan.mit.edu/ideas-made-to-matter/stop-debating-automation-vs-augmentation"
+        }
+      ],
+      "category": "AI Workforce & Careers",
+      "imageAlt": "Who steps in when automation stalls?",
+      "imageUrl": "/images/innovation-pulse/2026-10-30/story-workflow-redesign.jpg",
+      "storyId": "workflow-redesign",
+      "selectionId": "workflow-redesign"
+    },
+    {
+      "headline": "On a campus visit, ask what AI changed in one assignment",
+      "summary": "On a campus visit, ask a professor in the student’s intended major to explain an assignment or exam they changed because of AI. Lisa Chambers suggests asking for that example in her September 10 Forbes article, where she also looks at the support professors get for changing how they teach.\n\nHarvard education professor Karen Brennan told Chambers that instructors need time to try things and colleagues to learn from. At Harvard, Chambers reports, faculty can get individual coaching or attend workshops. Students have also organized their own events and invited people with expertise to campus. Chambers suggests asking current students whether instructors explain their AI rules and whether students get a say in them. Those conversations can make the support behind the coursework visible.\n\nChambers shows two other ways to look at what a college offers. The University of Florida had more than 200 AI-designated courses across disciplines. At Arizona State University, vice provost Anne Jones described an approach that asks students to consider a tool’s biases, its limits and how to use it within their own field. An adviser can ask both how many opportunities a student will have and what they’ll actually be expected to learn.\n\nFit, cost and career prospects are still part of the decision. Asking how a professor changed one assignment gives the student a way to hear what the college’s AI approach could mean in a course they would take.",
+      "preview": "On a campus visit, ask a professor in the student’s intended major to explain an assignment or exam they changed because of AI. Lisa Chambers suggests asking for that example in her September 10 Forbes article, where she also looks at the support professors get for changing how they teach.",
+      "source": "Lisa Chambers, Forbes original reporting, September 10",
+      "sourceUrl": "https://www.forbes.com/sites/lisachambers/2026/09/10/how-to-choose-a-college-in-the-age-of-ai/",
+      "sourceLinks": [
+        {
+          "label": "Lisa Chambers, Forbes original reporting, September 10",
+          "url": "https://www.forbes.com/sites/lisachambers/2026/09/10/how-to-choose-a-college-in-the-age-of-ai/"
+        }
+      ],
+      "category": "Insights & Trends",
+      "imageAlt": "On a college visit, ask what AI changed in one assignment.",
+      "imageUrl": "/images/innovation-pulse/2026-10-30/story-forbes-college-choice.jpg",
+      "storyId": "forbes-college-choice",
+      "selectionId": "forbes-college-choice"
+    },
+    {
+      "headline": "What a portfolio defense could show admissions teams about a student’s reasoning",
+      "summary": "At Bristol-Plymouth Regional Technical School, a proposed portfolio defense would let an outside panel ask seniors how they made decisions on a project. Reviewers would use the same criteria across programs, including communication, professionalism, technical mastery and problem-solving. A student could bring work from a particular trade and explain it to people outside the classroom.\n\nOne piece of that record starts building well before senior year. Education Week’s Elizabeth Heubeck reports that the Massachusetts school already scores professionalism in academic classes and technical shops. The school’s framework spells out what reviewers are looking for, including whether students arrive prepared, work respectfully with others and check the quality of what they make. The plan calls for bringing that record into the portfolio, where it can sit alongside individual projects, reflections and credentials.\n\nThere’s already a local example of work students could talk about. Carpentry students helped their parks and recreation department repair a softball dugout and backstop. That kind of project leaves a student with decisions to explain and gives a reviewer something specific to ask about.\n\nThe school unveiled its plan on November 18 and aims to put it fully in place by 2030. Alongside the defense, it calls for an industry credential or equivalent, work-based learning, preparation for adult life and a contribution to the community. For a college admissions or dual-enrollment team, the portfolio is an example of how students could carry evidence of their work from one institution into the next.",
+      "preview": "At Bristol-Plymouth Regional Technical School, a proposed portfolio defense would let an outside panel ask seniors how they made decisions on a project. Reviewers would use the same criteria across programs, including communication, professionalism, technical mastery and problem-solving. A student could bring work from a particular trade and explain it to people outside the classroom.",
+      "source": "Elizabeth Heubeck, Education Week reporting, November 23",
+      "sourceUrl": "https://www.edweek.org/teaching-learning/a-diploma-is-no-longer-enough-high-schools-rethink-college-and-career-readiness/2026/11",
+      "sourceLinks": [
+        {
+          "label": "Elizabeth Heubeck, Education Week reporting, November 23",
+          "url": "https://www.edweek.org/teaching-learning/a-diploma-is-no-longer-enough-high-schools-rethink-college-and-career-readiness/2026/11"
+        },
+        {
+          "label": "Bristol-Plymouth Regional Technical School, official framework",
+          "url": "https://www.bptech.org/promise"
+        }
+      ],
+      "category": "Insights & Trends",
+      "imageAlt": "See the choices behind a project.",
+      "imageUrl": "/images/innovation-pulse/2026-10-30/story-bristol-plymouth.jpg",
+      "storyId": "bristol-plymouth",
+      "selectionId": "bristol-plymouth"
+    },
+    {
+      "headline": "Community college enrollment rose. Among 18-year-olds, it fell.",
+      "summary": "In the preliminary fall 2026 figures, community college enrollment rose 5.2 percent among students age 17 and younger. Enrollment among 18-year-olds fell 0.7 percent. If you’re trying to understand who is coming through your college’s doors, the ages give you two very different answers from the same report.\n\nMatthew Dembicki reports for Community College Daily that the Clearinghouse’s Matthew Holsapple pointed to dual enrollment as an important reason for growth among younger students. The age pattern moved again just a little farther up the scale. Enrollment among 19- and 20-year-olds rose, while enrollment among students ages 21 to 24 fell. Even within one sector, the total brings together several different groups of students.\n\nThe same issue comes up when you compare majors. Community colleges grew 1.2 percent overall in the preliminary October 29 report from the National Student Clearinghouse Research Center. Health programs gained 4.3 percent and mechanic and repair programs gained 6.1 percent. Computer and information sciences fell 12.3 percent, after a 5.9 percent decline the year before. Computing also fell 12.4 percent in four-year undergraduate programs and 10.4 percent at the graduate level. Health grew at all three levels.\n\nNational undergraduate enrollment rose 0.6 percent. The Clearinghouse dashboard can put that headline in context by letting readers look at age, field, credential and type of institution separately. The preliminary estimates use institutions that reported consistently across the years compared. Final figures are due in January. There’s already a useful distinction for anyone planning programs. A college can attract more high school students while a particular age group or major heads in the other direction.",
+      "preview": "In the preliminary fall 2026 figures, community college enrollment rose 5.2 percent among students age 17 and younger. Enrollment among 18-year-olds fell 0.7 percent. If you’re trying to understand who is coming through your college’s doors, the ages give you two very different answers from the same report.",
+      "source": "National Student Clearinghouse Research Center, October 29",
+      "sourceUrl": "https://nscresearchcenter.org/prelim-fall-enrollment-trends/",
+      "sourceLinks": [
+        {
+          "label": "National Student Clearinghouse Research Center, October 29",
+          "url": "https://nscresearchcenter.org/prelim-fall-enrollment-trends/"
+        },
+        {
+          "label": "Matthew Dembicki, Community College Daily, October 29",
+          "url": "https://www.ccdaily.com/2026/10/an-early-look-at-fall-enrollments/"
+        }
+      ],
+      "category": "Insights & Trends",
+      "imageAlt": "Enrollment rose. Fewer 18-year-olds.",
+      "canonicalSlug": "the-enrollment-average-hides-where-students-are-going",
+      "imageUrl": "/images/innovation-pulse/2026-10-30/story-2.jpg",
+      "storyId": "IHE-STORY-2026-10-30-002",
+      "selectionId": "2"
+    },
+    {
+      "headline": "Few U.S. health AI programs describe teaching how patient records are made",
+      "summary": "A review of public materials for 36 American health AI programs found that 29 described ethics content and six covered how clinical data get made. For someone evaluating a curriculum, that raises a more specific question about what students learn about the people and practices behind patient records.\n\nAn MIT course brings students alongside intensive care clinicians to see how data enter a patient’s record. A University of Florida course asks whose data are used and how bias in those data can lead to unfair results from an algorithm. In their October 29 preprint, Raffaele Giancotti and colleagues distinguish that kind of teaching from lessons about managing records or recognizing gaps in a dataset.\n\nTwo reviewers independently examined public materials for 36 programs at 21 universities after a search from April through July 2026. In those public descriptions, 29 programs covered ethics. Eight covered the origins or limitations of a dataset, including six that examined the circumstances in which the data were created. Among the 29 that advertised ethics, 22 fell short of that origins-or-limitations measure. All seven master’s programs fell short, too.\n\nThe authors recommend publishing full syllabi with stated learning outcomes and reviewing them regularly. They plan to repeat the survey annually. A complete syllabus gives a program director or prospective student something concrete to look for. Do students learn to ask how the patient records came to exist and whose experience those records can represent?",
+      "preview": "A review of public materials for 36 American health AI programs found that 29 described ethics content and six covered how clinical data get made. For someone evaluating a curriculum, that raises a more specific question about what students learn about the people and practices behind patient records.",
+      "source": "Giancotti and colleagues, full original preprint",
+      "sourceUrl": "https://arxiv.org/pdf/2610.39606",
+      "sourceLinks": [
+        {
+          "label": "Giancotti and colleagues, full original preprint",
+          "url": "https://arxiv.org/pdf/2610.39606"
+        },
+        {
+          "label": "archive and submission history",
+          "url": "https://arxiv.org/abs/2610.39606"
+        }
+      ],
+      "category": "Ethical AI",
+      "imageAlt": "Where did the patient data come from?",
+      "imageUrl": "/images/innovation-pulse/2026-10-30/story-14.jpg",
+      "storyId": "IHE-STORY-2026-10-30-014",
+      "selectionId": "14"
+    },
+    {
+      "headline": "Before comparing AI scores, see what Rosalind-6’s test measured",
+      "summary": "OpenAI tested Rosalind-6 and Rosalind-5.5 on the same 94 life-science research problems. At the highest reasoning setting tested, their average scores were 61.3 percent and 44 percent, respectively.\n\nSix other questions were set aside for possible issues with the tasks or testing environment. In its October 30 system card, OpenAI also says Rosalind-6 shares its underlying model weights with GPT-6 Astra. It used no additional training data or further post-training for the offering.\n\nThe research service has its own access conditions. OpenAI says eligibility stayed the same and that it reviews proposed work, organizational oversight and security. Qualified people must review what the model produces before it informs experiments, publications or consequential decisions.\n\nThe card reports gains on separate assessments involving chemical structures and biological data analysis. The latter used a setup different from the released service. A useful reading of the card keeps the comparison as specific as the tests are. It tells a team where it saw a gain and what it would have to put in place to review work from the service.",
+      "preview": "OpenAI tested Rosalind-6 and Rosalind-5.5 on the same 94 life-science research problems. At the highest reasoning setting tested, their average scores were 61.3 percent and 44 percent, respectively.",
+      "source": "OpenAI, original Rosalind-6 system card",
+      "sourceUrl": "https://deploymentsafety.openai.com/gpt-rosalind-6",
+      "sourceLinks": [
+        {
+          "label": "OpenAI, original Rosalind-6 system card",
+          "url": "https://deploymentsafety.openai.com/gpt-rosalind-6"
+        },
+        {
+          "label": "full system-card PDF",
+          "url": "https://deploymentsafety.openai.com/gpt-rosalind-6/gpt-rosalind-6.pdf"
+        }
+      ],
+      "category": "Beyond Ed",
+      "imageAlt": "What did the AI score measure? 61.3% Rosalind-6 44.0% Rosalind-5.5",
+      "imageUrl": "/images/innovation-pulse/2026-10-30/story-29.jpg",
+      "storyId": "IHE-STORY-2026-10-30-029",
+      "selectionId": "29"
+    },
+    {
+      "headline": "Genie 4 lets filmmakers test new lighting while a shot plays",
+      "summary": "In its Genie 4 research preview, Google DeepMind describes how filmmakers can change the lighting while a generated scene keeps unfolding. The live simulation lets them try variations on a shot and see what each change does to the next moment.\n\nA separate DeepMind demonstration gives a sense of how a generated world responds. A river, flowers and hills look as if they’re made of stained glass, and the viewpoint can move through the scene. DeepMind announced the experimental model on October 27. Users can move with a keyboard or steer events with text, including changes to the camera, dialogue and action. The model generates ambient sounds, music and responsive dialogue alongside the images.\n\nDeepMind also describes using Gemini to help track a sequence. Gemini looks at the frames Genie has produced, breaks a goal into steps and checks whether each step happened. When someone changes the direction, it can revise the plan as the model keeps generating the scene. DeepMind says that objects and their positions can still drift in longer sessions.\n\nGenie 4 is an experimental preview for trusted testers. What the filmmakers’ tests show is a way to try out a scene before committing to it. They can choose where to look, listen to how the world responds and take the next moment in another direction.",
+      "preview": "In its Genie 4 research preview, Google DeepMind describes how filmmakers can change the lighting while a generated scene keeps unfolding. The live simulation lets them try variations on a shot and see what each change does to the next moment.",
+      "source": "Google DeepMind: Genie 4 research announcement",
+      "sourceUrl": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
+      "sourceLinks": [
+        {
+          "label": "Google DeepMind: Genie 4 research announcement",
+          "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"
+        },
+        {
+          "label": "Google DeepMind: Genie 4 model and demonstrations",
+          "url": "https://deepmind.google/models/genie/"
+        }
+      ],
+      "category": "Beyond Ed",
+      "imageAlt": "Change the light while the scene keeps playing.",
+      "imageUrl": "/images/innovation-pulse/2026-10-30/story-26.jpg",
+      "storyId": "IHE-STORY-2026-10-30-026",
+      "selectionId": "26"
+    },
+    {
+      "headline": "Which hazardous inspections can a walking robot take on?",
+      "summary": "ANYmal X is certified to operate in specified hazardous gas atmospheres where a spark could cause an explosion. The walking robot can collect routine readings and send them to the maintenance systems crews already use.\n\nOn October 27, ANYbotics announced customer deliveries of ANYmal X, including shipments to Equinor and DSM-Firmenich. The certification applies to specified gas atmospheres in ATEX Zones 1 and 2. The company describes protective enclosures for its computer, battery and leg motors, along with grounding and temperature monitoring. Charging and refilling the protective nitrogen supply take place outside the hazardous area.\n\nOn a route, visual images and thermal readings can go into the same equipment record. Sound sensors can help find signs of a leak or unusual equipment noise, and an optional module measures gases. ANYbotics says its Shift platform organizes those findings by equipment, so a maintenance team can compare a new reading with what it saw last time.\n\nThose pieces explain when a robot inspection can be useful. It can make routine observations in an area people would otherwise have to enter, then bring the findings back in a form the maintenance team can act on. The next time a reading changes, the team has a record to compare it with.",
+      "preview": "ANYmal X is certified to operate in specified hazardous gas atmospheres where a spark could cause an explosion. The walking robot can collect routine readings and send them to the maintenance systems crews already use.",
+      "source": "ANYbotics: customer delivery announcement",
+      "sourceUrl": "https://www.anybotics.com/news/anymal-x-launch/",
+      "sourceLinks": [
+        {
+          "label": "ANYbotics: customer delivery announcement",
+          "url": "https://www.anybotics.com/news/anymal-x-launch/"
+        },
+        {
+          "label": "ANYbotics: ANYmal X specifications and certification scope",
+          "url": "https://www.anybotics.com/robotics/anymal-x/"
+        }
+      ],
+      "category": "Beyond Ed",
+      "imageAlt": "Which hazardous checks can a robot handle?",
+      "imageUrl": "/images/innovation-pulse/2026-10-30/story-53.jpg",
+      "storyId": "IHE-STORY-2026-10-30-053",
+      "selectionId": "53"
+    }
+  ],
+  "hook": "What educators are trying, what researchers are finding, and where AI fits."
+}

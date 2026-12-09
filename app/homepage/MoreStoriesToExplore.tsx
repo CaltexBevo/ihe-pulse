@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 import {
   formatShortDate,
-  generateSlug,
+  getStorySlug,
   getAllStoriesAggregated,
   getEpisodeByDate,
   type AggregatedStory,
+  type InnovationPulseEpisode,
 } from '@/lib/data/innovation-pulse';
 import { mapToV4Category } from '@/lib/data/innovation-pulse-types';
 import { getHomepageEpisodeStories, getHomepageStoryHref } from '@/lib/homepagePulse';
@@ -28,18 +29,18 @@ const latestArt: Record<string, string> = {
 function getLatestStories(stories: AggregatedStory[]) {
   const used = new Set<string>();
   return stories.filter(story => {
-    const slug = generateSlug(story.title);
+    const slug = getStorySlug(story);
     if (used.has(slug)) return false;
     used.add(slug);
     return true;
   }).slice(0, 3).map(story => {
-    const slug = generateSlug(story.title);
+    const slug = getStorySlug(story);
     return {
       title: story.title,
       href: `/innovation-pulse/story/${slug}`,
       date: formatShortDate(story.publishedAt || story.date),
       category: mapToV4Category(story.category),
-      image: story.omitImage ? undefined : latestArt[slug]
+      image: story.omitImage ? undefined : !story.canonicalSlug && latestArt[slug]
         ? `/images/wavelength/home/${latestArt[slug]}.webp`
         : story.image || undefined,
     };
@@ -55,23 +56,25 @@ function getArchiveStories() {
   });
 }
 
-function getStoryRailContent() {
+function getStoryRailContent(episode: InnovationPulseEpisode | null = null) {
   const stories = getAllStoriesAggregated();
   return {
     latest: getLatestStories(stories),
     archive: getArchiveStories(),
-    covers: getHomepageStoryCovers(stories),
+    covers: getHomepageStoryCovers(stories, episode),
   };
 }
 
-export default async function MoreStoriesToExplore({ funding }: { funding: ReactNode }) {
+type StoryRailProps = { funding: ReactNode; episode?: InnovationPulseEpisode | null };
+
+export default async function MoreStoriesToExplore({ funding, episode }: StoryRailProps) {
   const ranking = await getMostViewedStories();
   const rankingDate = ranking && new Date(ranking.until).toLocaleString('en-US', {
     timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric',
   });
-  return <StoryRail {...getStoryRailContent()} ranked={ranking?.articles} rankingDate={rankingDate || undefined} funding={funding} />;
+  return <StoryRail {...getStoryRailContent(episode)} ranked={ranking?.articles} rankingDate={rankingDate || undefined} funding={funding} />;
 }
 
-export function ArchiveStoriesSidebar({ funding }: { funding: ReactNode }) {
-  return <StoryRail {...getStoryRailContent()} funding={funding} />;
+export function ArchiveStoriesSidebar({ funding, episode }: StoryRailProps) {
+  return <StoryRail {...getStoryRailContent(episode)} funding={funding} />;
 }

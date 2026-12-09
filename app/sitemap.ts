@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getAllEpisodes, getAllStoriesAggregated, generateSlug } from '@/lib/data/innovation-pulse';
+import { getAllEpisodes, getAllStoriesAggregated, getStorySlug } from '@/lib/data/innovation-pulse';
 import { FEATURED_COVERAGE } from '@/lib/data/featured-coverage';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const storyPages = getAllStoriesAggregated().map(story => ({
-    url: `${baseUrl}/innovation-pulse/story/${generateSlug(story.title)}`,
+    url: `${baseUrl}/innovation-pulse/story/${getStorySlug(story)}`,
     lastModified: new Date((story.publishedAt || story.date) + 'T12:00:00Z'),
     changeFrequency: 'monthly' as const,
     priority: 0.7,

@@ -94,6 +94,8 @@ export interface StorySourceLink {
 
 export interface DeepDive {
   title: string;
+  canonicalSlug?: string;
+  imageAlt?: string;
   summary: string;
   preview?: string;
   source: string;
@@ -113,6 +115,8 @@ export interface DeepDive {
 
 export interface QuickHit {
   title: string;
+  canonicalSlug?: string;
+  imageAlt?: string;
   summary: string;
   preview?: string;
   source: string;
@@ -160,6 +164,8 @@ export interface InnovationPulseEpisode {
   editionNumber?: number;
   /** Explicit false keeps a website-only release out of the podcast feed. */
   podcastFeedEnabled?: boolean;
+  /** Number of stories heard in the recording when the edition includes web-only stories. */
+  broadcastStoryCount?: number;
   weekCovered?: string; // Format: "2026-05-23/2026-05-29"
 }
 
@@ -284,6 +290,11 @@ export function generateSlug(title: string): string {
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-')
     .slice(0, 60);
+}
+
+/** Keep published article URLs stable when their editorial headlines change. */
+export function getStorySlug(story: { title: string; canonicalSlug?: string }): string {
+  return story.canonicalSlug || generateSlug(story.title);
 }
 
 // ── V4 Category Types & Utilities (Client-Safe) ───────────────────────────────
