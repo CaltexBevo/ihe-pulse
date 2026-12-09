@@ -37,7 +37,7 @@ function grant(input: GrantInput): InnovationGrantOpportunity {
         ? ["2026-08-30"]
         : inventoryOrigin === "recurring-watchlist"
           ? ["2026-08-30", "2026-08-31", "2026-09-22", "2026-11-27", "2026-11-30", "2026-12-02"]
-          : ["2026-08-31", "2026-09-07", "2026-09-14", "2026-09-15", "2026-09-22", "2026-09-28", "2026-10-03", "2026-10-06", "2026-10-09", "2026-10-12", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-21", "2026-10-23", "2026-10-26", "2026-10-28", "2026-10-30", "2026-11-02", "2026-11-06", "2026-11-09", "2026-11-11", "2026-11-13", "2026-11-17", "2026-11-20", "2026-11-23", "2026-11-25", "2026-11-27", "2026-11-30", "2026-12-02", "2026-12-04"];
+          : ["2026-08-31", "2026-09-07", "2026-09-14", "2026-09-15", "2026-09-22", "2026-09-28", "2026-10-03", "2026-10-06", "2026-10-09", "2026-10-12", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-21", "2026-10-23", "2026-10-26", "2026-10-28", "2026-10-30", "2026-11-02", "2026-11-06", "2026-11-09", "2026-11-11", "2026-11-13", "2026-11-17", "2026-11-20", "2026-11-23", "2026-11-25", "2026-11-27", "2026-11-30", "2026-12-02", "2026-12-04", "2026-12-09"];
 
   if (!expectedPortalAddedDates.includes(input.portalAddedDate)) {
     throw new Error(
@@ -993,7 +993,7 @@ export const innovationGrants: InnovationGrantOpportunity[] = [
   grant({
     id: 71,
     portalAddedDate: "2026-08-30",
-    lastVerified: "Dec 6, 2026",
+    lastVerified: "Dec 9, 2026",
     recommendationRank: 12,
     title: "NSF Innovation in Two-Year College STEM Education",
     source: "U.S. National Science Foundation",
@@ -1023,7 +1023,7 @@ export const innovationGrants: InnovationGrantOpportunity[] = [
   grant({
     id: 72,
     portalAddedDate: "2026-08-30",
-    lastVerified: "Dec 6, 2026",
+    lastVerified: "Dec 9, 2026",
     recommendationRank: 2,
     title: "NSF IUSE: EDU: January 2027 tracks",
     source: "U.S. National Science Foundation",
@@ -1260,7 +1260,7 @@ export const innovationGrants: InnovationGrantOpportunity[] = [
   grant({
     id: 80,
     portalAddedDate: "2026-08-31",
-    lastVerified: "Dec 6, 2026",
+    lastVerified: "Dec 9, 2026",
     recommendationRank: 10,
     title: "USDA NIFA Tribal Colleges Research Grant Program",
     source: "USDA National Institute of Food and Agriculture",
@@ -1602,7 +1602,7 @@ grant({
   grant({
     id: 91,
     portalAddedDate: "2026-09-14",
-    lastVerified: "Dec 6, 2026",
+    lastVerified: "Dec 9, 2026",
     recommendationRank: 19,
     title: "NSF Computing Education Research",
     source: "U.S. National Science Foundation",
@@ -1820,7 +1820,7 @@ grant({
   }),
   grant({
       "portalAddedDate": "2026-09-15",
-      "lastVerified": "Dec 6, 2026",
+      "lastVerified": "Dec 9, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Focused corporate sweep, verified Sep. 15",
       "scopeDisposition": "included",
@@ -1936,7 +1936,7 @@ grant({
   }),
 grant({
       "portalAddedDate": "2026-09-15",
-      "lastVerified": "Dec 6, 2026",
+      "lastVerified": "Dec 9, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Focused corporate sweep, verified Sep. 15",
       "scopeDisposition": "included",
@@ -1974,7 +1974,7 @@ grant({
   grant({
       "id": 101,
       "portalAddedDate": "2026-09-22",
-      "lastVerified": "Dec 6, 2026",
+      "lastVerified": "Dec 9, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Monday discovery, Sep. 21, 2026",
       "scopeDisposition": "included",
@@ -2053,7 +2053,7 @@ grant({
   grant({
       "id": 103,
       "portalAddedDate": "2026-09-22",
-      "lastVerified": "Dec 6, 2026",
+      "lastVerified": "Dec 9, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Monday discovery, Sep. 21, 2026",
       "scopeDisposition": "included",
@@ -2805,7 +2805,7 @@ grant({
   grant({
     id: 126,
     portalAddedDate: "2026-10-14",
-    lastVerified: "Dec 6, 2026",
+    lastVerified: "Dec 9, 2026",
     recommendationRank: 49,
     title: "Integrated Data Systems & Services (IDSS)",
     source: "National Science Foundation",
@@ -2862,7 +2862,7 @@ grant({
   grant({
     id: 128,
     portalAddedDate: "2026-10-15",
-    lastVerified: "Dec 6, 2026",
+    lastVerified: "Dec 9, 2026",
     recommendationRank: 9,
     title: "NSF Tribal Colleges and Universities Program: 2026–27 rolling tracks",
     source: "U.S. National Science Foundation",
@@ -2988,7 +2988,7 @@ grant({
   grant({
     id: 132,
     portalAddedDate: "2026-10-21",
-    lastVerified: "Dec 6, 2026",
+    lastVerified: "Dec 9, 2026",
     recommendationRank: 46,
     title: "Tulane CELT Graduate Pedagogy Development Grant: 2026–27",
     source: "Tulane University Center for Engaged Learning and Teaching",
@@ -3176,7 +3176,7 @@ grant({
   grant({
     "id": 138,
     "portalAddedDate": "2026-10-30",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "recommendationRank": 35,
     "title": "CU Denver IRC Faculty Professional Development Grant",
     "source": "University of Colorado Denver Center for Faculty Development & Advancement",
@@ -3260,7 +3260,7 @@ grant({
     "applicationStatus": "open-now",
     "announcementWindow": "Broad discovery, Nov. 13, 2026",
     "portalAddedDate": "2026-11-13",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "inventoryOrigin": "weekly-new",
     "scopeDisposition": "included",
     "announcedDate": "Current 2026–27 call; exact announcement date not stated",
@@ -3279,9 +3279,9 @@ grant({
       "scope": "institution-only"
     },
     "applicationAccess": "The public CATL Conference Travel Grant form includes separate options for Professional Development and Dissemination and reaches a Submit control. No personal data was entered or submitted.",
-    "deadline": "Next review Dec. 7, 2026; later reviews Feb. 8 and June 7, 2027. Cutoff time and time zone not stated.",
+    "deadline": "Next review Feb. 8, 2027. Later review June 7, 2027. Cutoff time and time zone not stated.",
     "deadlineTimeZone": "Not stated in the official source",
-    "priorityDeadlineDate": "2026-12-07",
+    "priorityDeadlineDate": "2027-02-08",
     "finalDeadlineDate": "2027-06-07",
     "audiences": [
       "four-year-colleges-universities",
@@ -3297,13 +3297,13 @@ grant({
     "qualifiers": [
       "Complete the post-grant form with an impact overview and receipts after the conference and by the end of that semester."
     ],
-    "sourceNotes": "Current official program page and shared public application checked Nov. 13. Four scheduled review dates are Sept. 7 and Dec. 7, 2026, Feb. 8 and June 7, 2027; the elapsed September round is not an active deadline. These are distinct grant purposes within one form, not duplicate records. Per-award caps only; no published program pool or aggregate inferred."
+    "sourceNotes": "Current official program page and shared public application checked Nov. 13. Four scheduled review dates are Sept. 7 and Dec. 7, 2026, Feb. 8 and June 7, 2027. The September and December reviews have passed. These are distinct grant purposes within one form, not duplicate records. Per-award caps only; no published program pool or aggregate inferred."
   }),
   grant({
     "applicationStatus": "open-now",
     "announcementWindow": "Broad discovery, Nov. 13, 2026",
     "portalAddedDate": "2026-11-13",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "inventoryOrigin": "weekly-new",
     "scopeDisposition": "included",
     "announcedDate": "Current 2026–27 call; exact announcement date not stated",
@@ -3322,9 +3322,9 @@ grant({
       "scope": "institution-only"
     },
     "applicationAccess": "The public CATL Conference Travel Grant form includes separate options for Professional Development and Dissemination and reaches a Submit control. No personal data was entered or submitted.",
-    "deadline": "Next review Dec. 7, 2026; later reviews Feb. 8 and June 7, 2027. Cutoff time and time zone not stated.",
+    "deadline": "Next review Feb. 8, 2027. Later review June 7, 2027. Cutoff time and time zone not stated.",
     "deadlineTimeZone": "Not stated in the official source",
-    "priorityDeadlineDate": "2026-12-07",
+    "priorityDeadlineDate": "2027-02-08",
     "finalDeadlineDate": "2027-06-07",
     "audiences": [
       "four-year-colleges-universities",
@@ -3340,12 +3340,12 @@ grant({
     "qualifiers": [
       "Complete the post-grant reimbursement form with an impact overview and receipts by the end of the conference semester, and share the work with the Elon teaching community."
     ],
-    "sourceNotes": "Current official program page and shared public application checked Nov. 13. Four scheduled review dates are Sept. 7 and Dec. 7, 2026, Feb. 8 and June 7, 2027; the elapsed September round is not an active deadline. These are distinct grant purposes within one form, not duplicate records. Per-award caps only; no published program pool or aggregate inferred."
+    "sourceNotes": "Current official program page and shared public application checked Nov. 13. Four scheduled review dates are Sept. 7 and Dec. 7, 2026, Feb. 8 and June 7, 2027. The September and December reviews have passed. These are distinct grant purposes within one form, not duplicate records. Per-award caps only; no published program pool or aggregate inferred."
   }),
   grant({
       "id": 153,
       "portalAddedDate": "2026-11-17",
-      "lastVerified": "Dec 6, 2026",
+      "lastVerified": "Dec 9, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Broad discovery, Nov. 17, 2026",
       "scopeDisposition": "included",
@@ -3388,7 +3388,7 @@ grant({
   grant({
     "id": 154,
     "portalAddedDate": "2026-11-20",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "inventoryOrigin": "weekly-new",
     "announcementWindow": "Broad discovery, Nov. 20, 2026",
     "scopeDisposition": "included",
@@ -3561,7 +3561,7 @@ innovationGrants.push(
   }),
   grant({
     "portalAddedDate": "2026-11-09",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "source": "Western Michigan University Office of Faculty Development",
     "officialUrl": "https://wmich.edu/x/teaching-learning/faculty-development/grants",
     "announcedDate": "2026–27 cycle; announcement date not stated",
@@ -3600,7 +3600,7 @@ innovationGrants.push(
   }),
   grant({
     "portalAddedDate": "2026-11-09",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "source": "Western Michigan University Office of Faculty Development",
     "officialUrl": "https://wmich.edu/x/teaching-learning/faculty-development/grants",
     "announcedDate": "2026–27 cycle; announcement date not stated",
@@ -3639,7 +3639,7 @@ innovationGrants.push(
   }),
   grant({
     "portalAddedDate": "2026-11-09",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "source": "Western Michigan University Office of Faculty Development",
     "officialUrl": "https://wmich.edu/x/teaching-learning/faculty-development/grants",
     "announcedDate": "2026–27 cycle; announcement date not stated",
@@ -3681,7 +3681,7 @@ innovationGrants.push(
 innovationGrants.push(
   grant({
     "portalAddedDate": "2026-11-11",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "applicationStatus": "open-now",
     "inventoryOrigin": "weekly-new",
     "announcementWindow": "Broad discovery, Nov. 11, 2026",
@@ -3729,7 +3729,7 @@ innovationGrants.push(
   }),
   grant({
     "portalAddedDate": "2026-11-11",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "applicationStatus": "open-now",
     "inventoryOrigin": "weekly-new",
     "announcementWindow": "Broad discovery, Nov. 11, 2026",
@@ -3855,7 +3855,7 @@ innovationGrants.push(
   "bestFit": "Texas State instructors integrating AnatomyXR or their substantially complete XR experience into a course.",
   "eligibilityBadge": "Full-time Texas State faculty teaching the implementation course",
   "portalAddedDate": "2026-11-23",
-  "lastVerified": "Dec 6, 2026",
+  "lastVerified": "Dec 9, 2026",
   "inventoryOrigin": "weekly-new",
   "announcementWindow": "Broad discovery, Nov. 23, 2026",
   "scopeDisposition": "included",
@@ -3900,7 +3900,7 @@ innovationGrants.push(
   "bestFit": "UCSB instructors developing course materials or piloting instructional technology with an evaluation plan.",
   "eligibilityBadge": "UCSB instructors and instructor/graduate-student teams",
   "portalAddedDate": "2026-11-23",
-  "lastVerified": "Dec 6, 2026",
+  "lastVerified": "Dec 9, 2026",
   "inventoryOrigin": "weekly-new",
   "announcementWindow": "Broad discovery, Nov. 23, 2026",
   "scopeDisposition": "included",
@@ -3989,7 +3989,7 @@ innovationGrants.push(
   ],
   "bestFit": "Dartmouth instructors attending pedagogy workshops, seminars or conferences to improve teaching, course design or understanding of learning.",
   "portalAddedDate": "2026-11-25",
-  "lastVerified": "Dec 6, 2026",
+  "lastVerified": "Dec 9, 2026",
   "inventoryOrigin": "weekly-new",
   "announcementWindow": "Broad discovery, Nov. 25, 2026",
   "scopeDisposition": "included",
@@ -4044,7 +4044,7 @@ innovationGrants.push(
   "id": 159,
   "recommendationRank": 52,
   "portalAddedDate": "2026-11-27",
-  "lastVerified": "Dec 6, 2026"
+  "lastVerified": "Dec 9, 2026"
 }),
   grant({
   "title": "Stanford AI in Teaching and Learning Seed Grants: 2027\u201328 watchlist",
@@ -4126,7 +4126,7 @@ innovationGrants.push(
   "eligibilityBadge": "Missouri S&T faculty and departments",
   "sourceNotes": "Current complete official Spring 2027 call and November 5 announcement independently inspected November 30. Both publish the $150,000 combined pool and December 10 final deadline; the complete call specifies 11:59 p.m. CT. Public email submission instructions require a maximum five-page narrative, budget and justification, and chair/dean support letter. Projects begin Spring 2027 and finish by December 31, 2027; faculty compensation includes benefits and applicable institutional limits.",
   "qualifiers": [],
-  "lastVerified": "Dec 6, 2026",
+  "lastVerified": "Dec 9, 2026",
   "id": 161,
   "recommendationRank": 54,
   "portalAddedDate": "2026-11-30",
@@ -4199,7 +4199,7 @@ innovationGrants.push(
     "applicationAccess": "Email a single PDF letter of intent to CCSUgrants@ccsu.edu. Invited applicants follow the full proposal instructions in the current RFP.",
     "deadline": "Required letter of intent December 18, 2026 at noon. Invited full proposal March 5, 2027 at noon.",
     "deadlineTimeZone": "Not stated",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "finalDeadlineDate": "2026-12-18",
     "qualifiers": [],
     "recommendationRank": 56,
@@ -4240,7 +4240,7 @@ innovationGrants.push(
     "applicationAccess": "SUNY links to its Foundant portal, which requires an account. The application period opens January 1, 2027. The preparation checklist is available now.",
     "deadline": "March 3, 2027",
     "deadlineTimeZone": "Not stated",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "openDate": "2027-01-01",
     "finalDeadlineDate": "2027-03-03",
     "qualifiers": [],
@@ -4331,7 +4331,7 @@ innovationGrants.push(
     "applicationAccess": "Use Apply on Grants.gov from the official listing for ED-GRANTS-101526-001. The October 29 letter of intent was optional.",
     "deadline": "December 11, 2026 at 11:59:59 p.m. ET",
     "deadlineTimeZone": "Eastern Time",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "finalDeadlineDate": "2026-12-11",
     "qualifiers": [],
     "recommendationRank": 59,
@@ -4375,7 +4375,7 @@ innovationGrants.push(
     "applicationAccess": "Submit one proposal per institution. It may cover multiple programs at that institution. Include a commitment letter signed by the president or provost and by the dean or designated educator-preparation program leader. The funder posts the questions and instructions publicly. The application requires Google sign-in.",
     "deadline": "February 1, 2027 at 5:00 p.m. EST",
     "deadlineTimeZone": "Eastern Standard Time",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "finalDeadlineDate": "2027-02-01",
     "qualifiers": [
       "Applicants agree to the funder’s participation terms, including cooperation with case-study documentation."
@@ -4422,7 +4422,7 @@ innovationGrants.push(
     "applicationAccess": "The named 2027 application page is publicly visible. Sign in to start a proposal.",
     "deadline": "January 14, 2027 at 3:00 p.m. PST",
     "deadlineTimeZone": "Pacific Standard Time",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "finalDeadlineDate": "2027-01-14",
     "qualifiers": [],
     "recommendationRank": 61,
@@ -4447,7 +4447,7 @@ innovationGrants.push(
     "portalAddedDate": "2026-12-04",
     "fundingType": "cash",
     "costShareRequirement": "Not stated in the official source.",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "qualifiers": [],
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
@@ -4498,7 +4498,7 @@ innovationGrants.push(
     "portalAddedDate": "2026-12-04",
     "fundingType": "cash",
     "costShareRequirement": "Not stated in the official source.",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "qualifiers": [],
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
@@ -4540,7 +4540,7 @@ innovationGrants.push(
     "portalAddedDate": "2026-12-04",
     "fundingType": "cash",
     "costShareRequirement": "Not stated in the official sources.",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "qualifiers": [],
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
@@ -4581,7 +4581,7 @@ innovationGrants.push(
     "portalAddedDate": "2026-12-04",
     "fundingType": "cash",
     "costShareRequirement": "Not stated in the official sources.",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "qualifiers": [],
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
@@ -4623,7 +4623,7 @@ innovationGrants.push(
     "portalAddedDate": "2026-12-04",
     "fundingType": "cash",
     "costShareRequirement": "Required match not stated. Providing information about institutional commitments or matches is optional. Applicants must attest that they are receiving no compensation for the proposed work, including a grant, release time or sabbatical. Related funding may support complementary work.",
-    "lastVerified": "Dec 6, 2026",
+    "lastVerified": "Dec 9, 2026",
     "qualifiers": [],
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
@@ -4665,6 +4665,360 @@ innovationGrants.push(
     "eligibilityBadge": "Connecticut higher education faculty",
     "sourceNotes": "The official overview and current named SmarterSelect application agree on the December 11 date. The portal specifies 11:59 p.m. EST, requires an applicant account to start, and publicly previews questions. Award sizes and variable Impact budgets are separate from past cumulative state funding. No official current-call cash pool is stated.",
     "finalDeadlineAt": "2026-12-12T04:59:00Z"
+  }),
+  grant({
+    "applicationStatus": "open-now",
+    "qualifiers": [],
+    "portalAddedDate": "2026-12-09",
+    "fundingType": "cash",
+    "lastVerified": "Dec 9, 2026",
+    "scopeDisposition": "included",
+    "inventoryOrigin": "weekly-new",
+    "id": 174,
+    "title": "AI and Teaching Grant Scheme: 2026–27",
+    "source": "University of Fribourg, Didactics and Digital Skills Service",
+    "officialUrl": "https://www.unifr.ch/didanum/en/service/projects/ai-and-teaching-grant-scheme/",
+    "applicationUrl": "https://www.unifr.ch/didanum/assets/public/files/FR_Formulaire_depot_projets_IA_Enseignement_2026-2027.docx",
+    "announcedDate": "Oct 28, 2026",
+    "announcedDateIso": "2026-10-28",
+    "announcementWindow": "Official terms dated October 28, 2026. Applications opened November 2, 2026.",
+    "openDate": "2026-11-02",
+    "awardAmount": "Up to CHF 8,000 per project. The current CHF 48,000 pool supports up to six projects.",
+    "eligibility": "Members of the University of Fribourg teaching or intermediate academic staff may apply individually or as a team. The project lead must belong to the university.",
+    "whatItFunds": "Projects that design, test or evaluate AI use in university teaching and learning, including student or instructor AI literacy, teaching resources and scholarship of teaching and learning.",
+    "geography": "University of Fribourg, Switzerland",
+    "locationEligibility": {
+      "scope": "institution-only"
+    },
+    "costShareRequirement": "Not stated.",
+    "applicationAccess": "Download the official application form and email the completed, signed document to the scheme coordinator as directed on the program page.",
+    "deadline": "January 31, 2027",
+    "deadlineTimeZone": "Not stated",
+    "finalDeadlineDate": "2027-01-31",
+    "recommendationRank": 67,
+    "audiences": [
+      "four-year-colleges-universities",
+      "faculty-teaching-centers"
+    ],
+    "innovationAreas": [
+      "ai-emerging-technology",
+      "teaching-learning",
+      "faculty-development",
+      "research-evidence-building"
+    ],
+    "bestFit": "University of Fribourg instructors who want funding and teaching support to try an AI-supported activity and assess what students learn.",
+    "eligibilityBadge": "University of Fribourg teaching and academic staff",
+    "sourceNotes": "Official program, four-page October 28 terms and application DOCX checked. Award administration requires a university third-party funds account. The Swiss franc pool is outside the U.S. dollar tally."
+  }),
+  grant({
+    "applicationStatus": "open-now",
+    "qualifiers": [],
+    "portalAddedDate": "2026-12-09",
+    "fundingType": "cash",
+    "lastVerified": "Dec 9, 2026",
+    "scopeDisposition": "included",
+    "inventoryOrigin": "weekly-new",
+    "id": 175,
+    "title": "Chancellor’s AI Catalyst Grants Program",
+    "source": "Texas A&M University System Chancellor’s Office",
+    "officialUrl": "https://hub.tamus.edu/aicatalyst/",
+    "applicationUrl": "https://tamus.kualihub.com/app/6adf55f8a405110298009feb/run",
+    "announcedDate": "Nov 11, 2026",
+    "announcedDateIso": "2026-11-11",
+    "announcementWindow": "The system released the RFP November 11, 2026.",
+    "awardAmount": "$25,000–$75,000 per award, with access to VISION computing and core technical support.",
+    "eligibility": "Faculty and staff at Texas A&M University System universities and state agencies. Collaborative proposals must identify a single lead member. Proposals require member CEO or designee approval and member CIO approval.",
+    "whatItFunds": "Development, testing and implementation of practical AI applications across education, student services, research support and operations, with measurable outcomes.",
+    "geography": "Texas A&M University System universities and state agencies, Texas, United States",
+    "locationEligibility": {
+      "scope": "institution-only"
+    },
+    "costShareRequirement": "Not stated.",
+    "applicationAccess": "Use the RFP’s linked Kuali form and submit one PDF with the proposal, budget and member approvals.",
+    "deadline": "January 29, 2027 at 5:00 p.m. Central Time",
+    "deadlineTimeZone": "Central Time",
+    "finalDeadlineDate": "2027-01-29",
+    "finalDeadlineAt": "2027-01-29T23:00:00Z",
+    "recommendationRank": 68,
+    "audiences": [
+      "four-year-colleges-universities",
+      "faculty-teaching-centers"
+    ],
+    "innovationAreas": [
+      "ai-emerging-technology",
+      "digital-transformation-infrastructure",
+      "student-success",
+      "teaching-learning",
+      "research-evidence-building"
+    ],
+    "bestFit": "System faculty and staff who need computing support and project funding to test an AI service, workflow or teaching tool and measure the results.",
+    "eligibilityBadge": "Texas A&M System faculty and staff",
+    "sourceNotes": "Official RFP sections 4 and 11–12 establish eligibility, the application route and cutoff. The linked Kuali landing returned 200. The funder’s $1 million spans two annual award cycles. The current-cycle amount is not stated separately."
+  }),
+  grant({
+    "applicationStatus": "open-now",
+    "qualifiers": [],
+    "portalAddedDate": "2026-12-09",
+    "fundingType": "cash",
+    "lastVerified": "Dec 9, 2026",
+    "scopeDisposition": "included",
+    "inventoryOrigin": "weekly-new",
+    "id": 176,
+    "title": "Success & Innovation Competitive Grants: FY 2027–28",
+    "source": "Tennessee Board of Regents",
+    "officialUrl": "https://www.tbr.edu/node/144635",
+    "applicationUrl": "https://grants.tbr.edu/submit/369005/si-competitive-grants-2028",
+    "announcedDate": "Oct 13, 2026",
+    "announcementWindow": "The RFP was released and applications opened October 13, 2026.",
+    "awardAmount": "Pathway caps range from $5,000 to $200,000. The competition has $1,000,000 available for new awards.",
+    "publishedProgramPoolUsd": 1000000,
+    "eligibility": "Tennessee Board of Regents community colleges and Tennessee Colleges of Applied Technology. Strategic Priority 2 requires a college president or vice president to lead. Additional colleges may participate as partners.",
+    "whatItFunds": "Reimbursement for approved costs to plan, pilot or expand approaches that advance student success and workforce development, including evidence building and shared learning across the system.",
+    "geography": "Tennessee Board of Regents colleges, Tennessee, United States",
+    "locationEligibility": {
+      "scope": "regional",
+      "jurisdictions": [
+        "TN"
+      ]
+    },
+    "costShareRequirement": "Not stated.",
+    "applicationAccess": "Open the FY 2027–28 opportunity in the funder’s Submittable portal. Applicants sign in or create an account to submit.",
+    "deadline": "March 1, 2027 at 11:59 p.m. Central Time",
+    "deadlineTimeZone": "Central Time",
+    "finalDeadlineDate": "2027-03-01",
+    "finalDeadlineAt": "2027-03-02T05:59:00Z",
+    "recommendationRank": 69,
+    "audiences": [
+      "community-colleges"
+    ],
+    "innovationAreas": [
+      "community-college-innovation",
+      "student-success",
+      "workforce-pathways",
+      "research-evidence-building",
+      "ai-emerging-technology"
+    ],
+    "bestFit": "Tennessee’s community and applied technology colleges looking to test a student-support or workforce strategy or expand a program with evidence behind it.",
+    "eligibilityBadge": "TBR community and applied technology colleges",
+    "sourceNotes": "Official 28-page RFP and public Submittable preview agree on the stated 11:59 p.m. Central cutoff and applicant scope. Submittable technically closes at midnight Central, at the end of the stated deadline minute. The preview explicitly identifies the current $1 million pool. The RFP splits expected awards by three strategic priorities.",
+    "announcedDateIso": "2026-10-13",
+    "openDate": "2026-10-13"
+  }),
+  grant({
+    "applicationStatus": "open-now",
+    "qualifiers": [],
+    "portalAddedDate": "2026-12-09",
+    "fundingType": "cash",
+    "lastVerified": "Dec 9, 2026",
+    "scopeDisposition": "included",
+    "inventoryOrigin": "weekly-new",
+    "locationEligibility": {
+      "scope": "institution-only"
+    },
+    "audiences": [
+      "four-year-colleges-universities",
+      "faculty-teaching-centers"
+    ],
+    "costShareRequirement": "Not stated.",
+    "id": 177,
+    "title": "Bearcats AI Grant Program",
+    "source": "University of Cincinnati",
+    "officialUrl": "https://ai.uc.edu/grants",
+    "applicationUrl": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=bC4i9cZf60iPA3PbGCA7Y6JGrwzanDJJqNRREspBKxlUNllTTEQwWFpSUUtVTTFVRzZDVDdENFdGMi4u",
+    "announcedDate": "Not stated",
+    "announcementWindow": "Applications opened November 16, 2026.",
+    "openDate": "2026-11-16",
+    "awardAmount": "Up to $10,000 for Innovation Grants. Enterprise AI projects may receive technical support, shared resources or funding based on review.",
+    "eligibility": "University of Cincinnati faculty, staff and students. Faculty or staff sponsorship is recommended for students seeking implementation support.",
+    "whatItFunds": "AI pilots, prototypes and larger institutional projects that improve instruction, advising, student experience or operations or advance responsible AI practices.",
+    "geography": "University of Cincinnati, Ohio, United States",
+    "applicationAccess": "Use the institution-linked Microsoft Forms application and sign in with an eligible university account. The program page also links a downloadable application preview.",
+    "deadline": "January 4, 2027",
+    "deadlineTimeZone": "Not stated",
+    "finalDeadlineDate": "2027-01-04",
+    "recommendationRank": 70,
+    "innovationAreas": [
+      "ai-emerging-technology",
+      "teaching-learning",
+      "student-success",
+      "digital-transformation-infrastructure"
+    ],
+    "bestFit": "Cincinnati faculty, staff and students who can test how an AI tool improves a course, student service or campus process.",
+    "eligibilityBadge": "University of Cincinnati faculty, staff and students",
+    "sourceNotes": "The official current call links both the Microsoft form and an eight-page application preview. The exact form reaches Microsoft institutional sign-in in Chrome. No education-only limit is applied to the program and no cash pool is stated."
+  }),
+  grant({
+    "applicationStatus": "open-now",
+    "qualifiers": [],
+    "portalAddedDate": "2026-12-09",
+    "fundingType": "cash",
+    "lastVerified": "Dec 9, 2026",
+    "scopeDisposition": "included",
+    "inventoryOrigin": "weekly-new",
+    "locationEligibility": {
+      "scope": "institution-only"
+    },
+    "audiences": [
+      "four-year-colleges-universities",
+      "faculty-teaching-centers"
+    ],
+    "costShareRequirement": "Not stated.",
+    "id": 178,
+    "title": "TLC Didactic Innovation Grant: Academic Citizenship",
+    "source": "University of Amsterdam Teaching & Learning Centre",
+    "officialUrl": "https://tlc.uva.nl/en/article/uva-onderwijsinnovatie-beurs/",
+    "applicationUrl": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=zcrxoIxhA0S5RXb7PWh05Yt0_IT14bBDk3GYt70M7rRUMEQ4NjczUTc5Vk9RQlNNU1JZQzFBODRTWSQlQCN0PWcu",
+    "announcedDate": "Not stated",
+    "announcementWindow": "The 2026–27 application round opened December 1, 2026.",
+    "openDate": "2026-12-01",
+    "awardAmount": "Six project awards with budgets based on the submitted proposals, plus three hours of educational coaching per project. No award amount stated.",
+    "eligibility": "University of Amsterdam educators or employees, individually or as teams, with a role in developing one or more courses. Applicants need at least a 0.5 FTE appointment for the project duration and supervisor permission.",
+    "whatItFunds": "Testing and evaluating new teaching approaches that strengthen academic citizenship, such as examining ethical questions, working with societal partners or critically assessing use of generative AI.",
+    "geography": "University of Amsterdam, Netherlands",
+    "applicationAccess": "Complete the publicly visible TLC 2027 application form linked by the funder. Awardees must confirm that their supervisor permits time for the project.",
+    "deadline": "January 29, 2027",
+    "deadlineTimeZone": "Not stated",
+    "finalDeadlineDate": "2027-01-29",
+    "recommendationRank": 71,
+    "innovationAreas": [
+      "teaching-learning",
+      "faculty-development",
+      "ai-emerging-technology"
+    ],
+    "bestFit": "University of Amsterdam educators who need a project budget and coaching to test a teaching practice that strengthens how students examine evidence or engage with different perspectives.",
+    "eligibilityBadge": "University of Amsterdam educators and employees",
+    "sourceNotes": "The official call establishes both application dates, six awards and criteria. Chrome rendered the current named 2027 Microsoft Forms application and its first questions. The funder states no individual award value or overall pool."
+  }),
+  grant({
+    "applicationStatus": "open-now",
+    "qualifiers": [
+      "Speaker honoraria are limited to $200 per speaker. Speaker travel reimbursement covers only travel to and from New Orleans. Food qualifies only when essential to a learning objective in the syllabus.",
+      "The funded activity must include a class session. Awardees sign an agreement, submit financial documentation and administer an anonymous student evaluation."
+    ],
+    "portalAddedDate": "2026-12-09",
+    "fundingType": "cash",
+    "lastVerified": "Dec 9, 2026",
+    "scopeDisposition": "included",
+    "inventoryOrigin": "weekly-new",
+    "locationEligibility": {
+      "scope": "institution-only"
+    },
+    "audiences": [
+      "four-year-colleges-universities",
+      "faculty-teaching-centers"
+    ],
+    "costShareRequirement": "Not stated.",
+    "id": 179,
+    "title": "Classroom Enhancement Grant: Spring 2027",
+    "source": "Tulane University Center for Engaged Learning & Teaching",
+    "officialUrl": "https://celt.tulane.edu/funding",
+    "applicationUrl": "https://airtable.com/appgFi46zcg2nWclu/pagDi3RhHselqFTSP/form",
+    "announcedDate": "Not stated",
+    "announcementWindow": "The spring application opened November 1, 2026.",
+    "openDate": "2026-11-01",
+    "awardAmount": "Up to $500 per request as a reimbursement.",
+    "eligibility": "Tulane full- or part-time faculty for undergraduate and graduate courses. Graduate students and postdoctoral fellows may apply if they are the faculty of record. Service Learning, TIDES and Honors Colloquium courses are excluded.",
+    "whatItFunds": "Course-related classroom equipment or learning activities that directly support the curriculum and actively engage students.",
+    "geography": "Tulane University, Louisiana, United States",
+    "applicationAccess": "Submit the official public Airtable application for Spring 2027. The funding page links the current RFP and application.",
+    "deadline": "Priority consideration December 30, 2026 at 11:59 p.m. CST. Final deadline January 22, 2027 at 11:59 p.m. CST.",
+    "deadlineTimeZone": "Central Standard Time",
+    "finalDeadlineDate": "2027-01-22",
+    "finalDeadlineAt": "2027-01-23T05:59:00Z",
+    "priorityDeadlineDate": "2026-12-30",
+    "recommendationRank": 72,
+    "innovationAreas": [
+      "teaching-learning",
+      "student-success",
+      "faculty-development"
+    ],
+    "bestFit": "Tulane instructors who need a small reimbursement to make a course-related activity more hands-on for students.",
+    "eligibilityBadge": "Tulane faculty and eligible instructors of record",
+    "sourceNotes": "Official program page, spring RFP in Box and live named Airtable form agree on the priority and regular deadlines. The spring RFP specifies the $500 cap and eligibility. The separately listed CELT Graduate Pedagogy Development Grant is existing record 132."
+  }),
+  grant({
+    "applicationStatus": "open-now",
+    "qualifiers": [],
+    "portalAddedDate": "2026-12-09",
+    "fundingType": "cash",
+    "lastVerified": "Dec 9, 2026",
+    "scopeDisposition": "included",
+    "inventoryOrigin": "weekly-new",
+    "locationEligibility": {
+      "scope": "institution-only"
+    },
+    "audiences": [
+      "four-year-colleges-universities",
+      "faculty-teaching-centers"
+    ],
+    "costShareRequirement": "Not stated.",
+    "id": 180,
+    "title": "Faculty Advancement Seed Grants: 2027",
+    "source": "Duke University Office for Faculty Advancement",
+    "officialUrl": "https://facultyadvancement.duke.edu/duke-faculty-experience/seed-grants/2027-faculty-advancement-seed-grants-request-proposals/",
+    "applicationUrl": "https://duke.kualibuild.com/app/67098f77a01e32014d35224f/run",
+    "announcedDate": "Not stated",
+    "announcementWindow": "The 2027 RFP and linked submission form are available.",
+    "awardAmount": "$5,000–$15,000 per award.",
+    "eligibility": "Duke regular-rank faculty in eligible schools or academic units. School of Medicine principal investigators must hold a basic-science or other eligible academic-unit appointment. Eligible clinical faculty may partner as co-investigators. Unit-leader support is required.",
+    "whatItFunds": "Faculty-led workshops, resources, events and other approaches to strengthen academic community, engagement and the faculty experience across or within academic units.",
+    "geography": "Duke University, North Carolina, United States",
+    "applicationAccess": "Use the Office for Faculty Advancement’s Kuali submission form. Duke NetID sign-in is required.",
+    "deadline": "January 12, 2027",
+    "deadlineTimeZone": "Not stated",
+    "finalDeadlineDate": "2027-01-12",
+    "recommendationRank": 73,
+    "innovationAreas": [
+      "faculty-development"
+    ],
+    "bestFit": "Duke faculty who want to build stronger connections across academic units or test a new way to improve faculty participation and working culture.",
+    "eligibilityBadge": "Eligible Duke regular-rank faculty",
+    "sourceNotes": "Cycle-specific Duke RFP includes all public proposal requirements and FAQs. The exact Kuali link reaches Duke NetID authentication in Chrome. Funds support faculty engagement and academic community projects. Research, research collaborations and faculty effort are ineligible. School of Medicine indirect costs may apply and a Dean waiver can be requested."
+  }),
+  grant({
+    "applicationStatus": "open-now",
+    "qualifiers": [],
+    "portalAddedDate": "2026-12-09",
+    "fundingType": "cash",
+    "lastVerified": "Dec 9, 2026",
+    "scopeDisposition": "included",
+    "inventoryOrigin": "weekly-new",
+    "id": 181,
+    "title": "Research Grants on Reducing Inequality: 2027 Winter Cycle",
+    "source": "William T. Grant Foundation",
+    "officialUrl": "https://wtgrantfoundation.org/funding/research-grants-on-reducing-inequality",
+    "applicationUrl": "https://wtg.smartsimple.com/s_Login.jsp",
+    "announcedDate": "Not stated",
+    "announcementWindow": "The Foundation lists the winter competition as open from November 11, 2026.",
+    "openDate": "2026-11-11",
+    "awardAmount": "Major Research Grants: $100,000–$600,000 over two to three years. Officers’ Research Grants: $25,000–$50,000 over one to two years. Both include up to 15% indirect costs.",
+    "eligibility": "Tax-exempt organizations with investigators who meet their institution’s principal investigator requirements. Studies must examine how to reduce inequality in outcomes for people ages 5–25 in the United States by race, ethnicity, economic standing, sexual or gender minority status, language minority status, or immigrant origins.",
+    "whatItFunds": "Research on programs, policies or practices that could reduce inequality in academic, social, behavioral or economic outcomes. Prior Foundation funding included research on community college interventions.",
+    "geography": "Studies must focus on outcomes in the United States.",
+    "locationEligibility": {
+      "scope": "nationwide",
+      "includesTerritories": false
+    },
+    "costShareRequirement": "Not stated.",
+    "applicationAccess": "Sign in or register in SmartSimple to submit a letter of inquiry. Major grant applicants initially provide an estimated total and submit a full proposal if invited. Officers’ grant applicants must include a detailed budget and justification, the most recent audited financial statement, an IRS tax-exempt determination letter and institutional sign-off.",
+    "deadline": "January 6, 2027 at 3:00 p.m. EST",
+    "deadlineTimeZone": "Eastern Standard Time",
+    "finalDeadlineDate": "2027-01-06",
+    "finalDeadlineAt": "2027-01-06T20:00:00Z",
+    "recommendationRank": 74,
+    "audiences": [
+      "community-colleges",
+      "four-year-colleges-universities",
+      "faculty-teaching-centers"
+    ],
+    "innovationAreas": [
+      "research-evidence-building",
+      "student-success",
+      "community-college-innovation"
+    ],
+    "bestFit": "Research teams with a study design ready to examine whether a policy or program improves educational outcomes and narrows disparities for young people, including community college students.",
+    "eligibilityBadge": "Tax-exempt research organizations",
+    "sourceNotes": "Current focus page states the November 11 opening and January 6 at 3 p.m. EST cutoff. The program and November 2026 application guide agree on award ranges, terms and eligibility. Appendix A lists Officers’ application requirements. The official SmartSimple login is public. The foundation records a prior major research award studying community college interventions. Distinct from existing record 170, Improving the Use of Research Evidence. No aggregate current-call pool is stated."
   }),
 );
 
