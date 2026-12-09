@@ -225,7 +225,7 @@
   height: var(--bar-height);
   flex: 1 1 0;
   border-radius: 999px;
-  background: var(--hero-slate);
+  background: color-mix(in srgb, var(--cyan) 72%, var(--bg-card));
   opacity: 1;
   transition: background 90ms linear, opacity 90ms linear;
 }
@@ -663,13 +663,11 @@
 :global([data-homepage]) .compact { margin-top:0; }
 
 :global([data-homepage]) .compact { border-color:var(--home-outline); }
-.compact .readEdition { background:var(--home-button); color:var(--home-ink); }
-.compact .readEdition:hover { background:var(--home-button-hover); }
+.compact .readEdition { background:var(--home-button); color:var(--home-button-ink, var(--home-ink)); }
+.compact .readEdition:hover { background:var(--home-button-hover, var(--home-button)); }
 .compact .readEdition:focus-visible { outline-color:var(--home-link); }
 .compact .playButton { border-color:var(--home-accent); }
 .compact .playerLabel,.compact .showName,.compact .episodeMeta span:last-child { color:var(--home-link); }
-.compact .waveBar { background:var(--home-accent); opacity:.8; }
-.compact .waveBarPlayed { background:var(--home-link); opacity:1; }
 .compact .actionPanel { flex-wrap:nowrap; padding:6px 15px; border-color:var(--home-outline); }
 .compact .actionHeading { width:auto; }
 .compact .showName { line-height:1.4; }
