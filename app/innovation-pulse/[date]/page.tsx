@@ -3,6 +3,15 @@ import WeeklyEditionView from "@/components/WeeklyEditionView";
 import { getAllEpisodes, getEpisodeByDate, getEpisodeDates } from "@/lib/data/innovation-pulse";
 import { pageMetadata } from "@/lib/og";
 
+const edition23WeeklyXCard = {
+  title: "What educators are trying, what researchers are finding, and where AI fits.",
+  description:
+    "Hear seven stories with Dr. Norma Jones, from three questions to guide reteaching to a reef survey that used 42 more days of photos.",
+  imagePath: "/images/innovation-pulse/2026-10-30/edition23-weekly-x-card.jpg",
+  imageAlt:
+    "An illustrated fish passes from chalkboard linework into a reef scene beside the Innovating Higher Ed wordmark.",
+};
+
 // ISR: Revalidate every 60 seconds so new episodes appear quickly
 export const revalidate = 60;
 
@@ -18,15 +27,17 @@ export function generateStaticParams() {
 // Metadata
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ date: string }>;
+  searchParams: Promise<{ share?: string | string[] }>;
 }) {
   const { date } = await params;
   const episode = getEpisodeByDate(date);
   if (!episode) {
     return { title: "Edition Not Found | Innovation Pulse" };
   }
-  return pageMetadata({
+  const standardMetadata = pageMetadata({
     title: `${episode.editionNumber ? `Weekly Edition ${episode.editionNumber}` : episode.deepDive.title} | Innovation Pulse`,
     description: episode.editorialHook,
     path: `/innovation-pulse/${date}`,
@@ -34,6 +45,28 @@ export async function generateMetadata({
     publishedAt: episode.publishedAt,
     imagePath: episode.weeklyHeroImageUrl,
   });
+
+  if (date !== "2026-10-30" || (await searchParams).share !== "edition23-weekly-x") {
+    return standardMetadata;
+  }
+
+  const campaignMetadata = pageMetadata({
+    ...edition23WeeklyXCard,
+    path: "/innovation-pulse/2026-10-30",
+    type: "article",
+    publishedAt: episode.publishedAt,
+    imageWidth: 1200,
+    imageHeight: 630,
+    twitterCard: "summary_large_image",
+  });
+  return {
+    ...standardMetadata,
+    openGraph: campaignMetadata.openGraph,
+    twitter: {
+      ...campaignMetadata.twitter,
+      images: [{ url: edition23WeeklyXCard.imagePath, alt: edition23WeeklyXCard.imageAlt }],
+    },
+  };
 }
 
 
