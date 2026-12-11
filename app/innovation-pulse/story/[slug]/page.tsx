@@ -14,6 +14,7 @@ import StoryPageClient from "./StoryPageClient";
 import ShareBar from "@/components/ShareBar";
 import { pageMetadata } from "@/lib/og";
 import { STORY_SOCIAL_IMAGES } from "@/lib/story-social-images";
+import { EDITION23_X_STORY_CARDS } from "@/lib/edition23-x-story-cards";
 import styles from "../../PulseRoute.module.css";
 
 import { mapToV4Category } from "@/lib/data/innovation-pulse-types";
@@ -26,13 +27,19 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ share?: string | string[] }>;
+}) {
   const { slug } = await params;
   const story = getStoryBySlug(slug);
   if (!story) {
     return { title: "Story Not Found | Innovation Pulse" };
   }
-  return pageMetadata({
+  const metadata = pageMetadata({
     title: `${story.title} | Innovation Pulse`,
     description: story.preview || story.summary,
     path: `/innovation-pulse/story/${slug}`,
@@ -44,6 +51,27 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     omitImage: story.omitImage,
     twitterCard: story.omitImage ? "summary" : "summary_large_image",
   });
+
+  // The campaign URL carries a separate crop. General shares and earlier X cards keep their own metadata.
+  const campaignPath = EDITION23_X_STORY_CARDS[slug];
+  if (!campaignPath || (await searchParams).share !== "edition23-story-x") {
+    return metadata;
+  }
+
+  return {
+    ...metadata,
+    twitter: {
+      ...metadata.twitter,
+      card: "summary_large_image" as const,
+      title: story.title,
+      images: [{
+        url: campaignPath,
+        alt: story.imageAlt || story.title,
+        width: 1200,
+        height: 630,
+      }],
+    },
+  };
 }
 
 export default async function StoryPage({ params }: { params: Promise<{ slug: string }> }) {
