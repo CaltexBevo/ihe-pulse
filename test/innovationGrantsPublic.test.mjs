@@ -1840,13 +1840,19 @@ test("December 14 discovery adds six institution-specific listings without chang
     assert.match(record.officialUrl, /^https:\/\//);
     assert.match(record.applicationUrl, /^https:\/\//);
   }
-  const [, , tufts, washington, , stanford] = additions;
+  const [, wpi, tufts, washington, , stanford] = additions;
   assert.deepEqual(additions.map(({ finalDeadlineDate }) => finalDeadlineDate),
-    ["2027-03-15", "2027-02-08", "2027-01-04", undefined, "2027-03-08", "2027-10-15"]);
+    ["2027-03-15", "2027-02-08", "2027-01-04", undefined, "2027-03-08", "2027-01-29"]);
   assert.equal(tufts.finalDeadlineAt, undefined);
   assert.match(washington.announcementWindow, /January–March 2027 application window with exact dates pending/);
   assert.equal(stanford.openDate, undefined);
-  assert.match(stanford.deadline, /January 29, April 23, July 26 and October 15/);
+  assert.equal(stanford.finalDeadlineAt, undefined);
+  assert.equal(stanford.priorityDeadlineDate, undefined);
+  assert.match(stanford.deadline, /January 29, 2027 for the winter round\. Later rounds close April 23, July 26 and October 15\./);
+  assert.deepEqual(sortInnovationGrantOpportunities([wpi, stanford], "deadline", asOf).map(({ id }) => id), [191, 187]);
+  assert.equal(getInnovationGrantLifecycle(stanford, getInnovationGrantPacificAsOfDate(new Date("2027-01-29T23:00:00Z"))), "opening-soon");
+  assert.equal(getInnovationGrantLifecycle(stanford, getInnovationGrantPacificAsOfDate(new Date("2027-01-30T08:00:00Z"))), "closed");
+  assert.notEqual(stanford.officialUrl, records.find(({ id }) => id === 160).officialUrl);
   assert.equal(records.length, 136);
   assert.equal(records.filter((record) => getInnovationGrantLifecycle(record, asOf) === "closed").length, 71);
   assert.equal(records.filter((record) => getInnovationGrantLifecycle(record, asOf) === "recurring-watchlist").length, 8);
