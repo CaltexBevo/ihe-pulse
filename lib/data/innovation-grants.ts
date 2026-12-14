@@ -5191,7 +5191,7 @@ innovationGrants.push(
     applicationAccess: "Use the center’s online proposal form with institutional sign-in. Identify the department chair and fiscal manager. Include a chair’s letter for stipend or course-buyout requests.",
     deadline: "March 15, 2027",
     finalDeadlineDate: "2027-03-15",
-    bestFit: "Virginia Tech faculty choosing among four funding levels for a teaching project with a plan to assess student learning.",
+    bestFit: "Virginia Tech faculty choosing among four grant tracks for a teaching project with a plan to assess student learning.",
     eligibilityBadge: "Virginia Tech faculty lead",
     sourceNotes: "The October 31 notice confirms the cycle and deadline. The center lists track-specific ceilings. The proposal form reaches Microsoft sign-in.",
   }),
