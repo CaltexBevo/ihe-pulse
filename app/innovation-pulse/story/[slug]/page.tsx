@@ -14,7 +14,7 @@ import StoryPageClient from "./StoryPageClient";
 import ShareBar from "@/components/ShareBar";
 import { pageMetadata } from "@/lib/og";
 import { STORY_SOCIAL_IMAGES } from "@/lib/story-social-images";
-import { EDITION23_X_STORY_CARDS } from "@/lib/edition23-x-story-cards";
+import { EDITION23_X_STORY_CARDS, hasEdition23PairedCardMetadata } from "@/lib/edition23-x-story-cards";
 import styles from "../../PulseRoute.module.css";
 
 import { mapToV4Category } from "@/lib/data/innovation-pulse-types";
@@ -58,18 +58,27 @@ export async function generateMetadata({
     return metadata;
   }
 
+  const campaignImage = {
+    url: campaignPath,
+    alt: story.imageAlt || story.title,
+    width: 1200,
+    height: 630,
+  };
+
   return {
     ...metadata,
+    ...(hasEdition23PairedCardMetadata(slug) && metadata.openGraph ? {
+      openGraph: {
+        ...metadata.openGraph,
+        title: story.title,
+        images: [campaignImage],
+      },
+    } : {}),
     twitter: {
       ...metadata.twitter,
       card: "summary_large_image" as const,
       title: story.title,
-      images: [{
-        url: campaignPath,
-        alt: story.imageAlt || story.title,
-        width: 1200,
-        height: 630,
-      }],
+      images: [campaignImage],
     },
   };
 }
