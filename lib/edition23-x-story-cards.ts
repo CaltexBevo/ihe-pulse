@@ -15,3 +15,18 @@ export const EDITION23_X_STORY_CARDS: Partial<Record<string, string>> = {
   "the-enrollment-average-hides-where-students-are-going": "/images/stories/edition23/story-2-x-8d0bac1c.jpg",
   "ai-helped-a-reef-survey-see-42-more-days": "/images/stories/edition23/story-96-x-24fb5877.jpg",
 };
+
+// Match the Open Graph fallback to the approved X card for these unpublished
+// links. Earlier published campaign cards keep their original metadata.
+const EDITION23_PAIRED_CARD_SLUGS = new Set([
+  "before-comparing-ai-scores-see-what-rosalind-6s-test-measure",
+  "genie-4-lets-filmmakers-test-new-lighting-while-a-shot-plays",
+  "which-hazardous-inspections-can-a-walking-robot-take-on",
+  "when-the-homework-problem-changes-the-reasoning-has-to-trave",
+  "the-enrollment-average-hides-where-students-are-going",
+  "ai-helped-a-reef-survey-see-42-more-days",
+]);
+
+export function hasEdition23PairedCardMetadata(slug: string): boolean {
+  return EDITION23_PAIRED_CARD_SLUGS.has(slug);
+}
