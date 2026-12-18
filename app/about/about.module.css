@@ -56,31 +56,11 @@
   min-width: 0;
 }
 
-.productionArtwork {
-  display: grid;
-  justify-items: end;
-  padding: clamp(10px, 1.8vw, 26px);
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--wavelength-band, var(--surface));
-}
-
-.productionArtwork img {
+.editTimeline {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 12px;
-}
-
-.productionArtwork .finishedFrame {
-  width: 94%;
-  justify-self: start;
-}
-
-.productionArtwork .editTimeline {
-  position: relative;
-  width: 78%;
-  margin-top: clamp(-20px, -1.8vw, -8px);
   border: 1px solid var(--border);
   box-shadow: 0 6px 20px rgb(0 0 0 / .27);
 }
