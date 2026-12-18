@@ -130,15 +130,15 @@ export interface InnovationGrantOpportunity {
 }
 
 /** Advance only with a released grant-content update, never from the runtime clock. */
-export const INNOVATION_GRANTS_UPDATED_DATE = "2026-12-17";
+export const INNOVATION_GRANTS_UPDATED_DATE = "2026-12-18";
 export const INNOVATION_GRANTS_UPDATED_ON = new Intl.DateTimeFormat("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
 }).format(new Date(`${INNOVATION_GRANTS_UPDATED_DATE}T12:00:00Z`));
 
-export const INNOVATION_GRANTS_VERIFIED_ON = "Dec 17, 2026";
-export const INNOVATION_GRANTS_VERIFICATION_DATE = "2026-12-17";
-export const INNOVATION_GRANTS_FULL_SEARCH_DATE = "Dec 16, 2026";
-export const INNOVATION_GRANTS_FULL_SEARCH_DATE_ISO = "2026-12-16";
+export const INNOVATION_GRANTS_VERIFIED_ON = "Dec 18, 2026";
+export const INNOVATION_GRANTS_VERIFICATION_DATE = "2026-12-18";
+export const INNOVATION_GRANTS_FULL_SEARCH_DATE = "Dec 18, 2026";
+export const INNOVATION_GRANTS_FULL_SEARCH_DATE_ISO = "2026-12-18";
 export const INNOVATION_GRANTS_TIME_ZONE = "America/Los_Angeles";
 export const INNOVATION_GRANTS_SCOPE =
   "Actionable higher-ed innovation funding across AI & Emerging Technology, Teaching & Learning, Student Success, Workforce/Pathways, Community College Innovation, Digital Transformation/Infrastructure, Research/Evidence-Building, and Faculty Development";
