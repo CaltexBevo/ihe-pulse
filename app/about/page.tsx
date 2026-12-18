@@ -40,27 +40,16 @@ export default function AboutPage() {
           <a href="#founders">Meet the Founders</a>
         </div>
         <figure className={styles.production}>
-          <div className={styles.productionArtwork}>
-            <Image
-              className={styles.finishedFrame}
-              src="/images/feature-coverage/my-voice-at-scale-v17/final-keyboard.png"
-              alt="Finished teaching-video frame of an illustrated Dr. Norma Jones at her computer."
-              width={880}
-              height={495}
-              sizes="(max-width: 760px) 88vw, 44vw"
-              loading="eager"
-            />
-            <Image
-              className={styles.editTimeline}
-              src="/images/feature-coverage/my-voice-at-scale-v17/premiere-timeline-detail.png"
-              alt="Premiere timeline with separate tracks for text graphics, illustration and narration."
-              width={1558}
-              height={426}
-              sizes="(max-width: 760px) 70vw, 34vw"
-            />
-          </div>
+          <Image
+            className={styles.editTimeline}
+            src="/images/feature-coverage/my-voice-at-scale-v17/premiere-timeline-detail.png"
+            alt="Premiere timeline with separate tracks for text graphics, illustration and narration."
+            width={1558}
+            height={426}
+            sizes="(max-width: 760px) 91vw, 50vw"
+          />
           <figcaption>
-            A finished frame and the edit timeline from <Link href="/feature-coverage/my-voice-at-scale">My Voice at Scale</Link>.
+            The edit timeline from <Link href="/feature-coverage/my-voice-at-scale">My Voice at Scale</Link>.
           </figcaption>
         </figure>
       </header>
