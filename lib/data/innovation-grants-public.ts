@@ -181,7 +181,7 @@ const LOCATION_ELIGIBILITY_BY_ID: Readonly<Record<number, InnovationGrantLocatio
   195: { scope: "institution-only" },
   196: { scope: "nationwide", includesTerritories: false },
   197: { scope: "institution-only" },
-  198: { scope: "nationwide", includesTerritories: false },
+  198: { scope: "nationwide", includesTerritories: true },
 };
 
 export function getPublicInnovationGrants(): InnovationGrantOpportunity[] {

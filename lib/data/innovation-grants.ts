@@ -5613,7 +5613,7 @@ innovationGrants.push(
     "announcedDate": "Dec 3, 2026",
     "locationEligibility": {
         "scope": "nationwide",
-        "includesTerritories": false
+        "includesTerritories": true
     },
     "costShareRequirement": "Voluntary committed cost sharing is prohibited.",
     "deadlineTimeZone": "Submitting organization’s local time",
@@ -5639,16 +5639,16 @@ innovationGrants.push(
     "officialUrl": "https://www.nsf.gov/funding/opportunities/accelphd-accelerated-bachelors-phd/nsf27-503/solicitation",
     "applicationUrl": "https://www.research.gov/research-web/",
     "announcementWindow": "Grants.gov posted NSF 27-503 on December 3, 2026.",
-    "awardAmount": "Up to $6 million per project for up to seven years. NSF anticipates up to $50 million under the solicitation, subject to available funds.",
-    "eligibility": "Accredited two- and four-year institutions with a U.S. campus may apply through a faculty PI. The institution must be able to deliver both degrees itself or with formal partners. Each PI or co-PI may participate in one proposal per deadline.",
+    "awardAmount": "Up to $6,000,000 per award.",
+    "eligibility": "Accredited public or other nonprofit two- and four-year institutions with a campus in the United States or its territories may apply through a faculty PI. The institution must deliver both degrees itself or with formal partners. Each PI or co-PI may participate in one proposal per deadline.",
     "whatItFunds": "Institutions can pilot a six-year route from a STEM bachelor’s degree to a PhD, with research training, student stipends and professional skill development.",
-    "geography": "United States",
+    "geography": "United States and U.S. territories",
     "applicationAccess": "Submit the institutional proposal through Research.gov under NSF 27-503. No letter of intent or preliminary proposal is required.",
-    "deadline": "March 3, 2027 at 5 p.m. local time for the submitting organization. A second deadline is September 14, 2027, followed by the second Tuesday in September annually.",
+    "deadline": "March 3 and September 14, 2027, then the second Tuesday in September annually. Every deadline is 5 p.m. in the submitting organization’s local time.",
     "finalDeadlineDate": "2027-03-03",
     "bestFit": "STEM departments and community college partners designing an integrated route from undergraduate study to doctoral research.",
     "eligibilityBadge": "Accredited U.S. two- and four-year institutions",
-    "sourceNotes": "NSF does not allocate its anticipated solicitation funding to the March submission round. The portal excludes it from the current-round pool total.",
+    "sourceNotes": "NSF limits each project to seven years and anticipates up to $50 million annually, subject to available funds. It does not allocate a separate March-round pool.",
     "recommendationRank": 78,
     "announcedDateIso": "2026-12-03"
   }),

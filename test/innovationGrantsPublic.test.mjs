@@ -18,6 +18,7 @@ const {
   classifyInnovationGrantCostShare,
 } = await import("../lib/innovation-grants-directory.ts");
 const { innovationGrants: releasedInnovationGrants, INNOVATION_GRANTS_VERIFIED_ON, INNOVATION_GRANTS_FULL_SEARCH_DATE } = await import("../lib/data/innovation-grants.ts");
+const { getInnovationGrantPerAwardCeilingUsd } = await import("../lib/grantAlertMatching.ts");
 
 // Preserve the data as released on December 1 for earlier snapshot tests.
 const december1RecordFields = {
@@ -1995,6 +1996,13 @@ test("December 18 discovery adds two open listings without counting per-award or
   const asOf = getInnovationGrantPacificAsOfDate(new Date("2026-12-18T14:00:00Z"));
   assert.deepEqual(additions.map((record) => record.id), [197, 198]);
   assert.deepEqual(additions.map((record) => record.locationEligibility.scope), ["institution-only", "nationwide"]);
+  const accelPhd = additions.find((record) => record.id === 198);
+  assert.equal(accelPhd.locationEligibility.includesTerritories, true);
+  assert.equal(getInnovationGrantPerAwardCeilingUsd(accelPhd.awardAmount), 6_000_000);
+  assert.deepEqual(filterInnovationGrantOpportunities(additions, {
+    ...DEFAULT_INNOVATION_GRANT_DIRECTORY_FILTERS,
+    location: "PR",
+  }, asOf).map((record) => record.id), [198]);
   for (const record of additions) {
     assert.equal(record.lastVerified, "Dec 18, 2026");
     assert.equal(getInnovationGrantLifecycle(record, asOf), "open-now");
