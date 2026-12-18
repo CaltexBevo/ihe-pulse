@@ -37,7 +37,7 @@ function grant(input: GrantInput): InnovationGrantOpportunity {
         ? ["2026-08-30"]
         : inventoryOrigin === "recurring-watchlist"
           ? ["2026-08-30", "2026-08-31", "2026-09-22", "2026-11-27", "2026-11-30", "2026-12-02", "2026-12-11", "2026-12-14", "2026-12-16"]
-          : ["2026-08-31", "2026-09-07", "2026-09-14", "2026-09-15", "2026-09-22", "2026-09-28", "2026-10-03", "2026-10-06", "2026-10-09", "2026-10-12", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-21", "2026-10-23", "2026-10-26", "2026-10-28", "2026-10-30", "2026-11-02", "2026-11-06", "2026-11-09", "2026-11-11", "2026-11-13", "2026-11-17", "2026-11-20", "2026-11-23", "2026-11-25", "2026-11-27", "2026-11-30", "2026-12-02", "2026-12-04", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-16"];
+          : ["2026-08-31", "2026-09-07", "2026-09-14", "2026-09-15", "2026-09-22", "2026-09-28", "2026-10-03", "2026-10-06", "2026-10-09", "2026-10-12", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-21", "2026-10-23", "2026-10-26", "2026-10-28", "2026-10-30", "2026-11-02", "2026-11-06", "2026-11-09", "2026-11-11", "2026-11-13", "2026-11-17", "2026-11-20", "2026-11-23", "2026-11-25", "2026-11-27", "2026-11-30", "2026-12-02", "2026-12-04", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-16", "2026-12-18"];
 
   if (!expectedPortalAddedDates.includes(input.portalAddedDate)) {
     throw new Error(
@@ -1024,7 +1024,7 @@ export const innovationGrants: InnovationGrantOpportunity[] = [
   grant({
     id: 72,
     portalAddedDate: "2026-08-30",
-    lastVerified: "Dec 17, 2026",
+    lastVerified: "Dec 18, 2026",
     recommendationRank: 2,
     title: "NSF IUSE: EDU: January 2027 tracks",
     source: "U.S. National Science Foundation",
@@ -1261,7 +1261,7 @@ export const innovationGrants: InnovationGrantOpportunity[] = [
   grant({
     id: 80,
     portalAddedDate: "2026-08-31",
-    lastVerified: "Dec 17, 2026",
+    lastVerified: "Dec 18, 2026",
     recommendationRank: 10,
     title: "USDA NIFA Tribal Colleges Research Grant Program",
     source: "USDA National Institute of Food and Agriculture",
@@ -1603,7 +1603,7 @@ grant({
   grant({
     id: 91,
     portalAddedDate: "2026-09-14",
-    lastVerified: "Dec 17, 2026",
+    lastVerified: "Dec 18, 2026",
     recommendationRank: 19,
     title: "NSF Computing Education Research",
     source: "U.S. National Science Foundation",
@@ -1821,7 +1821,7 @@ grant({
   }),
   grant({
       "portalAddedDate": "2026-09-15",
-      "lastVerified": "Dec 17, 2026",
+      "lastVerified": "Dec 18, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Focused corporate sweep, verified Sep. 15",
       "scopeDisposition": "included",
@@ -1937,7 +1937,7 @@ grant({
   }),
 grant({
       "portalAddedDate": "2026-09-15",
-      "lastVerified": "Dec 17, 2026",
+      "lastVerified": "Dec 18, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Focused corporate sweep, verified Sep. 15",
       "scopeDisposition": "included",
@@ -2054,7 +2054,7 @@ grant({
   grant({
       "id": 103,
       "portalAddedDate": "2026-09-22",
-      "lastVerified": "Dec 17, 2026",
+      "lastVerified": "Dec 18, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Monday discovery, Sep. 21, 2026",
       "scopeDisposition": "included",
@@ -2806,7 +2806,7 @@ grant({
   grant({
     id: 126,
     portalAddedDate: "2026-10-14",
-    lastVerified: "Dec 17, 2026",
+    lastVerified: "Dec 18, 2026",
     recommendationRank: 49,
     title: "Integrated Data Systems & Services (IDSS)",
     source: "National Science Foundation",
@@ -2863,7 +2863,7 @@ grant({
   grant({
     id: 128,
     portalAddedDate: "2026-10-15",
-    lastVerified: "Dec 17, 2026",
+    lastVerified: "Dec 18, 2026",
     recommendationRank: 9,
     title: "NSF Tribal Colleges and Universities Program: 2026–27 rolling tracks",
     source: "U.S. National Science Foundation",
@@ -2989,7 +2989,7 @@ grant({
   grant({
     id: 132,
     portalAddedDate: "2026-10-21",
-    lastVerified: "Dec 17, 2026",
+    lastVerified: "Dec 18, 2026",
     recommendationRank: 46,
     title: "Tulane CELT Graduate Pedagogy Development Grant: 2026–27",
     source: "Tulane University Center for Engaged Learning and Teaching",
@@ -3177,7 +3177,7 @@ grant({
   grant({
     "id": 138,
     "portalAddedDate": "2026-10-30",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "recommendationRank": 35,
     "title": "CU Denver IRC Faculty Professional Development Grant",
     "source": "University of Colorado Denver Center for Faculty Development & Advancement",
@@ -3261,7 +3261,7 @@ grant({
     "applicationStatus": "open-now",
     "announcementWindow": "Broad discovery, Nov. 13, 2026",
     "portalAddedDate": "2026-11-13",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "inventoryOrigin": "weekly-new",
     "scopeDisposition": "included",
     "announcedDate": "Current 2026–27 call; exact announcement date not stated",
@@ -3304,7 +3304,7 @@ grant({
     "applicationStatus": "open-now",
     "announcementWindow": "Broad discovery, Nov. 13, 2026",
     "portalAddedDate": "2026-11-13",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "inventoryOrigin": "weekly-new",
     "scopeDisposition": "included",
     "announcedDate": "Current 2026–27 call; exact announcement date not stated",
@@ -3346,7 +3346,7 @@ grant({
   grant({
       "id": 153,
       "portalAddedDate": "2026-11-17",
-      "lastVerified": "Dec 17, 2026",
+      "lastVerified": "Dec 18, 2026",
       "inventoryOrigin": "weekly-new",
       "announcementWindow": "Broad discovery, Nov. 17, 2026",
       "scopeDisposition": "included",
@@ -3389,7 +3389,7 @@ grant({
   grant({
     "id": 154,
     "portalAddedDate": "2026-11-20",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "inventoryOrigin": "weekly-new",
     "announcementWindow": "Broad discovery, Nov. 20, 2026",
     "scopeDisposition": "included",
@@ -3562,7 +3562,7 @@ innovationGrants.push(
   }),
   grant({
     "portalAddedDate": "2026-11-09",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "source": "Western Michigan University Office of Faculty Development",
     "officialUrl": "https://wmich.edu/x/teaching-learning/faculty-development/grants",
     "announcedDate": "2026–27 cycle; announcement date not stated",
@@ -3601,7 +3601,7 @@ innovationGrants.push(
   }),
   grant({
     "portalAddedDate": "2026-11-09",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "source": "Western Michigan University Office of Faculty Development",
     "officialUrl": "https://wmich.edu/x/teaching-learning/faculty-development/grants",
     "announcedDate": "2026–27 cycle; announcement date not stated",
@@ -3640,7 +3640,7 @@ innovationGrants.push(
   }),
   grant({
     "portalAddedDate": "2026-11-09",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "source": "Western Michigan University Office of Faculty Development",
     "officialUrl": "https://wmich.edu/x/teaching-learning/faculty-development/grants",
     "announcedDate": "2026–27 cycle; announcement date not stated",
@@ -3682,7 +3682,7 @@ innovationGrants.push(
 innovationGrants.push(
   grant({
     "portalAddedDate": "2026-11-11",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "applicationStatus": "open-now",
     "inventoryOrigin": "weekly-new",
     "announcementWindow": "Broad discovery, Nov. 11, 2026",
@@ -3856,7 +3856,7 @@ innovationGrants.push(
   "bestFit": "Texas State instructors integrating AnatomyXR or their substantially complete XR experience into a course.",
   "eligibilityBadge": "Full-time Texas State faculty teaching the implementation course",
   "portalAddedDate": "2026-11-23",
-  "lastVerified": "Dec 17, 2026",
+  "lastVerified": "Dec 18, 2026",
   "inventoryOrigin": "weekly-new",
   "announcementWindow": "Broad discovery, Nov. 23, 2026",
   "scopeDisposition": "included",
@@ -3901,7 +3901,7 @@ innovationGrants.push(
   "bestFit": "UCSB instructors developing course materials or piloting instructional technology with an evaluation plan.",
   "eligibilityBadge": "UCSB instructors and instructor/graduate-student teams",
   "portalAddedDate": "2026-11-23",
-  "lastVerified": "Dec 17, 2026",
+  "lastVerified": "Dec 18, 2026",
   "inventoryOrigin": "weekly-new",
   "announcementWindow": "Broad discovery, Nov. 23, 2026",
   "scopeDisposition": "included",
@@ -4002,7 +4002,7 @@ innovationGrants.push(
     "The event must explicitly develop teaching practice. Attendance solely to increase course-content knowledge is excluded.",
     "Reimbursement follows the event with original itemized receipts submitted in the travel fiscal year; recipients share their learning with the teaching community."
   ],
-  "sourceNotes": "Full current official guidelines and complete one-page PDF application read Nov. 25. The chair, program director or dean confirms eligibility and that the expense falls outside the normal departmental budget. The application asks for event details, pedagogical benefit, expenses and other funding. This undated rolling opportunity is distinct from the course-redesign and UDL grants on the same page. No program-level pool is published, so the $1,000 per-award cap is excluded from the cash tally."
+  "sourceNotes": "Full current official guidelines and complete one-page PDF application read Nov. 25. The chair, program director or dean confirms eligibility and that the expense falls outside the normal departmental budget. The application asks for event details, pedagogical benefit, expenses and other funding. This undated rolling opportunity is distinct from the course-redesign and UDL grants on the same page. No program-level pool is published, so the $1,000 per-award cap is excluded from the cash tally. Review needed: The public program page and application PDF could not be reopened on December 18."
 }),
   grant({
   "title": "Coast Community College District Faculty Funding Opportunity Grant: 2027\u201328",
@@ -4045,7 +4045,7 @@ innovationGrants.push(
   "id": 159,
   "recommendationRank": 52,
   "portalAddedDate": "2026-11-27",
-  "lastVerified": "Dec 17, 2026"
+  "lastVerified": "Dec 18, 2026"
 }),
   grant({
   "title": "Stanford AI in Teaching and Learning Seed Grants: 2027\u201328 watchlist",
@@ -4200,7 +4200,7 @@ innovationGrants.push(
     "applicationAccess": "Email a single PDF letter of intent to CCSUgrants@ccsu.edu. Invited applicants follow the full proposal instructions in the current RFP.",
     "deadline": "Required letter of intent December 18, 2026 at noon. Invited full proposal March 5, 2027 at noon.",
     "deadlineTimeZone": "Not stated",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "finalDeadlineDate": "2026-12-18",
     "qualifiers": [],
     "recommendationRank": 56,
@@ -4241,7 +4241,7 @@ innovationGrants.push(
     "applicationAccess": "SUNY links to its Foundant portal, which requires an account. The application period opens January 1, 2027. The preparation checklist is available now.",
     "deadline": "March 3, 2027",
     "deadlineTimeZone": "Not stated",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "openDate": "2027-01-01",
     "finalDeadlineDate": "2027-03-03",
     "qualifiers": [],
@@ -4376,7 +4376,7 @@ innovationGrants.push(
     "applicationAccess": "Submit one proposal per institution. It may cover multiple programs at that institution. Include a commitment letter signed by the president or provost and by the dean or designated educator-preparation program leader. The funder posts the questions and instructions publicly. The application requires Google sign-in.",
     "deadline": "February 1, 2027 at 5:00 p.m. EST",
     "deadlineTimeZone": "Eastern Standard Time",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "finalDeadlineDate": "2027-02-01",
     "qualifiers": [
       "Applicants agree to the funder’s participation terms, including cooperation with case-study documentation."
@@ -4423,7 +4423,7 @@ innovationGrants.push(
     "applicationAccess": "The named 2027 application page is publicly visible. Sign in to start a proposal.",
     "deadline": "January 14, 2027 at 3:00 p.m. Vancouver time",
     "deadlineTimeZone": "Vancouver Pacific Time (PCT, UTC−07:00); the application labels the same offset MST.",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "finalDeadlineDate": "2027-01-14",
     "qualifiers": [],
     "recommendationRank": 61,
@@ -4448,7 +4448,7 @@ innovationGrants.push(
     "portalAddedDate": "2026-12-04",
     "fundingType": "cash",
     "costShareRequirement": "Not stated in the official source.",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "qualifiers": [],
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
@@ -4499,7 +4499,7 @@ innovationGrants.push(
     "portalAddedDate": "2026-12-04",
     "fundingType": "cash",
     "costShareRequirement": "Not stated in the official source.",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "qualifiers": [],
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
@@ -4541,7 +4541,7 @@ innovationGrants.push(
     "portalAddedDate": "2026-12-04",
     "fundingType": "cash",
     "costShareRequirement": "Not stated in the official sources.",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "qualifiers": [],
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
@@ -4582,7 +4582,7 @@ innovationGrants.push(
     "portalAddedDate": "2026-12-04",
     "fundingType": "cash",
     "costShareRequirement": "Not stated in the official sources.",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "qualifiers": [],
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
@@ -4672,7 +4672,7 @@ innovationGrants.push(
     "qualifiers": [],
     "portalAddedDate": "2026-12-09",
     "fundingType": "cash",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
     "id": 174,
@@ -4716,7 +4716,7 @@ innovationGrants.push(
     "qualifiers": [],
     "portalAddedDate": "2026-12-09",
     "fundingType": "cash",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
     "id": 175,
@@ -4761,7 +4761,7 @@ innovationGrants.push(
     "qualifiers": [],
     "portalAddedDate": "2026-12-09",
     "fundingType": "cash",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
     "id": 176,
@@ -4807,7 +4807,7 @@ innovationGrants.push(
     "qualifiers": [],
     "portalAddedDate": "2026-12-09",
     "fundingType": "cash",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
     "locationEligibility": {
@@ -4850,7 +4850,7 @@ innovationGrants.push(
     "qualifiers": [],
     "portalAddedDate": "2026-12-09",
     "fundingType": "cash",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
     "locationEligibility": {
@@ -4895,7 +4895,7 @@ innovationGrants.push(
     ],
     "portalAddedDate": "2026-12-09",
     "fundingType": "cash",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
     "locationEligibility": {
@@ -4939,7 +4939,7 @@ innovationGrants.push(
     "qualifiers": [],
     "portalAddedDate": "2026-12-09",
     "fundingType": "cash",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
     "locationEligibility": {
@@ -4978,7 +4978,7 @@ innovationGrants.push(
     "qualifiers": [],
     "portalAddedDate": "2026-12-09",
     "fundingType": "cash",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
     "id": 181,
@@ -5027,7 +5027,7 @@ innovationGrants.push(
     ],
     "id": 182,
     "portalAddedDate": "2026-12-10",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "recommendationRank": 47,
     "title": "University of Kansas Teaching Innovation Grants: Spring 2027",
     "source": "University of Kansas Center for Teaching Excellence",
@@ -5092,7 +5092,7 @@ innovationGrants.push(
     qualifiers: [],
     portalAddedDate: "2026-12-11",
     fundingType: "cash",
-    lastVerified: "Dec 17, 2026",
+    lastVerified: "Dec 18, 2026",
     scopeDisposition: "included",
     inventoryOrigin: "weekly-new",
   }),
@@ -5160,7 +5160,7 @@ innovationGrants.push(
     qualifiers: [],
     portalAddedDate: "2026-12-11",
     fundingType: "cash",
-    lastVerified: "Dec 17, 2026",
+    lastVerified: "Dec 18, 2026",
     scopeDisposition: "included",
     inventoryOrigin: "recurring-watchlist",
   }),
@@ -5176,7 +5176,7 @@ innovationGrants.push(
     qualifiers: [],
     portalAddedDate: "2026-12-14",
     fundingType: "cash",
-    lastVerified: "Dec 17, 2026",
+    lastVerified: "Dec 18, 2026",
     scopeDisposition: "included",
     inventoryOrigin: "weekly-new",
     recommendationRank: 78,
@@ -5209,7 +5209,7 @@ innovationGrants.push(
     qualifiers: [],
     portalAddedDate: "2026-12-14",
     fundingType: "cash",
-    lastVerified: "Dec 17, 2026",
+    lastVerified: "Dec 18, 2026",
     scopeDisposition: "included",
     inventoryOrigin: "weekly-new",
     recommendationRank: 79,
@@ -5243,7 +5243,7 @@ innovationGrants.push(
     qualifiers: [],
     portalAddedDate: "2026-12-14",
     fundingType: "cash",
-    lastVerified: "Dec 17, 2026",
+    lastVerified: "Dec 18, 2026",
     scopeDisposition: "included",
     inventoryOrigin: "weekly-new",
     recommendationRank: 80,
@@ -5308,7 +5308,7 @@ innovationGrants.push(
     qualifiers: [],
     portalAddedDate: "2026-12-14",
     fundingType: "cash",
-    lastVerified: "Dec 17, 2026",
+    lastVerified: "Dec 18, 2026",
     scopeDisposition: "included",
     inventoryOrigin: "weekly-new",
     recommendationRank: 82,
@@ -5340,7 +5340,7 @@ innovationGrants.push(
     qualifiers: [],
     portalAddedDate: "2026-12-14",
     fundingType: "cash",
-    lastVerified: "Dec 17, 2026",
+    lastVerified: "Dec 18, 2026",
     scopeDisposition: "included",
     inventoryOrigin: "weekly-new",
     recommendationRank: 83,
@@ -5380,7 +5380,7 @@ innovationGrants.push(
     "qualifiers": [],
     "portalAddedDate": "2026-12-16",
     "fundingType": "cash",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
     "id": 192,
@@ -5423,7 +5423,7 @@ innovationGrants.push(
     "qualifiers": [],
     "portalAddedDate": "2026-12-16",
     "fundingType": "cash",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
     "source": "University of Michigan, Center for Research on Learning and Teaching",
@@ -5464,7 +5464,7 @@ innovationGrants.push(
     "qualifiers": [],
     "portalAddedDate": "2026-12-16",
     "fundingType": "cash",
-    "lastVerified": "Dec 17, 2026",
+    "lastVerified": "Dec 18, 2026",
     "scopeDisposition": "included",
     "inventoryOrigin": "weekly-new",
     "source": "University of Michigan, Center for Research on Learning and Teaching",
@@ -5566,8 +5566,91 @@ innovationGrants.push(
     "finalDeadlineAt": "2027-01-01T07:59:00Z",
     "bestFit": "Community college and university transfer teams seeking evidence to change advising, credit mobility or degree pathways.",
     "eligibilityBadge": "Researcher–practitioner institutional partnerships",
-    "sourceNotes": "The award package lists individual awards. The center does not state an aggregate cash pool.",
+    "sourceNotes": "The award package lists individual awards. The center does not state an aggregate cash pool. Review needed: On December 18 the exact form reached Qualtrics but its current grant introduction could not be confirmed.",
     "recommendationRank": 75
+  }),
+  grant({
+    "announcedDate": "Not stated",
+    "locationEligibility": {
+        "scope": "institution-only"
+    },
+    "costShareRequirement": "Not stated.",
+    "deadlineTimeZone": "Not stated",
+    "audiences": [
+        "four-year-colleges-universities",
+        "faculty-teaching-centers"
+    ],
+    "innovationAreas": [
+        "teaching-learning",
+        "faculty-development"
+    ],
+    "applicationStatus": "open-now",
+    "qualifiers": [],
+    "portalAddedDate": "2026-12-18",
+    "fundingType": "cash",
+    "lastVerified": "Dec 18, 2026",
+    "scopeDisposition": "included",
+    "inventoryOrigin": "weekly-new",
+    "id": 197,
+    "title": "Innovation in Teaching Grant",
+    "source": "University of North Dakota College of Education & Human Development",
+    "officialUrl": "https://education.und.edu/research/innovation-in-teaching-grant.html",
+    "applicationUrl": "https://education.und.edu/research/innovation-in-teaching-grant.html",
+    "announcementWindow": "The college posts a February 15 annual deadline.",
+    "awardAmount": "Up to $5,000 per award. Partial funding is possible.",
+    "eligibility": "Full-time, tenured, tenure-track or instructional-track faculty in the College of Education & Human Development may apply individually or with collaborators.",
+    "whatItFunds": "Faculty can develop, implement and assess a teaching strategy and document how it affects student learning.",
+    "geography": "University of North Dakota, United States",
+    "applicationAccess": "Email a single PDF to the associate dean using the address on the college’s application page.",
+    "deadline": "February 15 annually. Time and time zone are not stated.",
+    "finalDeadlineDate": "2027-02-15",
+    "bestFit": "Education faculty who want to test a teaching strategy and gather evidence for further research.",
+    "eligibilityBadge": "University of North Dakota CEHD faculty",
+    "sourceNotes": "The college gives standing submission instructions and an annual deadline.",
+    "recommendationRank": 78
+  }),
+  grant({
+    "announcedDate": "Dec 3, 2026",
+    "locationEligibility": {
+        "scope": "nationwide",
+        "includesTerritories": false
+    },
+    "costShareRequirement": "Voluntary committed cost sharing is prohibited.",
+    "deadlineTimeZone": "Submitting organization’s local time",
+    "audiences": [
+        "community-colleges",
+        "four-year-colleges-universities"
+    ],
+    "innovationAreas": [
+        "workforce-pathways",
+        "student-success",
+        "research-evidence-building"
+    ],
+    "applicationStatus": "open-now",
+    "qualifiers": [],
+    "portalAddedDate": "2026-12-18",
+    "fundingType": "cash",
+    "lastVerified": "Dec 18, 2026",
+    "scopeDisposition": "included",
+    "inventoryOrigin": "weekly-new",
+    "id": 198,
+    "title": "Accelerated Bachelor’s to PhD (AccelPhD)",
+    "source": "U.S. National Science Foundation",
+    "officialUrl": "https://www.nsf.gov/funding/opportunities/accelphd-accelerated-bachelors-phd/nsf27-503/solicitation",
+    "applicationUrl": "https://www.research.gov/research-web/",
+    "announcementWindow": "Grants.gov posted NSF 27-503 on December 3, 2026.",
+    "awardAmount": "Up to $6 million per project for up to seven years. NSF anticipates up to $50 million under the solicitation, subject to available funds.",
+    "eligibility": "Accredited two- and four-year institutions with a U.S. campus may apply through a faculty PI. The institution must be able to deliver both degrees itself or with formal partners. Each PI or co-PI may participate in one proposal per deadline.",
+    "whatItFunds": "Institutions can pilot a six-year route from a STEM bachelor’s degree to a PhD, with research training, student stipends and professional skill development.",
+    "geography": "United States",
+    "applicationAccess": "Submit the institutional proposal through Research.gov under NSF 27-503. No letter of intent or preliminary proposal is required.",
+    "deadline": "March 3, 2027 at 5 p.m. local time for the submitting organization. A second deadline is September 14, 2027, followed by the second Tuesday in September annually.",
+    "finalDeadlineDate": "2027-03-03",
+    "bestFit": "STEM departments and community college partners designing an integrated route from undergraduate study to doctoral research.",
+    "eligibilityBadge": "Accredited U.S. two- and four-year institutions",
+    "sourceNotes": "NSF does not allocate its anticipated solicitation funding to the March submission round. The portal excludes it from the current-round pool total.",
+    "recommendationRank": 78,
+    "announcedDateIso": "2026-12-03"
   }),
 );
 
