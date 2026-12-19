@@ -40,7 +40,7 @@ export const episodes: Episode[] = [
     guestBio:
       'Chesa Caparas (she/they) is professor of English and Ethnic Studies at De Anza College in Cupertino, CA, where she teaches in the IMPACT AAPI Learning Community and leads professional development workshops on AI in education. She is also a member of CA Learning Lab\'s AI Faculty Innovator in Residence Strategy Team and serves as a Fulbright Scholar Alumni Ambassador promoting international research and teaching opportunities to educators across the country. She has a BA and MA in Modern Literature from UC-Santa Cruz and is currently pursuing an MS in Information and Knowledge Strategy at Columbia University. Her writing has been published in The Journal of Information Ethics, The Journal of California English, ASCCC\'s Rostrum, and the arts and literature journal ANMLY.',
     topics: ['Equity', 'Faculty Development', 'AI Policy', 'Student Access'],
-    duration: '18:24',
+    duration: '44:31',
     date: 'June 22, 2025',
     featured: true,
     slug: 'chesa-caparas',
@@ -70,7 +70,7 @@ export const episodes: Episode[] = [
     guestBio:
       'Professor Scott James is an instructional-design veteran who began in disability services and now builds AI copilots for faculty using PlayLab.',
     topics: ['Course Design', 'Assessment', 'PlayLab', 'Instructional Design'],
-    duration: '22:10',
+    duration: '42:54',
     date: 'May 17, 2025',
     featured: false,
     slug: 'scott-james',
@@ -100,7 +100,7 @@ export const episodes: Episode[] = [
     guestBio:
       'Dr. Sarah Harmon has been teaching Spanish and Linguistics for over 25 years. She specializes in OER and Zero-Textbook-Cost initiatives.',
     topics: ['OER', 'Zero Textbook Cost', 'AI Translation', 'Open Pedagogy'],
-    duration: '25:33',
+    duration: '1:10:44',
     date: 'May 11, 2025',
     featured: false,
     slug: 'sarah-harmon',
@@ -130,7 +130,7 @@ export const episodes: Episode[] = [
     guestBio:
       'Dr. Suha Aljuboori is a distinguished professor with over 18 years of experience. She serves as Chair of the Artificial Intelligence Department.',
     topics: ['AI Curriculum', 'Equity', 'Community College', 'Certificates'],
-    duration: '19:45',
+    duration: '44:04',
     date: 'February 21, 2025',
     featured: false,
     slug: 'suha-al-juboori',
@@ -160,7 +160,7 @@ export const episodes: Episode[] = [
     guestBio:
       'Dr. Jenna Zeller has worked as an RN for 16 years and in nursing education for 10 years. She focuses on integrating VR simulation into nursing education.',
     topics: ['VR Simulation', 'Nursing Education', 'AI Feedback', 'Clinical Training'],
-    duration: '20:18',
+    duration: '1:10:32',
     date: 'February 21, 2025',
     featured: false,
     slug: 'jenna-zeller',
@@ -190,7 +190,7 @@ export const episodes: Episode[] = [
     guestBio:
       'Dr. Garrick Grace has been in education for sixteen years. He currently serves as Director of Professional Development for the California Virtual Campus.',
     topics: ['XR/VR', 'Professional Development', 'Multilingual Learners', 'EdTech Budgets'],
-    duration: '23:55',
+    duration: '1:16:59',
     date: 'February 21, 2025',
     featured: false,
     slug: 'garrick-grace',
@@ -220,7 +220,7 @@ export const episodes: Episode[] = [
     guestBio:
       'Lynn Dickinson is author of the Amazon bestseller "How to Use ChatGPT as a Teaching Assistant" and faculty at Santa Monica College.',
     topics: ['ChatGPT', 'Lesson Planning', 'Faculty Resources', 'AI Writing'],
-    duration: '17:30',
+    duration: '22:13',
     date: 'October 19, 2024',
     featured: false,
     slug: 'lynn-dickinson',
