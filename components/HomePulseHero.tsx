@@ -484,7 +484,7 @@ export default function HomePulseHero({
         {compact && <Link href={`/innovation-pulse/${episode.date}`} className={styles.readEdition}>{usesEdition23Hero ? 'Read Edition 23' : studioCover ? 'Read Edition 22' : 'Read this week’s stories'}</Link>}
         {compact && usesEdition23Hero && <a href="#story-covers" className={styles.readEdition}>View all 14 stories</a>}
         {compact && 'hasTranscript' in episode && episode.hasTranscript && (
-          <Link href={`/innovation-pulse/${episode.date}#edition-transcript`} className={styles.readEdition}>Broadcast transcript</Link>
+          <Link scroll={false} href={`/innovation-pulse/${episode.date}#edition-transcript`} className={styles.readEdition}>Broadcast transcript</Link>
         )}
         <div role="group"
           className={styles.actionPanel}

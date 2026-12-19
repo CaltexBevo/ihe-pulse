@@ -261,7 +261,7 @@ export default function NewsletterSignup({ variant = 'card', className = '' }: N
               <button
                 type="submit"
                 disabled={submitDisabled}
-                aria-label="Subscribe to newsletter"
+                aria-label="Go – subscribe to newsletter"
                 aria-describedby={submitDescription}
                 className="px-4 py-2 text-[0.72rem] font-semibold rounded-[8px] bg-[var(--cyan)] text-[var(--bg)] hover:opacity-90 transition-opacity disabled:opacity-50"
               >
@@ -450,7 +450,7 @@ export default function NewsletterSignup({ variant = 'card', className = '' }: N
               <button
                 type="submit"
                 disabled={submitDisabled}
-                aria-label="Subscribe to newsletter"
+                aria-label="Subscribe Free to newsletter"
                 aria-describedby={submitDescription}
                 className="btn-primary whitespace-nowrap disabled:opacity-50"
               >
