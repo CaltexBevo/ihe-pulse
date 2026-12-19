@@ -42,6 +42,7 @@ export default function Footer() {
         <Link href="/privacy">Privacy Policy</Link>
         <Link href="/disclaimer">Disclaimer</Link>
         <Link href="/ai-disclosure">AI Disclosure</Link>
+        <Link href="/accessibility">Accessibility</Link>
       </nav>
       <span className={styles.homeCopyright}>&copy; 2026 Innovating Higher Ed. All rights reserved.</span>
     </div>}>
@@ -143,6 +144,7 @@ export default function Footer() {
             <Link href="/privacy" className="transition-colors hover:text-[var(--cyan)]">Privacy Policy</Link>
             <Link href="/disclaimer" className="transition-colors hover:text-[var(--cyan)]">Disclaimer</Link>
             <Link href="/ai-disclosure" className="transition-colors hover:text-[var(--cyan)]">AI Disclosure</Link>
+            <Link href="/accessibility" className="transition-colors hover:text-[var(--cyan)]">Accessibility</Link>
           </nav>
         </div>
       </div>

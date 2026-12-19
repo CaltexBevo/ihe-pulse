@@ -164,7 +164,7 @@ export default function NewsletterSignup({ variant = 'card', className = '' }: N
             </div>
             {turnstileChallenge}
             <input
-              type="email"
+              type="email" required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="your@email.edu"
@@ -194,7 +194,7 @@ export default function NewsletterSignup({ variant = 'card', className = '' }: N
   if (variant === 'footer') {
     return (
       <div className={`${className}`}>
-        <h4 className="font-sans text-[0.92rem] font-bold mb-3">Never Miss a Pulse</h4>
+        <h2 className="font-sans text-[0.92rem] font-bold mb-3">Never Miss a Pulse</h2>
         <p className="text-[0.75rem] text-[var(--text-secondary)] mb-3">
           A.I. news for higher ed, delivered weekly.
         </p>
@@ -204,7 +204,7 @@ export default function NewsletterSignup({ variant = 'card', className = '' }: N
           <form
             onSubmit={handleSubmit}
             className="flex min-w-0 flex-col gap-2"
-            aria-label="Newsletter signup"
+            aria-label="Footer newsletter signup"
             {...formInteractionProps}
           >
             {/* Honeypot field - hidden from humans, bots fill it */}
@@ -249,7 +249,7 @@ export default function NewsletterSignup({ variant = 'card', className = '' }: N
             {turnstileChallenge}
             <div className="flex min-w-0 gap-2">
               <input
-                type="email"
+                type="email" required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@university.edu"
@@ -338,7 +338,7 @@ export default function NewsletterSignup({ variant = 'card', className = '' }: N
               {turnstileChallenge}
               <div className="flex gap-2">
                 <input
-                  type="email"
+                  type="email" required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="your@university.edu"
@@ -438,7 +438,7 @@ export default function NewsletterSignup({ variant = 'card', className = '' }: N
             {turnstileChallenge}
             <div className="flex flex-col sm:flex-row gap-3">
               <input
-                type="email"
+                type="email" required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@university.edu"

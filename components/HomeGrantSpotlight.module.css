@@ -84,7 +84,7 @@
 .earlyGrant > strong { width: 100%; color: #d1dfef; }
 .earlyGrant a:first-of-type { color: #fcf8ef; font-size: .94rem; font-weight: 700; }
 .earlyGrant a:first-of-type b { margin-right: 4px; font: 400 clamp(1.65rem, 2.65vw, 2.75rem)/1 var(--font-editorial); }
-.earlyGrant .earlyDeadline { text-decoration: underline; text-underline-offset: .19em; font-size: .76rem; }
+.earlyGrant .earlyDeadline { display: inline-flex; align-items: center; min-height: 24px; text-decoration: underline; text-underline-offset: .19em; font-size: .76rem; }
 
 .finder label, .finder select { min-width: 0; }
 @media (max-width: 540px) {

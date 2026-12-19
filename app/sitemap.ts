@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Static pages
   const staticPages = [
+    { url: `${baseUrl}/accessibility`, lastModified: new Date('2026-12-19T22:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: baseUrl, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 1.0 },
     { url: `${baseUrl}/innovation-pulse/stories`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: `${baseUrl}/innovation-pulse`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.9 },

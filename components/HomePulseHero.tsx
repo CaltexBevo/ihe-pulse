@@ -39,6 +39,7 @@ export interface HomePulseHeroViewModel {
   preview?: string;
   fallbackArtwork: string;
   weeklyHeroImageUrl?: string;
+  hasTranscript?: boolean;
   storyCount: number;
   editionNumber?: number;
 }
@@ -482,7 +483,10 @@ export default function HomePulseHero({
 
         {compact && <Link href={`/innovation-pulse/${episode.date}`} className={styles.readEdition}>{usesEdition23Hero ? 'Read Edition 23' : studioCover ? 'Read Edition 22' : 'Read this week’s stories'}</Link>}
         {compact && usesEdition23Hero && <a href="#story-covers" className={styles.readEdition}>View all 14 stories</a>}
-        <aside
+        {compact && 'hasTranscript' in episode && episode.hasTranscript && (
+          <Link href={`/innovation-pulse/${episode.date}#edition-transcript`} className={styles.readEdition}>Broadcast transcript</Link>
+        )}
+        <div role="group"
           className={styles.actionPanel}
           aria-label="Innovation Pulse listening options"
         >
@@ -527,7 +531,7 @@ export default function HomePulseHero({
               <span>{copied ? 'Copied' : 'Share'}</span>
             </button>
           </div>
-        </aside>
+        </div>
       </div>
       <Suspense fallback={null}>
         <HeroAudioDiagnosticObserver audioRef={audioRef} controllerRef={diagnosticsRef} edition={episode.date} audioUrl={episode.audioUrl} onReport={setPlaybackReport} />
