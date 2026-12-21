@@ -278,7 +278,6 @@ export default function InnovationGrantsPage() {
                   key={area}
                   className="tile"
                   href={`/innovation-grants/directory?area=${area}`}
-                  aria-label={`${filter.label}: ${count} opportunities`}
                 >
                   <span className="n">{count} opportunities</span>
                   <h3>{filter.label}</h3>

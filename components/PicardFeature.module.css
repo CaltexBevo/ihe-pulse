@@ -77,3 +77,7 @@
   .page .copy { grid-row: 1; }
   .page .artWrap { grid-row: 2; }
 }
+
+@media (max-width: 760px) {
+  .contents a { display: inline-flex; align-items: center; min-height: 24px; }
+}

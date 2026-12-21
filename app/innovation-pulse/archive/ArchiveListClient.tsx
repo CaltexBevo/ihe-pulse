@@ -271,10 +271,10 @@ export default function ArchiveListClient({ episodes }: ArchiveListClientProps) 
                     className={styles.cardListen}
                     onClick={() => toggleEpisode(episode)}
                     disabled={!episode.audioUrl}
-                    aria-label={`${playLabel(episode)} ${episode.headline}`}
+                    aria-label={`${playLabel(episode)} ${timeLabel(episode)} — ${episode.headline}`}
                   >
                     <span className={activeDate === episode.date && isPlaying ? styles.pauseGlyph : styles.playGlyph} aria-hidden="true" />
-                    {playLabel(episode)}
+                    {playLabel(episode)}{' '}
                     <span className={styles.listenRuntime}>{timeLabel(episode)}</span>
                   </button>
                   <EditionLink date={episode.date} />
