@@ -185,7 +185,7 @@ const LOCATION_ELIGIBILITY_BY_ID: Readonly<Record<number, InnovationGrantLocatio
   199: { scope: "state-or-territory", jurisdictions: ["MA"] },
   200: { scope: "state-or-territory", jurisdictions: ["MA"] },
   201: { scope: "state-or-territory", jurisdictions: ["PA"] },
-  202: { scope: "regional", jurisdictions: ["AL","AK","AZ","AR","CA","CT","DE","FL","GA","HI","ID","IL","IN","KS","KY","LA","ME","MD","MA","MI","MN","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","SC","SD","UT","VT","VA","WA","WV","WI","WY"] },
+  202: { scope: "regional", jurisdictions: ["AK","AL","AR","AZ","CA","CT","DC","DE","FL","GA","HI","ID","IL","IN","KS","KY","LA","MA","MD","ME","MI","MN","MT","NC","ND","NE","NH","NJ","NM","NV","NY","OH","OK","OR","PA","PR","SC","SD","UT","VA","VT","WA","WI","WV","WY"] },
   203: { scope: "regional", jurisdictions: ["KS","MO"] },
   204: { scope: "institution-only" },
 };

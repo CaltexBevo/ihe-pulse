@@ -2040,6 +2040,9 @@ test("December 21 discovery lists six opportunities and counts only current prog
   assert.equal(scc7.finalDeadlineAt, "2027-02-13T04:59:00Z");
   assert.equal(scc7.publishedProgramPoolUsd, 65_000_000);
   assert.equal(scc7.publishedProgramPoolApproximate, true);
+  assert.match(scc7.eligibility, /public or state-controlled community college.*Tribally Controlled College or University/);
+  assert.match(scc7.eligibility, /NCES.*highest degree/);
+  assert.match(lifeSciences.eligibility, /public and private nonprofit higher-education institutions and nonprofit training organizations/);
   assert.equal(kauffman.openDate, "2027-01-05");
   assert.equal(bath.locationEligibility.scope, "institution-only");
   assert.deepEqual(additions.filter((record) => record !== scc7).map((record) => record.publishedProgramPoolUsd),
@@ -2050,7 +2053,11 @@ test("December 21 discovery lists six opportunities and counts only current prog
   assert.deepEqual(localMatches("MA"), [199, 200, 202]);
   assert.deepEqual(localMatches("PA"), [201, 202]);
   assert.deepEqual(localMatches("MO"), [203]);
-  assert.deepEqual(localMatches("PR"), []);
+  assert.deepEqual(localMatches("PR"), [202]);
+  assert.deepEqual(localMatches("DC"), [202]);
+  for (const jurisdiction of ["CO", "IA", "MS", "MO", "RI", "TN", "TX"]) {
+    assert(!localMatches(jurisdiction).includes(202));
+  }
   assert.equal(records.length, 149);
   assert.deepEqual(getInnovationGrantFundingSnapshot(records, asOf), {
     publishedProgramPoolUsd: 66_270_000,
