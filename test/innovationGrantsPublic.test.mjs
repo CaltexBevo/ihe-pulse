@@ -1563,13 +1563,13 @@ test("December 3 verification retains the archived USDA HSI cutoff", () => {
 
 test("December 23 verification advances cleared records and retains qualified and archived dates", () => {
   const records = getReleasedPublicInnovationGrants();
-  const verified = [72, 80, 91, 97, 100, 103, 126, 128, 132, 138, 144, 145, 146, 147, 151, 152, 153, 154, 155, 156, 164, 167, 168, 169, 170, 171, 172, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 190, 191, 192, 193, 194, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211];
+  const verified = [72, 80, 91, 97, 100, 103, 126, 128, 132, 138, 144, 145, 146, 147, 151, 152, 153, 154, 155, 156, 167, 168, 169, 170, 171, 172, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 190, 191, 192, 193, 194, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211];
   assert.deepEqual(
     records.filter(({ lastVerified }) => lastVerified === INNOVATION_GRANTS_VERIFIED_ON)
       .map(({ id }) => id).sort((a, b) => a - b),
     verified,
   );
-  for (const id of [76, 77, 84, 93, 94, 95, 96, 98, 158]) {
+  for (const id of [76, 77, 84, 93, 94, 95, 96, 98, 158, 164]) {
     assert.notEqual(records.find((record) => record.id === id).lastVerified, INNOVATION_GRANTS_VERIFIED_ON);
   }
   for (const id of [159, 163]) {
@@ -1578,6 +1578,9 @@ test("December 23 verification advances cleared records and retains qualified an
   const qualified = records.find((record) => record.id === 158);
   assert.equal(qualified.lastVerified, "Dec 17, 2026");
   assert.match(qualified.sourceNotes, /Review needed:/);
+  const suny = records.find((record) => record.id === 164);
+  assert.equal(suny.lastVerified, "Dec 22, 2026");
+  assert.match(suny.costShareRequirement, /exactly \$30,000, confirm the applicable match/);
   const nursing = records.find(({ id }) => id === 106);
   assert.match(nursing.eligibility, /good standing throughout the grant performance period.*deferred status can apply/);
   assert.match(nursing.deadlineTimeZone, /PDT.*Pacific Time.*precedence/);
@@ -2099,6 +2102,8 @@ test("December 23 discovery adds seven grants and only the Project POWER pool", 
   assert.match(allstate.applicationUrl, /^https:\/\/www\.surveymonkey\.com\//);
   assert.equal(sanFrancisco.locationEligibility.scope, "institution-only");
   assert.equal(sanFrancisco.finalDeadlineAt, undefined);
+  assert.match(additions.find((record) => record.id === 209).geography, /territories and abroad.*U\.S\. education systems/);
+  assert.match(additions.find((record) => record.id === 208).geography, /territories and abroad.*U\.S\. education systems/);
   assert.equal(power.publishedProgramPoolUsd, 5_000_000);
   assert.equal(power.publishedProgramPoolApproximate, true);
   assert(additions.filter((record) => record !== power).every(({ publishedProgramPoolUsd }) => publishedProgramPoolUsd === undefined));
@@ -2120,7 +2125,7 @@ test("December 23 discovery adds seven grants and only the Project POWER pool", 
   assert.deepEqual(filterInnovationGrantOpportunities(additions, {
     ...DEFAULT_INNOVATION_GRANT_DIRECTORY_FILTERS,
     location: "PR",
-  }, asOf).map(({ id }) => id).sort((a, b) => a - b), [205, 211]);
+  }, asOf).map(({ id }) => id).sort((a, b) => a - b), [205, 208, 209, 211]);
   assert.equal(records.length, 156);
   assert.deepEqual(getInnovationGrantFundingSnapshot(records, asOf), {
     publishedProgramPoolUsd: 71_270_000,
@@ -2132,4 +2137,30 @@ test("December 23 discovery adds seven grants and only the Project POWER pool", 
     openingSoonCount: 5,
     currentCallsWithoutPublishedPool: 61,
   });
+});
+
+test("December 23 cost-share filters classify every new listing", () => {
+  const asOf = getInnovationGrantPacificAsOfDate(new Date("2026-12-23T14:00:00Z"));
+  const additions = getReleasedPublicInnovationGrants().filter((record) => record.portalAddedDate === "2026-12-23");
+  assert.deepEqual(additions.map((record) => [record.id, classifyInnovationGrantCostShare(record)]), [
+    [205, "not-required"],
+    [206, "required"],
+    [207, "not-stated"],
+    [208, "not-required"],
+    [209, "not-required"],
+    [210, "not-stated"],
+    [211, "required"],
+  ]);
+
+  for (const [costShare, expectedIds] of [
+    ["required", [206, 211]],
+    ["not-required", [205, 208, 209]],
+    ["not-stated", [207, 210]],
+  ]) {
+    const records = filterInnovationGrantOpportunities(additions, {
+      ...DEFAULT_INNOVATION_GRANT_DIRECTORY_FILTERS,
+      costShare,
+    }, asOf);
+    assert.deepEqual(records.map(({ id }) => id).sort((a, b) => a - b), expectedIds);
+  }
 });
