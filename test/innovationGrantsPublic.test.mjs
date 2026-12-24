@@ -2170,11 +2170,12 @@ test("December 24 applies current funder guidance and preserves first-public dat
   const pennsylvania = records.find(({ id }) => id === 201);
   const allstate = records.find(({ id }) => id === 207);
   assert.equal(pennsylvania.portalAddedDate, "2026-12-21");
-  assert.match(pennsylvania.sourceNotes, /priority to parenting students nearing program completion/);
+  assert.match(pennsylvania.sourceNotes, /priority to parenting students in their senior year or in the final year or semester of their program/);
   assert.match(pennsylvania.sourceNotes, /available across the institution, regardless of major/);
   assert.equal(allstate.portalAddedDate, "2026-12-23");
   assert.equal(allstate.openDate, "2026-11-09");
   assert.equal(allstate.announcementWindow, "Applications opened November 9, 2026.");
+  assert.match(allstate.sourceNotes, /^Applications opened November 9, 2026\./);
   assert.match(allstate.sourceNotes, /Service-learning initiatives.*are ineligible/);
   for (const record of [pennsylvania, allstate]) {
     assert.equal(record.lastVerified, INNOVATION_GRANTS_VERIFIED_ON);

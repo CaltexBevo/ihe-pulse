@@ -5751,7 +5751,7 @@ innovationGrants.push(
     finalDeadlineDate: "2027-01-11",
     bestFit: "Pennsylvania student-success teams that can show how coordinated campus support helps parenting students persist or complete a credential.",
     eligibilityBadge: "Eligible Pennsylvania postsecondary institutions",
-    sourceNotes: "Use the current budget instructions in the RFA and template. Give priority to parenting students nearing program completion and make the application for student support available across the institution, regardless of major. The $150,000 is a per-institution ceiling. The funder has not published a current-cycle cash pool. The grant period is June 1, 2027 to June 30, 2028.",
+    sourceNotes: "Use the current budget instructions in the RFA and template. Give priority to parenting students in their senior year or in the final year or semester of their program. Make the application for student support available across the institution, regardless of major. The $150,000 is a per-institution ceiling. The funder has not published a current-cycle cash pool. The grant period is June 1, 2027 to June 30, 2028.",
     recommendationRank: 79,
   }),
   grant({
@@ -5959,7 +5959,7 @@ innovationGrants.push(
     innovationAreas: ["student-success","community-college-innovation"],
     bestFit: "Campus teams that want to widen access to student-led service or give students resources to run their own projects.",
     eligibilityBadge: "Higher education institutions",
-    sourceNotes: "The current application specifies the four local deadline times and confirms that the institution receives and administers the award. Service-learning initiatives, international initiatives, alternative-break trips, direct charity re-granting and support for political campaigns, candidates, parties or issues are ineligible. The funder has not stated the current-call aggregate or number of awards. Prior cumulative giving is historical.",
+    sourceNotes: "Applications opened November 9, 2026. The current application specifies the four local deadline times and confirms that the institution receives and administers the award. Service-learning initiatives, international initiatives, alternative-break trips, direct charity re-granting and support for political campaigns, candidates, parties or issues are ineligible. The funder has not stated the current-call aggregate or number of awards. Prior cumulative giving is historical.",
   }),
   grant({
     applicationStatus: "open-now",
