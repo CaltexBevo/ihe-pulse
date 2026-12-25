@@ -195,6 +195,14 @@ const LOCATION_ELIGIBILITY_BY_ID: Readonly<Record<number, InnovationGrantLocatio
   209: { scope: "nationwide", includesTerritories: true },
   210: { scope: "institution-only" },
   211: { scope: "nationwide", includesTerritories: true },
+  212: { scope: "state-or-territory", jurisdictions: ["IL"] },
+  214: { scope: "unresolved" },
+  215: { scope: "institution-only" },
+  216: { scope: "institution-only" },
+  218: { scope: "institution-only" },
+  219: { scope: "state-or-territory", jurisdictions: ["MA"] },
+  220: { scope: "state-or-territory", jurisdictions: ["MA"] },
+  221: { scope: "state-or-territory", jurisdictions: ["MA"] },
 };
 
 export function getPublicInnovationGrants(): InnovationGrantOpportunity[] {
