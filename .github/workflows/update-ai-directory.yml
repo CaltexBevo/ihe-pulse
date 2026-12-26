@@ -93,4 +93,4 @@ jobs:
         run: git diff --check "$BASE_REVISION" "$EXPECTED_HEAD" --
 
       - name: Build the deterministic production bundle
-        run: npx next build --webpack
+        run: npm run build -- --webpack
