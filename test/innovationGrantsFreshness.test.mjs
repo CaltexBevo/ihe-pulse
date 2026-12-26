@@ -18,9 +18,9 @@ test("all three grant surfaces display the shared released-update date", () => {
 });
 
 test("release freshness is explicit metadata, distinct from inventory and discovery checks", () => {
-  assert.equal(metadata.INNOVATION_GRANTS_UPDATED_DATE, "2026-12-25");
-  assert.equal(metadata.INNOVATION_GRANTS_UPDATED_ON, "Dec 25, 2026");
-  assert.equal(metadata.INNOVATION_GRANTS_VERIFICATION_DATE, "2026-12-25");
+  assert.equal(metadata.INNOVATION_GRANTS_UPDATED_DATE, "2026-12-26");
+  assert.equal(metadata.INNOVATION_GRANTS_UPDATED_ON, "Dec 26, 2026");
+  assert.equal(metadata.INNOVATION_GRANTS_VERIFICATION_DATE, "2026-12-26");
   assert.equal(metadata.INNOVATION_GRANTS_FULL_SEARCH_DATE_ISO, "2026-12-25");
   const source = read("../lib/innovation-grants-shared.ts");
   assert.match(source, /INNOVATION_GRANTS_UPDATED_DATE = "\d{4}-\d{2}-\d{2}"/);
