@@ -277,9 +277,9 @@ export function handleNewsletterReadiness(request: Request, environment: Newslet
   const sameOrigin = Boolean(allowed?.has(new URL(request.url).origin)
     && (!origin || origin === new URL(request.url).origin)
     && !["cross-site", "same-site"].includes(request.headers.get("sec-fetch-site") ?? ""));
-  const ready = sameOrigin && environment.MAILCHIMP_PREFERENCES_SCHEMA === "v1"
-    && validServiceConfiguration(environment) && Boolean(turnstileAllowedHostnames(environment));
-  return Response.json({ ready }, { status: sameOrigin ? 200 : 403,
+  const pulseReady = sameOrigin && validServiceConfiguration(environment) && Boolean(turnstileAllowedHostnames(environment));
+  const ready = pulseReady && environment.MAILCHIMP_PREFERENCES_SCHEMA === "v1";
+  return Response.json({ ready, pulseReady }, { status: sameOrigin ? 200 : 403,
     headers: { "Cache-Control": "private, no-store, max-age=0", "Vary": "Origin, Sec-Fetch-Site" } });
 }
 

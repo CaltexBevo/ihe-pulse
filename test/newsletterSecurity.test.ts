@@ -464,18 +464,18 @@ test('operational errors do not log submitted PII or expose Mailchimp details', 
   }
 });
 
-test("readiness discloses only a non-cacheable boolean and requires the existing activation flag", async () => {
+test("Pulse readiness is independent of extended preference activation and remains same-origin and non-cacheable", async () => {
   const env = {...VALID_ENVIRONMENT, MAILCHIMP_PREFERENCES_SCHEMA: "v1"};
-  for (const [environment, headers, expected, status] of [
-    [VALID_ENVIRONMENT, {}, false, 200], [env, {}, true, 200],
-    [{...env, MAILCHIMP_API_KEY: ""}, {}, false, 200],
-    [env, {origin:"https://other.example"}, false, 403],
-    [env, {"sec-fetch-site":"cross-site"}, false, 403],
+  for (const [environment, headers, expected, pulseReady, status] of [
+    [VALID_ENVIRONMENT, {}, false, true, 200], [env, {}, true, true, 200],
+    [{...env, MAILCHIMP_API_KEY: ""}, {}, false, false, 200],
+    [env, {origin:"https://other.example"}, false, false, 403],
+    [env, {"sec-fetch-site":"cross-site"}, false, false, 403],
   ] as const) {
     const response = handleNewsletterReadiness(new Request("http://localhost:3000/api/newsletter", {headers}), environment);
     assert.equal(response.status, status);
     assert.match(response.headers.get("cache-control")!, /no-store/);
-    assert.deepEqual(await response.json(), {ready:expected});
+    assert.deepEqual(await response.json(), {ready:expected,pulseReady});
   }
 });
 
