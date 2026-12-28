@@ -101,7 +101,8 @@ export default function FeatureAudioPlayer({
         type="button"
         className={styles.playButton}
         onClick={togglePlayback}
-        aria-label={isPlaying ? `Pause ${audioTitle}` : `Listen to ${audioTitle}`}
+        aria-label={isPlaying ? "Pause the Feature" : "Listen to the Feature"}
+        title={audioTitle}
       >
         <span className={styles.icon} aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span>
         <span>{isPlaying ? "Pause the Feature" : "Listen to the Feature"}</span>

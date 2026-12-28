@@ -40,7 +40,7 @@ export default function PicardFeatureHero({ home = false }: { home?: boolean }) 
             onPlay={() => { setPlaying(true); setError(false); }} onPause={() => setPlaying(false)}
             onEnded={() => setPlaying(false)} onError={() => { setPlaying(false); setError(true); }} />
           <div className={styles.actions}>
-            <button type="button" className={styles.listen} onClick={toggle} aria-label={playing ? 'Pause the Feature narration' : 'Play the Feature narration'}><span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span> {playing ? 'Pause the Feature' : 'Listen to the Feature'}</button>
+            <button type="button" className={styles.listen} onClick={toggle} aria-label={playing ? 'Pause the Feature narration' : 'Listen to the Feature narration'}><span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span> {playing ? 'Pause the Feature' : 'Listen to the Feature'}</button>
             <a className={styles.read} href={home ? `/feature-coverage/${feature.slug}#read` : '#read'}>Read the Feature</a>
           </div>
           <input className={styles.seek} type="range" min="0" max={duration} step="0.1" value={Math.min(time,duration)} aria-label="Seek through The Measure of a Man" aria-valuetext={`${formatFeatureAudioTime(time)} of ${formatFeatureAudioTime(duration)}`} onChange={event => { if (audioRef.current) { audioRef.current.currentTime = Number(event.target.value); setTime(Number(event.target.value)); } }} />

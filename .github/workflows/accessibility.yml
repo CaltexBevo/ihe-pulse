@@ -1,0 +1,75 @@
+name: Accessibility regression checks
+
+on:
+  pull_request:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  accessibility:
+    name: Check rendered accessibility
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment_status.creator.login == 'vercel[bot]' &&
+       github.event.deployment.creator.login == 'vercel[bot]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+
+    steps:
+      - name: Check out the exact GitHub revision without credentials
+        env:
+          GIT_CONFIG_NOSYSTEM: '1'
+          GIT_CONFIG_GLOBAL: /dev/null
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          test -z "$(ls -A)"
+          git init --quiet .
+          git remote add origin https://github.com/CaltexBevo/ihe-pulse.git
+          git -c credential.helper= fetch --no-tags --no-recurse-submodules origin "$GITHUB_SHA"
+          git -c submodule.recurse=false checkout --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+      - name: Set up Node.js
+        # actions/setup-node v7.0.0 matches the repository's existing workflow.
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+
+      - name: Install locked audit tools without lifecycle scripts
+        run: npm ci --prefix scripts/accessibility --ignore-scripts
+
+      - name: Check the audit harness
+        run: npm test --prefix scripts/accessibility
+
+      - name: Install bundled Chromium
+        working-directory: scripts/accessibility
+        run: ./node_modules/.bin/playwright-core install --with-deps chromium
+
+      - name: Build and scan the matching revision
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run build -- --webpack
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3922 > "$RUNNER_TEMP/ihe-axe-next.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..60}; do
+            if curl --fail --silent --max-time 2 --output /dev/null http://127.0.0.1:3922/; then break; fi
+            if ! kill -0 "$server_pid" 2>/dev/null || [[ "$attempt" == '60' ]]; then
+              cat "$RUNNER_TEMP/ihe-axe-next.log"
+              exit 1
+            fi
+            sleep 1
+          done
+          npm run scan --prefix scripts/accessibility -- --local
+
+      - name: Check the exact Vercel deployment when reachable
+        if: ${{ !cancelled() && github.event_name == 'deployment_status' }}
+        run: npm run scan --prefix scripts/accessibility -- --deployment

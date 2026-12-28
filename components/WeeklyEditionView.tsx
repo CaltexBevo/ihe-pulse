@@ -1,3 +1,4 @@
+import TranscriptSummary from './TranscriptSummary';
 import Image from 'next/image';
 import Link from 'next/link';
 import HomeEpisodePlayer from './HomeEpisodePlayer';
@@ -105,8 +106,8 @@ export default function WeeklyEditionView({ episode, current = false, previousEd
       <AllStoriesClient headingLevel={3} stories={gridStories} embedded editionOrder={listeningHub || Boolean(episode.broadcastStoryCount)} />
     </section>}
     {listeningHub && navigation}
-    {episode.broadcastScript && <section id="edition-transcript" className={styles.transcript} aria-label="Edition transcript"><details className={styles.disclosure}>
-      <summary>Read the full broadcast transcript</summary>
+    {episode.broadcastScript && <section id="edition-transcript" tabIndex={-1} className={styles.transcript} aria-label="Edition transcript"><details className={styles.disclosure}>
+      <TranscriptSummary />
       <div className={styles.body}>{cleanBroadcastScript(episode.broadcastScript).map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div>
     </details></section>}
     {(previousEdition || nextEdition) && <nav className={styles.adjacentEditions} aria-label="Adjacent editions">

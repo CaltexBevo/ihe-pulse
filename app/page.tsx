@@ -5,7 +5,7 @@ import HomepagePulse from './homepage/HomepagePulse';
 import HomepageWelcome from './homepage/HomepageWelcome';
 import HomepageFeature from './homepage/HomepageFeature';
 import MoreStoriesToExplore, { ArchiveStoriesSidebar } from './homepage/MoreStoriesToExplore';
-import { getLatestEpisode } from '@/lib/data/innovation-pulse';
+import { getEpisodeByDate, getLatestEpisode } from '@/lib/data/innovation-pulse';
 import { getHomepageQuickHits } from '@/lib/homepagePulse';
 import styles from './homepage/HomepageShell.module.css';
 
@@ -16,6 +16,7 @@ export default function Home() {
   const episode = getLatestEpisode();
   const hero = episode && {
     date: episode.date,
+    hasTranscript: Boolean(getEpisodeByDate(episode.date)?.broadcastScript?.trim()),
     weeklyHeroImageUrl: episode.weeklyHeroImageUrl,
     audioUrl: episode.audioUrl,
     audioDuration: episode.audioDuration,

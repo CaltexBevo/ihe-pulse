@@ -9,11 +9,11 @@ import styles from "./HomeGrantSpotlight.module.css";
 
 export function HomeGrantTeaser() {
   const { funding } = getHomepageGrantSummary(getPublicInnovationGrants());
-  return <aside className={styles.earlyGrant} aria-label="Grant Portal availability">
+  return <div role="group" className={styles.earlyGrant} aria-label="Grant Portal availability">
     <strong>Grant Portal</strong>
     <Link href="/innovation-grants/directory?status=active"><b>{funding.openOpportunityCount}</b> open opportunities</Link>
     <Link href="/innovation-grants/directory?status=closing-soon&sort=deadline" className={styles.earlyDeadline}>{funding.closingSoonCount} closing soon</Link>
-  </aside>;
+  </div>;
 }
 
 export default function HomeGrantSpotlight() {
