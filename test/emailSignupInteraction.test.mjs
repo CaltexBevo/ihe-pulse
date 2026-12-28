@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import test from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
+import { handleNewsletterPost, handleNewsletterReadiness } from '../lib/newsletterSecurity.ts';
 import * as client from '../lib/newsletterClient.ts';
 import * as review from '../lib/emailSignupReview.ts';
 import * as shared from '../lib/innovation-grants-shared.ts';
@@ -16,7 +17,7 @@ const compiled = ts.transpileModule(readFileSync(new URL('../components/EmailSig
 
 // Execute the actual component's event handlers without a browser or provider.
 // This models hook state, not DOM validity/label activation; those need browser QA.
-async function mount({ readiness = false, hostname = 'www.innovatinghighered.com', holdPost = false, success = false } = {}) {
+async function mount({ readiness = false, hostname = 'www.innovatinghighered.com', holdPost = false, success = false, placement = 'homepage', schema, useServer = false, memberExists = false } = {}) {
   const slots = [];
   let index = 0;
   let effects = [];
@@ -25,6 +26,19 @@ async function mount({ readiness = false, hostname = 'www.innovatinghighered.com
   let consumed = 0;
   const payloads = [];
   const analytics = [];
+  const providers = [];
+  const serverOrigin = 'http://localhost:3000';
+  const serverEnvironment = {
+    NODE_ENV: 'test', TURNSTILE_SECRET_KEY: 'mock-turnstile', MAILCHIMP_API_KEY: 'mock-mailchimp',
+    MAILCHIMP_AUDIENCE_ID: 'mock123', MAILCHIMP_SERVER_PREFIX: 'us16', MAILCHIMP_PREFERENCES_SCHEMA: schema,
+  };
+  const mockProvider = async (url, init) => {
+    providers.push({ url, body: init.body });
+    if (url.includes('siteverify')) {
+      return Response.json({ success: true, hostname: 'localhost', action: 'newsletter_signup' });
+    }
+    return memberExists ? Response.json({ title: 'Member Exists' }, { status: 400 }) : Response.json({ id: 'fixture' });
+  };
   let releasePost;
   const hooks = {
     useState(initial) {
@@ -56,14 +70,19 @@ async function mount({ readiness = false, hostname = 'www.innovatinghighered.com
     '@/lib/innovation-grants-shared': shared,
     '@/lib/newsletterClient': {
       ...client,
-      readNewsletterReadiness: () => client.readNewsletterReadiness(async () => {
+      readPulseSignupReadiness: () => client.readPulseSignupReadiness(async () => {
         if (readiness === 'unavailable') throw new Error('offline');
-        return Response.json({ ready: readiness });
+        if (useServer) return handleNewsletterReadiness(new Request(serverOrigin + '/api/newsletter'), serverEnvironment);
+        return Response.json({ pulseReady: readiness });
       }),
       consumeChallengeToken(token) { consumed++; return client.consumeChallengeToken(token); },
       postNewsletter: async (payload) => {
         payloads.push(payload);
         posts++;
+        if (useServer) return client.postNewsletter(payload, async (url, init) => handleNewsletterPost(
+          new Request(serverOrigin + url, { ...init, headers: { ...init.headers, Origin: serverOrigin } }),
+          { env: serverEnvironment, fetch: mockProvider },
+        ));
         if (holdPost) await new Promise((resolve) => { releasePost = resolve; });
         return { response: { ok: success }, data: success ? { success: true } : { error: 'Offline provider fixture' } };
       },
@@ -81,7 +100,7 @@ async function mount({ readiness = false, hostname = 'www.innovatinghighered.com
   function render() {
     index = 0;
     effects = [];
-    tree = exports.default({ id: 'email-signup' });
+    tree = exports.default({ id: 'email-signup', variant: placement === 'grant-portal' ? 'portal' : 'compact', placement });
     for (const effect of effects) effect();
     return tree;
   }
@@ -114,7 +133,8 @@ async function mount({ readiness = false, hostname = 'www.innovatinghighered.com
   render();
   await new Promise((resolve) => setImmediate(resolve));
   render();
-  return { all, find, render, change, choice, submit, analytics, payloads,
+  return { all, find, render, change, choice, submit, analytics, payloads, providers,
+    click(label) { find((node) => node.type === 'button' && [node.props.children].flat().includes(label)).props.onClick(); render(); },
     open() { find((node) => node.type === 'button' && node.props['data-analytics-action'] === 'newsletter_open').props.onClick({ currentTarget: { focus() {} } }); render(); },
     identity() { change('firstName', 'Test'); change('lastName', 'Reader'); change('email', 'reader@example.invalid'); },
     token() {
@@ -128,8 +148,8 @@ async function mount({ readiness = false, hostname = 'www.innovatinghighered.com
 for (const readiness of [false, 'unavailable', true]) {
   test(`grant draft remains interactive but cannot enroll with readiness ${readiness}`, async () => {
     const view = await mount({ readiness });
-    view.choice(0, true); view.choice(1, true); view.open();
-    view.identity(); await view.submit();
+    view.choice(1, true); view.open();
+    assert.equal(view.all().some((node) => node.type === 'form' || node.props?.name === 'email'), false);
     const fields = view.all().filter((node) => node.type?.name === 'Checklist');
     assert.equal(fields.length, 4);
     fields[0].props.onChange(['faculty-researcher']); view.render();
@@ -140,8 +160,8 @@ for (const readiness of [false, 'unavailable', true]) {
     assert.deepEqual(view.counts(), { posts: 0, consumed: 0 });
     assert.deepEqual(view.analytics, []);
     view.find((node) => node.type === 'button' && node.props.children === 'Back').props.onClick(); view.render();
-    assert.equal(view.find((node) => node.props.name === 'firstName').props.value, 'Test');
-    await view.submit();
+    assert.equal(view.all().some((node) => node.props?.name === 'firstName'), false);
+    view.click('Preview grant criteria');
     assert.deepEqual(view.find((node) => node.type?.name === 'Checklist' && node.props.field.key === 'roles').props.value, ['faculty-researcher']);
   });
 }
@@ -177,7 +197,6 @@ test('Pulse single submission uses supported schema, locks controls and consumes
   assert.equal(view.find((node) => node.props.type === 'submit').props.disabled, true);
   assert.deepEqual(JSON.parse(JSON.stringify(view.payloads[0])), {
     email: 'reader@example.invalid', firstName: 'Test', lastName: 'Reader', _gotcha: '', turnstileToken: 'offline-token',
-    preferences: { pulse: true, grants: false }, grantCriteria: { audiences: [], locations: [], areas: [], minimumAwardUsd: null },
   });
   view.release(); await pending; view.render();
   assert.equal(view.find((node) => node.props.name === 'email').props.disabled, false);
@@ -196,6 +215,97 @@ test('only confirmed API success reaches confirmation and clears identity', asyn
   const view = await mount({ readiness: true, success: true });
   view.choice(0, true); view.open(); view.identity(); view.token(); await view.submit();
   assert.equal(view.all().some((node) => node.type === 'form'), false);
-  assert.ok(view.find((node) => node.type === 'p' && node.props.children === 'Check your email for the next step.'));
+  assert.ok(view.find((node) => node.type === 'p' && /If this is a new subscription/.test(node.props.children)));
+  view.click('Done'); view.open();
+  assert.equal(view.find((node) => node.props?.name === 'email').props.value, '');
   assert.deepEqual(view.counts(), { posts: 1, consumed: 1 });
+});
+
+for (const placement of ['homepage', 'grant-portal']) {
+  for (const schema of [undefined, 'v1']) {
+    for (const combined of [false, true]) {
+      test(`${placement} ${combined ? 'combined' : 'Pulse only'} confirms a Pulse-only request with ${schema ?? 'legacy'} schema`, async () => {
+        const existing = schema === 'v1';
+        const view = await mount({ placement, schema, useServer: true, memberExists: existing });
+        view.choice(0, true);
+        if (combined) view.choice(1, true);
+        view.open();
+        if (combined) {
+          assert.match(view.find((node) => node.props?.id === 'signup-test-dialog-description').props.children, /Grant Matches signup is unavailable/);
+          const action = view.find((node) => node.props?.children === 'Continue with Innovation Pulse only');
+          assert.equal(action.props.type, 'button');
+          assert.equal(action.props.disabled, false);
+          assert.equal(view.all().some((node) => node.props?.name === 'email' || node.type === 'challenge-fixture'), false);
+          await view.submit(); // An implicit submit cannot accept the fallback.
+          assert.deepEqual(view.counts(), { posts: 0, consumed: 0 });
+          view.click('Continue with Innovation Pulse only');
+          assert.deepEqual(view.counts(), { posts: 0, consumed: 0 });
+          const checks = view.all().filter((node) => node.props?.type === 'checkbox');
+          assert.deepEqual(checks.map((node) => node.props.checked), [true, false, true, false]);
+        }
+        view.identity(); view.token(); await view.submit();
+        assert.deepEqual(view.counts(), { posts: 1, consumed: 1 });
+        assert.deepEqual(JSON.parse(JSON.stringify(view.payloads[0])), {
+          email: 'reader@example.invalid', firstName: 'Test', lastName: 'Reader',
+          _gotcha: '', turnstileToken: 'offline-token',
+        });
+        assert.equal(view.providers.length, 2);
+        assert.match(view.providers[0].url, /siteverify$/);
+        const providerBody = JSON.parse(view.providers[1].body);
+        assert.deepEqual(providerBody.tags, ['Innovation Pulse', 'Website Signup']);
+        assert.equal(providerBody.status, 'pending');
+        if (schema === 'v1') {
+          const { IHESTART, ...mergeFields } = providerBody.merge_fields;
+          assert.ok(Number.isFinite(Date.parse(IHESTART)));
+          assert.deepEqual(mergeFields, { FNAME: 'Test', LNAME: 'Reader', IHEPULSE: 'YES', IHEGRANTS: 'NO', IHEAUD: '', IHELOC: '', IHEAREA: '', IHEMIN: '' });
+        } else {
+          assert.deepEqual(providerBody.merge_fields, { FNAME: 'Test', LNAME: 'Reader' });
+        }
+        assert.ok(view.find((node) => node.type === 'p' && /If this is a new subscription/.test(node.props.children)));
+        assert.deepEqual(view.analytics.map(([name]) => name), ['newsletter_signup_attempt', 'newsletter_signup_success']);
+      });
+    }
+  }
+
+  test(`${placement} combined signup describes unavailable service and never submits`, async () => {
+    const view = await mount({ placement, readiness: false });
+    view.choice(0, true); view.choice(1, true); view.open();
+    assert.equal(view.find((node) => node.props?.children === 'Continue with Innovation Pulse only').props.disabled, true);
+    assert.ok(view.find((node) => node.props?.children === 'Innovation Pulse signup is temporarily unavailable.'));
+    await view.submit();
+    assert.deepEqual(view.counts(), { posts: 0, consumed: 0 });
+  });
+
+  test(`${placement} empty selection cannot reach the signup form`, async () => {
+    const view = await mount({ placement, readiness: true });
+    view.open();
+    assert.match(view.find((node) => node.props?.role === 'alert').props.children, /Select Innovation Pulse/);
+    assert.equal(view.all().some((node) => node.type === 'form' || node.type === 'dialog'), false);
+    assert.deepEqual(view.counts(), { posts: 0, consumed: 0 });
+  });
+}
+
+test('changing away from Pulse clears the challenge before explicit fallback', async () => {
+  const view = await mount({ readiness: true });
+  view.choice(0, true); view.open(); view.identity(); view.token();
+  view.choice(3, true);
+  await view.submit();
+  view.click('Continue with Innovation Pulse only');
+  assert.equal(view.find((node) => node.props?.name === 'email').props.value, 'reader@example.invalid');
+  await view.submit();
+  assert.deepEqual(view.counts(), { posts: 0, consumed: 0 });
+  assert.match(view.find((node) => node.props?.role === 'alert').props.children, /security check/);
+});
+
+test('a combined Pulse-only request recovers from provider failure without claiming success', async () => {
+  const view = await mount({ placement: 'grant-portal', readiness: true });
+  view.choice(0, true); view.choice(1, true); view.open();
+  view.click('Continue with Innovation Pulse only');
+  view.identity(); view.token(); await view.submit();
+  assert.match(view.find((node) => node.props?.role === 'alert').props.children, /Offline provider fixture/);
+  assert.equal(view.find((node) => node.props?.name === 'email').props.value, 'reader@example.invalid');
+  assert.equal(view.find((node) => node.type === 'challenge-fixture').props.resetSignal, 1);
+  assert.equal(view.find((node) => node.props?.type === 'submit').props.disabled, true);
+  assert.deepEqual(view.counts(), { posts: 1, consumed: 1 });
+  assert.deepEqual(view.analytics.map(([name]) => name), ['newsletter_signup_attempt', 'newsletter_signup_error']);
 });

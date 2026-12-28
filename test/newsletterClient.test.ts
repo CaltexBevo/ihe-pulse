@@ -7,7 +7,7 @@ import {
   NEWSLETTER_BROWSER_TIMEOUT_MS,
   nextChallengeReset,
   postNewsletter,
-  readNewsletterReadiness,
+  readPulseSignupReadiness,
 } from '../lib/newsletterClient.ts';
 import { NEWSLETTER_SERVER_DEADLINE_MS } from '../lib/newsletterSecurity.ts';
 
@@ -87,8 +87,8 @@ test('browser timeout remains active while a response body stalls', async () => 
 });
 
 test("readiness uses same-origin uncached GET and accepts only an explicit successful boolean", async () => {
-  for (const [body, status, expected] of [[{ready:true},200,true],[{ready:false},200,false],[{ready:"true"},200,false],[null,200,false],[{ready:true},503,false]] as const) {
-    assert.equal(await readNewsletterReadiness((async (url, init) => {
+  for (const [body, status, expected] of [[{ready:false,pulseReady:true},200,true],[{ready:true,pulseReady:true},200,true],[{ready:true},200,false],[{pulseReady:false},200,false],[{pulseReady:"true"},200,false],[null,200,false],[{pulseReady:true},503,false]] as const) {
+    assert.equal(await readPulseSignupReadiness((async (url, init) => {
       assert.equal(url, "/api/newsletter");
       assert.equal(init?.method, "GET");
       assert.equal(init?.cache, "no-store");
@@ -96,9 +96,9 @@ test("readiness uses same-origin uncached GET and accepts only an explicit succe
       return Response.json(body, {status});
     }) as typeof fetch), expected);
   }
-  assert.equal(await readNewsletterReadiness((async () => { throw new Error("offline"); }) as typeof fetch), false);
-  assert.equal(await readNewsletterReadiness((async () => new Response("invalid JSON")) as typeof fetch), false);
-  assert.equal(await readNewsletterReadiness((async (_url, init) => new Promise((_resolve, reject) => {
+  assert.equal(await readPulseSignupReadiness((async () => { throw new Error("offline"); }) as typeof fetch), false);
+  assert.equal(await readPulseSignupReadiness((async () => new Response("invalid JSON")) as typeof fetch), false);
+  assert.equal(await readPulseSignupReadiness((async (_url, init) => new Promise((_resolve, reject) => {
     init?.signal?.addEventListener("abort", () => reject(new Error("timeout")), {once:true});
   })) as typeof fetch, 5), false);
 });
