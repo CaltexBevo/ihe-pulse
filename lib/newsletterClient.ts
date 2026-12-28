@@ -67,7 +67,7 @@ export async function postNewsletter(
 }
 
 /** Fail closed on missing flags, malformed responses, network errors, or timeouts. */
-export async function readNewsletterReadiness(fetchImplementation: typeof fetch = fetch, timeoutMs = NEWSLETTER_BROWSER_TIMEOUT_MS) {
+export async function readPulseSignupReadiness(fetchImplementation: typeof fetch = fetch, timeoutMs = NEWSLETTER_BROWSER_TIMEOUT_MS) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -76,7 +76,7 @@ export async function readNewsletterReadiness(fetchImplementation: typeof fetch 
     });
     if (!response.ok) return false;
     const data = await response.json();
-    return data !== null && typeof data === "object" && data.ready === true;
+    return data !== null && typeof data === "object" && data.pulseReady === true;
   } catch {
     return false;
   } finally {

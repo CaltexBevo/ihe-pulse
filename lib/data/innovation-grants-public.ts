@@ -188,6 +188,21 @@ const LOCATION_ELIGIBILITY_BY_ID: Readonly<Record<number, InnovationGrantLocatio
   202: { scope: "regional", jurisdictions: ["AK","AL","AR","AZ","CA","CT","DC","DE","FL","GA","HI","ID","IL","IN","KS","KY","LA","MA","MD","ME","MI","MN","MT","NC","ND","NE","NH","NJ","NM","NV","NY","OH","OK","OR","PA","PR","SC","SD","UT","VA","VT","WA","WI","WV","WY"] },
   203: { scope: "regional", jurisdictions: ["KS","MO"] },
   204: { scope: "institution-only" },
+  205: { scope: "nationwide", includesTerritories: true },
+  206: { scope: "institution-only" },
+  207: { scope: "nationwide", includesTerritories: false },
+  208: { scope: "nationwide", includesTerritories: true },
+  209: { scope: "nationwide", includesTerritories: true },
+  210: { scope: "institution-only" },
+  211: { scope: "nationwide", includesTerritories: true },
+  212: { scope: "state-or-territory", jurisdictions: ["IL"] },
+  214: { scope: "unresolved" },
+  215: { scope: "institution-only" },
+  216: { scope: "institution-only" },
+  218: { scope: "institution-only" },
+  219: { scope: "state-or-territory", jurisdictions: ["MA"] },
+  220: { scope: "state-or-territory", jurisdictions: ["MA"] },
+  221: { scope: "state-or-territory", jurisdictions: ["MA"] },
 };
 
 export function getPublicInnovationGrants(): InnovationGrantOpportunity[] {

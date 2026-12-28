@@ -12,7 +12,7 @@ import {
 import styles from './EmailSignup.module.css';
 import Link from 'next/link';
 import TurnstileChallenge from './TurnstileChallenge';
-import { consumeChallengeToken, FetchTimeoutError, nextChallengeReset, postNewsletter, readNewsletterReadiness } from '@/lib/newsletterClient';
+import { consumeChallengeToken, FetchTimeoutError, nextChallengeReset, postNewsletter, readPulseSignupReadiness } from '@/lib/newsletterClient';
 import { trackEvent } from './EngagementAnalytics';
 
 type Option = { id: string; label: string; shortLabel?: string };
@@ -155,7 +155,7 @@ export default function EmailSignup({ id: anchorId, className = '', variant = 'c
   const [message, setMessage] = useState('');
   useEffect(() => {
     let active = true;
-    void readNewsletterReadiness().then((value) => { if (active) setReady(value); });
+    void readPulseSignupReadiness().then((value) => { if (active) setReady(value); });
     return () => { active = false; };
   }, []);
   useEffect(() => {
@@ -175,20 +175,33 @@ export default function EmailSignup({ id: anchorId, className = '', variant = 'c
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
+  const firstNameRef = useRef<HTMLInputElement>(null);
+  const focusPulseForm = useRef(false);
   const roleRef = useRef<HTMLButtonElement>(null);
   const typeRef = useRef<HTMLButtonElement>(null);
   const interestRef = useRef<HTMLButtonElement>(null);
   const locationRef = useRef<HTMLButtonElement>(null);
   const triggerRefs = { roles: roleRef, types: typeRef, interests: interestRef, locations: locationRef };
   const hasChoices = choices.pulse || choices.grants;
+  const pulseOnly = choices.pulse && !choices.grants;
+  const grantNotice = 'Grant Matches signup is unavailable.';
+  const identityDescription = choices.grants
+    ? grantNotice + (choices.pulse && ready ? ' You can still sign up for Innovation Pulse.' : '')
+    : 'Choose what reaches your inbox.';
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (step && dialog && !dialog.open) dialog.showModal();
-    if (!step && dialog?.open) dialog.close();
     if (step) titleRef.current?.focus({ preventScroll: true });
     else openerRef.current?.focus({ preventScroll: true });
   }, [step]);
+
+  useEffect(() => {
+    if (pulseOnly && focusPulseForm.current) {
+      focusPulseForm.current = false;
+      firstNameRef.current?.focus();
+    }
+  }, [pulseOnly]);
 
   useEffect(() => {
     if (!step) return;
@@ -197,21 +210,29 @@ export default function EmailSignup({ id: anchorId, className = '', variant = 'c
     return () => { document.body.style.overflow = previous; };
   }, [step]);
 
-  const close = () => { if (submitting.current) return; setOpenField(null); setError(''); setStep(null); };
+  const changeChoices = (value: ReviewEmailChoices) => {
+    setChoices(value);
+    setError('');
+    if (!value.pulse || value.grants) setTurnstileToken('');
+  };
+  const close = () => {
+    if (submitting.current) return;
+    setOpenField(null);
+    setTurnstileToken('');
+    setError('');
+    setStep(null);
+  };
   const open = (button: HTMLButtonElement) => {
     openerRef.current = button;
     if (!hasChoices) { setError('Select Innovation Pulse, Grant Matches, or both to continue.'); return; }
-    setError(''); setStep('identity');
+    setError(''); setStep(choices.grants && !choices.pulse ? 'criteria' : 'identity');
   };
   const identityNext = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting.current) return;
-    if (!hasChoices) { setError('Select at least one weekly email.'); return; }
+    if (!pulseOnly || !ready || honeypot) return;
     if (!identity.firstName.trim() || !identity.lastName.trim() || !identity.email.trim()) { setError('Enter your first name, last name and email address.'); return; }
     setError('');
-    // The proposed grant schema is a local draft only, even if Pulse becomes ready.
-    if (choices.grants) { setStep('criteria'); return; }
-    if (!ready || honeypot) return;
     if (!turnstileToken) { setError('Complete the security check before signing up.'); return; }
     if (process.env.NODE_ENV !== 'production' || ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
       setError('Signup requests are disabled in this local preview. No information was sent.'); return;
@@ -225,8 +246,6 @@ export default function EmailSignup({ id: anchorId, className = '', variant = 'c
       const { response, data } = await postNewsletter({
         email: identity.email.trim(), firstName: identity.firstName.trim(), lastName: identity.lastName.trim(),
         _gotcha: honeypot, turnstileToken: challenge.submissionToken,
-        preferences: { pulse: true, grants: false },
-        grantCriteria: { audiences: [], locations: [], areas: [], minimumAwardUsd: null },
       });
       if (response.ok && data.success === true) {
         trackEvent('newsletter_signup_success', { placement });
@@ -250,17 +269,17 @@ export default function EmailSignup({ id: anchorId, className = '', variant = 'c
       <section id={anchorId} data-email-signup className={[styles.surface, styles.banner, className].join(' ')} aria-labelledby={id + '-banner-title'}>
         <div className={styles.bannerIntro}>
           <h2 id={id + '-banner-title'}>Innovation worth reading <span>Grants worth pursuing</span></h2>
-          <p>Get our Innovation Pulse and/or relevant grant opportunities delivered to your inbox each week.</p>
+          <p>Get Innovation Pulse in your inbox each week. {grantNotice}</p>
         </div>
         <div className={styles.bannerActions}>
-          <EmailChoices choices={choices} onChange={(value) => { setChoices(value); setError(''); }} compact disabled={loading} />
+          <EmailChoices choices={choices} onChange={changeChoices} compact disabled={loading} />
           <button type="button" data-analytics-action="newsletter_open" className={styles.primary} onClick={(event) => open(event.currentTarget)}>Sign me up</button>
           <Link className={styles.preferences} href="/email-preferences">Already subscribed? <u>Update preferences</u></Link>
           {!step && error && <p className={styles.error} role="alert">{error}</p>}
         </div>
         <div className={styles.bannerArt} aria-hidden="true" />
       </section>
-      {typeof document !== 'undefined' && createPortal(
+      {step && createPortal(
         <dialog ref={dialogRef} className={[styles.surface, styles.dialog].join(' ')} data-signup-dialog
           aria-labelledby={id + '-dialog-title'} aria-describedby={id + '-dialog-description'}
           onCancel={(event) => { event.preventDefault(); if (openField) { triggerRefs[openField].current?.focus(); setOpenField(null); } else close(); }}
@@ -286,27 +305,38 @@ export default function EmailSignup({ id: anchorId, className = '', variant = 'c
             <div className={styles.modalArt} aria-hidden="true" />
             <button type="button" className={styles.close} aria-label="Close signup" onClick={close}><X size={20} aria-hidden="true" /></button>
             <header className={styles.modalHeader}>
-              <p className={styles.eyebrow}>{step === 'criteria' ? 'Grant Matches · Step 2 of 2' : step === 'complete' ? 'Innovation Pulse' : choices.grants ? 'Your weekly connection · Step 1 of 2' : 'Your weekly connection'}</p>
-              <h2 id={id + '-dialog-title'} ref={titleRef} tabIndex={-1}>{step === 'criteria' ? <>Dial in what <span>fits you.</span></> : step === 'complete' ? <>Check your email <span>to confirm.</span></> : <>Stay connected. <span>Your way.</span></>}</h2>
-              <p id={id + '-dialog-description'}>{step === 'criteria' ? 'Explore your grant criteria. Grant Matches signup is not open yet.' : step === 'complete' ? message : 'Choose what reaches your inbox.'}</p>
+              <p className={styles.eyebrow}>{step === 'criteria' ? 'Grant Matches preview' : step === 'complete' ? 'Innovation Pulse' : 'Your weekly connection'}</p>
+              <h2 id={id + '-dialog-title'} ref={titleRef} tabIndex={-1}>{step === 'criteria' ? <>Dial in what <span>fits you.</span></> : step === 'complete' ? <>Innovation Pulse <span>request received.</span></> : <>Stay connected. <span>Your way.</span></>}</h2>
+              <p id={id + '-dialog-description'} aria-live="polite">{step === 'criteria' ? grantNotice : step === 'complete' ? message : identityDescription}</p>
               {step === 'criteria' && <p className={styles.helper}>Choose any that fit. Leave blank for any.</p>}
             </header>
             {step === 'identity' && (
               <form onSubmit={identityNext} className={styles.identityForm} aria-label="Email signup">
                 <input className={styles.srOnly} name="_gotcha" value={honeypot} onChange={(event) => setHoneypot(event.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" />
-                <EmailChoices choices={choices} onChange={(value) => { setChoices(value); setError(''); }} disabled={loading} />
-                <div className={styles.identityGrid}>
-                  <label>First name<input name="firstName" disabled={loading} autoComplete="given-name" required maxLength={80} value={identity.firstName} onChange={(event) => setIdentity({ ...identity, firstName: event.target.value })} /></label>
+                <EmailChoices choices={choices} onChange={changeChoices} disabled={loading} />
+                {pulseOnly && <div className={styles.identityGrid}>
+                  <label>First name<input ref={firstNameRef} name="firstName" disabled={loading} autoComplete="given-name" required maxLength={80} value={identity.firstName} onChange={(event) => setIdentity({ ...identity, firstName: event.target.value })} /></label>
                   <label>Last name<input name="lastName" disabled={loading} autoComplete="family-name" required maxLength={80} value={identity.lastName} onChange={(event) => setIdentity({ ...identity, lastName: event.target.value })} /></label>
                   <label className={styles.emailField}>Email address<input name="email" disabled={loading} type="email" autoComplete="email" required maxLength={254} placeholder="you@yourinstitution.edu" value={identity.email} onChange={(event) => setIdentity({ ...identity, email: event.target.value })} /></label>
-                </div>
-                {ready && choices.pulse && !choices.grants && <TurnstileChallenge active onTokenChange={setTurnstileToken} resetSignal={challengeReset} statusId={id + '-security'} />}
+                </div>}
+                {ready && pulseOnly && <TurnstileChallenge active onTokenChange={setTurnstileToken} resetSignal={challengeReset} statusId={id + '-security'} />}
                 {error && <p className={styles.error} role="alert">{error}</p>}
                 <div className={styles.modalFooter}>
                   <button type="button" className={styles.back} onClick={close}>Back</button>
-                  <button className={styles.primary} type="submit" disabled={loading || (!choices.grants && (!ready || !turnstileToken))}>{loading ? 'Signing you up…' : choices.grants ? 'Set my grant criteria' : 'Sign me up'}</button>
+                  {choices.pulse && choices.grants ? (
+                    <button className={styles.primary} type="button" disabled={!ready} onClick={() => {
+                      focusPulseForm.current = true;
+                      changeChoices({ pulse: true, grants: false });
+                    }}>Continue with Innovation Pulse only</button>
+                  ) : choices.grants ? (
+                    <button className={styles.primary} type="button" onClick={() => setStep('criteria')}>Preview grant criteria</button>
+                  ) : (
+                    <button className={styles.primary} type="submit" disabled={loading || !pulseOnly || !ready || !turnstileToken}>{loading ? 'Sending request…' : 'Sign up for Innovation Pulse'}</button>
+                  )}
                 </div>
-                <p className={styles.previewNote}>{choices.grants ? 'Grant criteria are a draft in this page only. Nothing is sent or saved.' : ready ? 'Check your inbox to confirm your subscription after signing up.' : 'Signups are not open yet. Nothing is sent or saved.'}</p>
+                {choices.pulse && <p className={styles.previewNote}>{!ready
+                  ? 'Innovation Pulse signup is temporarily unavailable.'
+                  : pulseOnly ? 'New subscribers confirm by email.' : 'Continuing selects Innovation Pulse only.'}</p>}
               </form>
             )}
             {step === 'criteria' && (
@@ -323,13 +353,10 @@ export default function EmailSignup({ id: anchorId, className = '', variant = 'c
                   <button type="button" className={styles.primary} disabled>Start my weekly matches</button>
                 </div>
                 <p className={styles.footerHint}>Grant Matches signup is not open yet. Your selections are not saved.</p>
-                <p className={styles.previewNote}>To sign up for Innovation Pulse when available, go Back and select Innovation Pulse only.</p>
               </>
             )}
             {step === 'complete' && (
               <div className={styles.completion}>
-                <p className={styles.completeMark}><Check size={20} aria-hidden="true" />Request received</p>
-                <p className={styles.completionNote}>Check your email for the next step.</p>
                 <div className={styles.modalFooter}>
                   <button type="button" className={styles.primary} onClick={close}>Done<Check size={18} aria-hidden="true" /></button>
                 </div>
