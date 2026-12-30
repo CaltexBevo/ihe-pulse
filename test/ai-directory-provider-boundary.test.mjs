@@ -465,7 +465,13 @@ test('workflow is read-only, full-scope, runtime-bound, and runs independent gat
   assert.match(workflow, /eslint/);
   assert.match(workflow, /lint-design-tokens\.js/);
   assert.match(workflow, /tsc --noEmit --allowImportingTsExtensions/);
-  assert.match(workflow, /next build --webpack/);
+  assert.match(workflow, /^\s+run: npm run build -- --webpack$/m);
+  const { scripts } = JSON.parse(readFileSync(resolve(repositoryRoot, 'package.json'), 'utf8'));
+  assert.equal(scripts.build, 'next build');
+  assert.equal(scripts.prebuild, 'node --test test/security-dependencies.test.mjs');
+  assert.equal(scripts.postbuild, 'node --test test/security-headers.test.mjs');
+  const { buildCommand } = JSON.parse(readFileSync(resolve(repositoryRoot, 'vercel.json'), 'utf8'));
+  assert.equal(buildCommand, 'npm run build');
   const providerPattern = new RegExp([
     String.fromCharCode(97, 110, 116, 104, 114, 111, 112, 105, 99),
     String.fromCharCode(99, 108, 97, 117, 100, 101),
