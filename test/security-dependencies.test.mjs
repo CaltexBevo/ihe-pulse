@@ -8,7 +8,7 @@ const lockfile = JSON.parse(readFileSync(new URL('../package-lock.json', import.
 const patchedVersions = [
   ['ws', 8, 23, 0, 'GHSA-37g9-w4hg-h9qr'],
   ['cross-spawn', 7, 1, 1, 'GHSA-w3gc-668g-rf8f'],
-  ['minimatch', 11, 0, 10, 'GHSA-3924-r96c-gp9w'],
+  ['minimatch', 11, 0, 25, 'GHSA-p9q2-3w37-w9wr'],
   ['semver', 6, 3, 2, 'GHSA-rfgr-cjwv-66j6'],
   ['semver', 7, 8, 6, 'GHSA-rfgr-cjwv-66j6'],
 ];
